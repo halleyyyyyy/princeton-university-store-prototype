@@ -50,6 +50,8 @@
   .caps { text-transform: uppercase; letter-spacing: .05em; line-height: 16px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+  /* Close (X) buttons: no box; keyboard focus shows as a dimmed X instead */
+  .join-close:focus-visible, .join-tab-x:focus-visible, .search-close:focus-visible, [data-close-layer]:focus-visible { outline: none; opacity: .55; }
 
   /* ---------- Header ---------- */
   .site-header {
@@ -329,8 +331,9 @@
   }
   .s-side { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 30px; }
   .s-main { grid-column: 4 / 13; }
-  .s-title { margin: 0 0 15px; font-size: 11px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; opacity: .5; }
-  .s-list { display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.3; }
+  /* Search headers and links match the menu: Column Title over Menu Link */
+  .s-title { margin: 0 0 35px; font-size: 16px; line-height: 1; font-weight: 700; }
+  .s-list { display: flex; flex-direction: column; gap: 15px; font-size: 16px; line-height: 1; }
   .s-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .s-list small { display: block; margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }
   .s-list mark { background: none; color: inherit; font-weight: 700; }
@@ -433,7 +436,6 @@
     transition: opacity .25s ease, transform .35s var(--ease), visibility 0s linear .35s;
   }
   .join-pop.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .35s var(--ease), visibility 0s; }
-  .join-img { height: 170px; background: #c9c8c2; }
   .join-body { position: relative; display: flex; flex-direction: column; padding: 25px 25px 20px; }
   .join-close { position: absolute; top: 20px; right: 20px; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; }
   .join-logo { display: none; }   /* desktop card sits under the header logo; shown on the mobile sheet */
@@ -512,6 +514,8 @@
     .search-body { display: flex; flex-direction: column; gap: 30px; padding: 25px 20px 40px; }
     .s-side { gap: 30px; }
     .s-products { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .s-title { font-size: 14px; }   /* Column Title Mobile */
+    .s-list { gap: 20px; }
 
     .account-menu {
       top: auto !important; left: 0; right: 0; bottom: 0; width: auto; max-height: 85vh; overflow-y: auto;
@@ -532,7 +536,6 @@
       border-radius: 14px 14px 0 0; opacity: 1; transform: translateY(100%);
     }
     .join-pop.is-open { transform: none; }
-    .join-img { display: none; }
     .join-body { padding: 25px 20px calc(30px + env(safe-area-inset-bottom)); }
     .join-pop { border: 0; box-shadow: none; }
     .join-logo { display: block; width: 110px; padding-bottom: 30px; }
@@ -668,7 +671,6 @@
 <!-- Membership pop-up: opens per the rules below, then shrinks to the corner tab -->
 <div class="pop-dim" id="popDim"></div>
 <div class="join-pop" id="joinPop" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
-  <div class="join-img" aria-hidden="true"></div>
   <div class="join-body">
     <button class="join-close" id="joinClose" aria-label="Close">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
@@ -1065,8 +1067,8 @@ function renderSearch(raw) {
   searchClear.hidden = !q;
   if (!q) {
     searchBody.innerHTML =
-      `<div class="s-side"><div><p class="s-title">Popular searches</p><div class="s-list">${POPULAR.map(p => `<a href="#" data-q="${esc(p)}">${esc(p)}</a>`).join("")}</div></div></div>
-       <div class="s-main"><p class="s-title">Trending now</p><div class="s-products">${TRENDING.map(id => productCard(byId(id))).join("")}</div></div>`;
+      `<div class="s-side"><div><p class="s-title">Popular Searches</p><div class="s-list">${POPULAR.map(p => `<a href="#" data-q="${esc(p)}">${esc(p)}</a>`).join("")}</div></div></div>
+       <div class="s-main"><p class="s-title">Trending Now</p><div class="s-products">${TRENDING.map(id => productCard(byId(id))).join("")}</div></div>`;
     return;
   }
   const words = q.split(/\s+/);
@@ -1074,7 +1076,7 @@ function renderSearch(raw) {
   const sugg = QUERIES.filter(s => s.includes(q)).slice(0, 5);
   if (!prods.length && !sugg.length) {
     searchBody.innerHTML =
-      `<div class="s-side"><div><p class="s-title">Popular searches</p><div class="s-list">${POPULAR.map(p => `<a href="#" data-q="${esc(p)}">${esc(p)}</a>`).join("")}</div></div></div>
+      `<div class="s-side"><div><p class="s-title">Popular Searches</p><div class="s-list">${POPULAR.map(p => `<a href="#" data-q="${esc(p)}">${esc(p)}</a>`).join("")}</div></div></div>
        <div class="s-main"><p class="s-none">No results for “${esc(raw.trim())}”</p><p class="fine">Check the spelling, or try a more general term like “sweatshirt” or “mug”.</p></div>`;
     return;
   }
@@ -1219,8 +1221,10 @@ document.getElementById("protoAdd").addEventListener("click", e => {
 /* ---------- Membership pop-up + sign-in tooltip ----------
    Rules (to confirm with Princeton):
    - Signed-in members: never asked to join. No pop-up, no tab, no tooltip.
-   - Signed-out returning visitors: sign-in tooltip 3 sec after landing, fades after 8 sec.
-   - Homepage: pop-up after 10 sec or 50% scroll, whichever comes first.
+   Timing follows cos.com: pop-up first, as soon as the page loads; sign-in tooltip after.
+   - Homepage: pop-up 5 sec after landing.
+   - Every signed-out visitor: sign-in tooltip 5 sec after the pop-up closes
+     (or 5 sec after landing when no pop-up opens), visible for 5 sec.
    - PLP / PDP (search, social): corner tab right away; pop-up on the 2nd page view.
    - From an email, or closed it in the last 14 days: corner tab only.
    - Closing the pop-up leaves the corner tab; its x hides it for the session.
@@ -1246,13 +1250,13 @@ function showPop() {
   const sheet = !desktop.matches;
   joinPop.setAttribute("aria-modal", sheet);
   if (sheet) { popDim.classList.add("is-on"); document.body.classList.add("no-scroll"); }
-  setTimeout(() => document.getElementById("joinClose").focus({ preventScroll: true }), 60);
 }
 function closePop(showTabAfter = true) {
   if (!joinPop.classList.contains("is-open")) return;
   document.body.classList.remove("has-pop"); joinPop.classList.remove("is-open"); popDim.classList.remove("is-on");
   if (!layer) document.body.classList.remove("no-scroll");
   if (showTabAfter) showTab();
+  if (session.tipAfterPop) { session.tipAfterPop = false; later(5000, showTip); }   // COS: sign-in prompt follows the pop-up
 }
 function showTab() {
   if (isMember() || session.joined || session.tabClosed) return;
@@ -1267,19 +1271,21 @@ function showTip() {
   signinTip.style.top = Math.round(r.bottom + 16) + "px";
   signinTip.style.setProperty("--arrow-x", (cx - left) + "px");
   signinTip.classList.add("is-on"); session.tipShown = true;
-  clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 8000);
+  clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 5000);
 }
 function hideTip() { signinTip.classList.remove("is-on"); clearTimeout(tipTimer); }
 
 function ruleText() {
   if (isMember()) return "Signed-in member: never asked to join. No pop-up, corner tab or tooltip.";
   const out = [];
-  const signedOut = state.user === "signed-out", returning = scenario.visit !== "new";
-  if (signedOut && returning) out.push("Returning and signed out, so the sign-in tooltip shows after 3 sec and fades after 8.");
+  const signedOut = state.user === "signed-out";
+  if (signedOut) out.push(scenario.visit !== "closed" && scenario.landed === "home"
+    ? "Signed out, so the sign-in tooltip shows 5 sec after the pop-up closes and stays for 5."
+    : "Signed out, so the sign-in tooltip shows 5 sec after landing and stays for 5.");
   if (scenario.visit === "closed") out.push("Closed the pop-up in the last 14 days: corner tab only.");
   else if (scenario.landed === "email") out.push("Came from an email: corner tab only, no pop-up.");
-  else if (scenario.landed === "product") out.push("Landed on a PLP or PDP: corner tab now, pop-up on their 2nd page. Click any link to try it.");
-  else out.push("Landed on the homepage: pop-up after 10 sec or 50% scroll, whichever comes first.");
+  else if (scenario.landed === "product") out.push("Landed on a PLP or PDP: corner tab now, pop-up 5 sec into their 2nd page. Click any link to try it.");
+  else out.push("Landed on the homepage: pop-up opens 5 sec after landing.");
   if (!signedOut) out.push("Signed in but not a member, so the pop-up drops “Already a member? Sign in”.");
   return out.join(" ");
 }
@@ -1291,19 +1297,17 @@ function startScenario() {
   popWaiting = false; pageViews = 1;
   document.getElementById("protoRule").textContent = ruleText();
   if (isMember()) return;
-  const returning = scenario.visit !== "new", signedOut = state.user === "signed-out";
-  if (returning && signedOut) later(3000, showTip);
+  const signedOut = state.user === "signed-out";
+  const popOnLanding = scenario.visit !== "closed" && scenario.landed === "home";
+  if (signedOut && popOnLanding) session.tipAfterPop = true;     // tooltip waits for the pop-up to close
+  else if (signedOut) later(5000, showTip);
   if (scenario.visit === "closed" || scenario.landed === "email") return later(1000, showTab);
   if (scenario.landed === "product") { later(1000, showTab); popWaiting = "page"; return; }
-  popWaiting = "home";
-  later(returning && signedOut ? 12000 : 10000, showPop);    // never at the same moment as the tooltip
+  later(5000, showPop);
 }
 
 window.addEventListener("scroll", () => {
   hideTip();
-  if (popWaiting !== "home") return;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  if (max > 0 && scrollY / max >= .5) { popWaiting = false; showPop(); }
 }, { passive: true });
 // In the prototype, clicking any placeholder link counts as viewing another page
 document.addEventListener("click", e => {
@@ -1311,7 +1315,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest('a[href="#"]');
   if (!a || a.closest(".join-pop, .proto")) return;
   pageViews += 1;
-  if (pageViews >= 2) { popWaiting = false; setTimeout(showPop, 400); }
+  if (pageViews >= 2) { popWaiting = false; setTimeout(showPop, 5000); }
 });
 document.addEventListener("click", e => { if (!signinTip.contains(e.target)) hideTip(); }, true);
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closePop(); hideTip(); } });
