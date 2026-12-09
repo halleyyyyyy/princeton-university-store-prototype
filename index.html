@@ -419,6 +419,71 @@
   .proto-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .proto-add { padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; }
 
+  /* ---------- Membership pop-up, corner tab and sign-in tooltip ---------- */
+  .pop-dim {
+    position: fixed; inset: 0; z-index: 84; background: #000; opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+  .pop-dim.is-on { opacity: .3; visibility: visible; transition: opacity .3s ease, visibility 0s; }
+  .join-pop {
+    position: fixed; z-index: 85; right: 20px; bottom: 20px; width: 400px;   /* corner card, page stays usable */
+    display: grid; grid-template-columns: 1fr; background: var(--paper);
+    border: 1px solid var(--rule); box-shadow: 0 16px 40px rgba(32, 34, 31, .12);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity .25s ease, transform .35s var(--ease), visibility 0s linear .35s;
+  }
+  .join-pop.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .35s var(--ease), visibility 0s; }
+  .join-img { height: 170px; background: #c9c8c2; }
+  .join-body { position: relative; display: flex; flex-direction: column; padding: 25px 25px 20px; }
+  .join-close { position: absolute; top: 20px; right: 20px; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; }
+  .join-logo { display: none; }   /* desktop card sits under the header logo; shown on the mobile sheet */
+  .join-title { margin: 0 0 10px; font-size: 20px; line-height: 1.25; }                  /* Heading */
+  .join-text { margin: 0 0 20px; font-size: 16px; line-height: 1.3; }                    /* Body */
+  .join-plans { margin: 0 0 20px; border-top: 1px solid var(--rule); }
+  .join-plans li { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.35; } /* Body Small */
+  .join-plans li span:last-child { opacity: .6; }
+  .join-alt { margin-top: 15px; font-size: 14px; line-height: 1.35; text-align: center; }
+  .join-alt button { text-decoration: underline; text-underline-offset: 3px; }
+  .join-body .fine { margin-top: 15px; text-align: center; }
+
+  .join-tab {
+    position: fixed; z-index: 83; right: 20px; bottom: 20px;
+    display: flex; align-items: center; background: var(--ink); color: var(--paper);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .25s ease, transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .join-tab.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .3s var(--ease), visibility 0s; }
+  .join-tab-open { padding: 15px 10px 15px 20px; font-size: 14px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; } /* Button */
+  .join-tab-x { display: grid; place-items: center; width: 44px; height: 44px; }
+
+  .signin-tip {
+    position: fixed; z-index: 72; width: 230px; padding: 12px 15px;
+    background: var(--paper); border: 1px solid var(--ink); text-align: center;
+    font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; /* Label */
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity .25s ease, transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .signin-tip.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .3s var(--ease), visibility 0s; }
+  .signin-tip::before {
+    content: ""; position: absolute; top: -6px; left: var(--arrow-x, 50%); width: 10px; height: 10px; margin-left: -5px;
+    background: var(--paper); border-left: 1px solid var(--ink); border-top: 1px solid var(--ink); transform: rotate(45deg);
+  }
+
+  /* Prototype-only: pop-up rules panel */
+  body.has-layer .join-tab { display: none; }   /* stays out of the way of the bag and panels */
+  .proto-toggle { padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; }
+  .proto-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .proto-pop {
+    position: absolute; left: 0; bottom: calc(100% + 8px); width: 360px; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+    background: #fff; border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+  }
+  .proto-pop[hidden] { display: none; }
+  .proto-pop .proto-seg { align-self: flex-start; }
+  .proto-row { display: flex; flex-direction: column; gap: 6px; }
+  .proto-rule { margin: 0; font-size: 12px; line-height: 1.45; opacity: .75; }
+  .proto-pop .proto-add { align-self: flex-start; }
+
   /* ---------- Breakpoints ---------- */
   @media (max-width: 1180px) {
     .primary-list { gap: 15px; }
@@ -461,6 +526,19 @@
     .proto { gap: 5px; padding: 5px; font-size: 11px; flex-wrap: wrap; border-radius: 22px; }
     .proto-seg button, .proto-add { padding: 6px 7px; white-space: nowrap; }
     body.has-layer .proto { display: none; } /* don't cover the sheet or bag on phones */
+
+    .join-pop {
+      left: 0; right: 0; top: auto; bottom: 0; width: auto; grid-template-columns: 1fr;
+      border-radius: 14px 14px 0 0; opacity: 1; transform: translateY(100%);
+    }
+    .join-pop.is-open { transform: none; }
+    .join-img { display: none; }
+    .join-body { padding: 25px 20px calc(30px + env(safe-area-inset-bottom)); }
+    .join-pop { border: 0; box-shadow: none; }
+    .join-logo { display: block; width: 110px; padding-bottom: 30px; }
+    .join-tab { right: 8px; bottom: calc(var(--proto-h, 0px) + 18px); }
+    body.has-pop .proto { display: none; } /* keep the prototype bar off the sheet */
+    .proto-pop { width: auto; right: 0; }
   }
   @media (min-width: 1024px) { .drawer { display: none; } }
   @media (prefers-reduced-motion: reduce) {
@@ -564,7 +642,59 @@
     <button data-user="lifetime" aria-pressed="false">Lifetime</button>
   </div>
   <button class="proto-add" id="protoAdd">Add to bag</button>
+  <button class="proto-toggle" id="protoPopToggle" aria-expanded="false" aria-controls="protoPop">Pop-up rules</button>
+  <div class="proto-pop" id="protoPop" hidden>
+    <div class="proto-row">
+      <span class="proto-label">Visit</span>
+      <div class="proto-seg" role="group" aria-label="Visit">
+        <button data-visit="new" aria-pressed="true">First time</button>
+        <button data-visit="returning" aria-pressed="false">Returning</button>
+        <button data-visit="closed" aria-pressed="false">Closed it before</button>
+      </div>
+    </div>
+    <div class="proto-row">
+      <span class="proto-label">Landed on</span>
+      <div class="proto-seg" role="group" aria-label="Landed on">
+        <button data-landed="home" aria-pressed="true">Homepage</button>
+        <button data-landed="product" aria-pressed="false">PLP / PDP</button>
+        <button data-landed="email" aria-pressed="false">From email</button>
+      </div>
+    </div>
+    <p class="proto-rule" id="protoRule"></p>
+    <button class="proto-add" id="protoReplay">Replay from landing</button>
+  </div>
 </div>
+
+<!-- Membership pop-up: opens per the rules below, then shrinks to the corner tab -->
+<div class="pop-dim" id="popDim"></div>
+<div class="join-pop" id="joinPop" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+  <div class="join-img" aria-hidden="true"></div>
+  <div class="join-body">
+    <button class="join-close" id="joinClose" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+    </button>
+    <img class="join-logo" src="assets/logo.png" alt="Princeton University Store">
+    <p class="eyebrow">Membership</p>
+    <p class="join-title" id="joinTitle">Save 10% on every eligible order</p>
+    <p class="join-text">Join once and your discount applies automatically, online and in store.</p>
+    <ul class="join-plans">
+      <li><span>Annual</span><span>$15 a year</span></li>
+      <li><span>Lifetime</span><span>$35 one time</span></li>
+    </ul>
+    <a class="btn btn-dark" href="#" id="joinCta">Join now</a>
+    <p class="join-alt" id="joinAlt">Already a member? <button type="button" id="joinSignIn">Sign in</button></p>
+    <p class="fine">Excludes departmental merch, souvenirs and sale items.</p>
+  </div>
+</div>
+<div class="join-tab" id="joinTab">
+  <button class="join-tab-open" id="joinTabOpen">Save 10% with membership</button>
+  <button class="join-tab-x" id="joinTabX" aria-label="Dismiss membership offer">
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#faf9f5" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+  </button>
+</div>
+
+<!-- Sign-in tooltip under the account icon -->
+<button class="signin-tip" id="signinTip" type="button">Sign in or become a member to access your benefits</button>
 
 <main class="page" aria-label="Page content (placeholder)">
   <div class="hero"></div>
@@ -1086,9 +1216,137 @@ document.getElementById("protoAdd").addEventListener("click", e => {
   state.justAdded = p.name; renderCart();
   e.stopPropagation();
 });
+/* ---------- Membership pop-up + sign-in tooltip ----------
+   Rules (to confirm with Princeton):
+   - Signed-in members: never asked to join. No pop-up, no tab, no tooltip.
+   - Signed-out returning visitors: sign-in tooltip 3 sec after landing, fades after 8 sec.
+   - Homepage: pop-up after 10 sec or 50% scroll, whichever comes first.
+   - PLP / PDP (search, social): corner tab right away; pop-up on the 2nd page view.
+   - From an email, or closed it in the last 14 days: corner tab only.
+   - Closing the pop-up leaves the corner tab; its x hides it for the session.
+   - Joining hides everything for good. Max once per session.
+   - Never over the menu, search, account panel or bag (waits until they close). */
+const joinPop = document.getElementById("joinPop"), popDim = document.getElementById("popDim");
+const joinTab = document.getElementById("joinTab"), signinTip = document.getElementById("signinTip");
+const protoEl = document.querySelector(".proto");
+const scenario = { visit: "new", landed: "home" };
+let session, popTimers = [], tipTimer = null, popWaiting = false, pageViews = 1;
+
+const busy = () => layer || header.classList.contains("is-open") || drawer.classList.contains("is-open") || joinPop.classList.contains("is-open");
+const later = (ms, fn) => popTimers.push(setTimeout(fn, ms));
+const setProtoH = () => document.documentElement.style.setProperty("--proto-h", protoEl.offsetHeight + "px");
+
+function showPop() {
+  if (isMember() || session.joined || session.popShown) return;
+  if (busy()) { later(600, showPop); return; }              // wait for menus and panels to close
+  hideTip(); popWaiting = false; session.popShown = true;
+  document.getElementById("joinAlt").hidden = state.user !== "signed-out";
+  joinTab.classList.remove("is-on");
+  document.body.classList.add("has-pop"); joinPop.classList.add("is-open");
+  const sheet = !desktop.matches;
+  joinPop.setAttribute("aria-modal", sheet);
+  if (sheet) { popDim.classList.add("is-on"); document.body.classList.add("no-scroll"); }
+  setTimeout(() => document.getElementById("joinClose").focus({ preventScroll: true }), 60);
+}
+function closePop(showTabAfter = true) {
+  if (!joinPop.classList.contains("is-open")) return;
+  document.body.classList.remove("has-pop"); joinPop.classList.remove("is-open"); popDim.classList.remove("is-on");
+  if (!layer) document.body.classList.remove("no-scroll");
+  if (showTabAfter) showTab();
+}
+function showTab() {
+  if (isMember() || session.joined || session.tabClosed) return;
+  joinTab.classList.add("is-on");
+}
+function showTip() {
+  if (state.user !== "signed-out" || session.tipShown) return;
+  if (busy()) { later(600, showTip); return; }
+  const r = accountBtn.querySelector("svg").getBoundingClientRect(), cx = r.left + r.width / 2;
+  const left = Math.min(Math.max(cx - 115, 10), innerWidth - 240);
+  signinTip.style.left = left + "px";
+  signinTip.style.top = Math.round(r.bottom + 16) + "px";
+  signinTip.style.setProperty("--arrow-x", (cx - left) + "px");
+  signinTip.classList.add("is-on"); session.tipShown = true;
+  clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 8000);
+}
+function hideTip() { signinTip.classList.remove("is-on"); clearTimeout(tipTimer); }
+
+function ruleText() {
+  if (isMember()) return "Signed-in member: never asked to join. No pop-up, corner tab or tooltip.";
+  const out = [];
+  const signedOut = state.user === "signed-out", returning = scenario.visit !== "new";
+  if (signedOut && returning) out.push("Returning and signed out, so the sign-in tooltip shows after 3 sec and fades after 8.");
+  if (scenario.visit === "closed") out.push("Closed the pop-up in the last 14 days: corner tab only.");
+  else if (scenario.landed === "email") out.push("Came from an email: corner tab only, no pop-up.");
+  else if (scenario.landed === "product") out.push("Landed on a PLP or PDP: corner tab now, pop-up on their 2nd page. Click any link to try it.");
+  else out.push("Landed on the homepage: pop-up after 10 sec or 50% scroll, whichever comes first.");
+  if (!signedOut) out.push("Signed in but not a member, so the pop-up drops “Already a member? Sign in”.");
+  return out.join(" ");
+}
+
+function startScenario() {
+  popTimers.forEach(clearTimeout); popTimers = []; clearTimeout(tipTimer);
+  hideTip(); closePop(false); joinTab.classList.remove("is-on");
+  session = { popShown: false, tabClosed: false, joined: false, tipShown: false };
+  popWaiting = false; pageViews = 1;
+  document.getElementById("protoRule").textContent = ruleText();
+  if (isMember()) return;
+  const returning = scenario.visit !== "new", signedOut = state.user === "signed-out";
+  if (returning && signedOut) later(3000, showTip);
+  if (scenario.visit === "closed" || scenario.landed === "email") return later(1000, showTab);
+  if (scenario.landed === "product") { later(1000, showTab); popWaiting = "page"; return; }
+  popWaiting = "home";
+  later(returning && signedOut ? 12000 : 10000, showPop);    // never at the same moment as the tooltip
+}
+
+window.addEventListener("scroll", () => {
+  hideTip();
+  if (popWaiting !== "home") return;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (max > 0 && scrollY / max >= .5) { popWaiting = false; showPop(); }
+}, { passive: true });
+// In the prototype, clicking any placeholder link counts as viewing another page
+document.addEventListener("click", e => {
+  if (popWaiting !== "page") return;
+  const a = e.target.closest('a[href="#"]');
+  if (!a || a.closest(".join-pop, .proto")) return;
+  pageViews += 1;
+  if (pageViews >= 2) { popWaiting = false; setTimeout(showPop, 400); }
+});
+document.addEventListener("click", e => { if (!signinTip.contains(e.target)) hideTip(); }, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closePop(); hideTip(); } });
+popDim.addEventListener("click", () => closePop());
+document.getElementById("joinClose").addEventListener("click", () => closePop());
+document.getElementById("joinCta").addEventListener("click", e => {
+  e.preventDefault(); session.joined = true; closePop(false); joinTab.classList.remove("is-on");
+});
+document.getElementById("joinSignIn").addEventListener("click", e => {
+  e.stopPropagation(); closePop(); openLayer("account", accountBtn);
+});
+document.getElementById("joinTabOpen").addEventListener("click", () => { session.popShown = false; showPop(); });
+document.getElementById("joinTabX").addEventListener("click", () => { session.tabClosed = true; joinTab.classList.remove("is-on"); });
+signinTip.addEventListener("click", e => { e.stopPropagation(); hideTip(); openLayer("account", accountBtn); });
+
+// Prototype controls for the rules
+const protoPop = document.getElementById("protoPop"), protoPopToggle = document.getElementById("protoPopToggle");
+protoPopToggle.addEventListener("click", () => {
+  const open = protoPop.hidden; protoPop.hidden = !open; protoPopToggle.setAttribute("aria-expanded", open);
+});
+const pick = (attr, key) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.addEventListener("click", () => {
+  scenario[key] = b.dataset[attr];
+  document.querySelectorAll(`[data-${attr}]`).forEach(x => x.setAttribute("aria-pressed", x === b));
+  startScenario();
+}));
+pick("visit", "visit"); pick("landed", "landed");
+document.getElementById("protoReplay").addEventListener("click", startScenario);
+document.querySelectorAll("[data-user]").forEach(b => b.addEventListener("click", startScenario));
+window.addEventListener("resize", setProtoH);
+
 renderBadge();
 renderGreeting();
 renderWishCount();
+setProtoH();
+startScenario();
 </script>
 </body>
 </html>
