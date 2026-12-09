@@ -168,6 +168,7 @@
   /* Switching categories while open: swap content and height instantly */
   .mega.is-switching, .mega.is-switching .panel { transition: none !important; }
   .col { grid-row: 1; align-self: start; }
+  .col-stack { display: flex; flex-direction: column; gap: 50px; }
   /* Column Title: Title Case, bold; on desktop always the same size as the menu links (1em) */
   .col-title { margin: 0 0 35px; font-size: 1em; line-height: 1; font-weight: 700; text-transform: none; letter-spacing: 0; }
   .m-section .col-title { font-size: 14px; }
@@ -721,8 +722,9 @@ const MENUS = [
   { id: "your-princeton", label: "Your Princeton",
     columns: [{ grid: "1 / 4", title: "Sports", twoUp: true,
                 links: ["Baseball", "Basketball", "Cross Country", "Fencing", "Field Hockey", "Football", "Golf", "Ice Hockey", "Lacrosse", "Pickleball", "Rowing", "Rugby", "Soccer", "Softball", "Squash", "Swimming & Diving", "Tennis", "Track & Field", "Volleyball", "Water Polo", "Wrestling", "Summer Camps"] },
-              { grid: "4 / 5", title: "Class of", links: ["Personalized", "2027", "2028", "2029", "2030"] },
-              { grid: "5 / 7", title: "School", links: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] }],
+              { grid: "4 / 6", stack: [   // two short lists share one column, Class of above School
+                { title: "Class of", links: ["Personalized", "2027", "2028", "2029", "2030"] },
+                { title: "School", links: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] }] }],
     features: ["Personalized Gear", "Princeton Tiger Shop"] },
 ];
 // Feature cards are 3 columns wide and sit flush right: 1 card → 10/13, 2 → 7/13, 3 → 4/13
@@ -732,6 +734,7 @@ const featureSlot = (i, n) => FEATURE_SLOTS[FEATURE_SLOTS.length - n + i];
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const chevron = dir => `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#20221F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="${dir === "left" ? "M7 1 1 7l6 6" : "M1 1l6 6-6 6"}"/></svg>`;
 const linkList = (c) => `<ul class="link-list${c.twoUp ? " two-up" : ""}">${c.links.map(l => `<li><a class="nav-link" href="#">${esc(l)}</a></li>`).join("")}</ul>`;
+const blocks = (c) => c.stack || [c];   // a column can stack several titled lists
 const colTitle = (c) => c.title ? `<p class="col-title">${esc(c.title)}</p>` : "";
 const feature = (f) => `<a class="feature" href="#"><div class="feature-img"></div><span class="feature-label">${esc(f)}</span></a>`;
 
@@ -745,7 +748,7 @@ const scrim = document.getElementById("scrim");
 MENUS.forEach(m => {
   list.insertAdjacentHTML("beforeend",
     `<li class="primary-item"><button class="primary-link" data-menu="${m.id}" aria-expanded="false" aria-controls="panel-${m.id}">${esc(m.label)}</button></li>`);
-  const cols = m.columns.map(c => `<div class="col" style="grid-column:${c.grid}">${colTitle(c)}${linkList(c)}</div>`).join("");
+  const cols = m.columns.map(c => `<div class="col${c.stack ? " col-stack" : ""}" style="grid-column:${c.grid}">${blocks(c).map(b => `<div>${colTitle(b)}${linkList(b)}</div>`).join("")}</div>`).join("");
   const feats = m.features.map((f, i) => feature(f).replace('class="feature"', `class="feature" style="grid-column:${featureSlot(i, m.features.length)}"`)).join("");
   mega.insertAdjacentHTML("beforeend", `<div class="panel" id="panel-${m.id}" role="region" aria-label="${esc(m.label)}">${cols}${feats}</div>`);
 });
@@ -871,7 +874,7 @@ viewport.innerHTML =
      <p class="m-promo"><a class="nav-link" href="#">Become a member</a> for 10% off all orders</p>
    </div>` +
   MENUS.map(m => {
-    const sections = m.columns.map(c => `<div class="m-section">${colTitle(c)}${linkList(c)}</div>`).join("");
+    const sections = m.columns.flatMap(blocks).map(c => `<div class="m-section">${colTitle(c)}${linkList(c)}</div>`).join("");
     const feats = m.features.map(feature).join("");
     return `<div class="level level-sub" id="m-${m.id}" aria-hidden="true">
       <button class="m-back" data-back>${chevron("left")}<span>${esc(m.label)}</span></button>
