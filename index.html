@@ -1094,7 +1094,7 @@ function memberCard(kind) {
     `<div class="member-card"><p class="eyebrow">${eyebrow}</p><p class="big">${big}</p><a class="text-link" href="#">${link} →</a>${fine ? `<p class="fine">${fine}</p>` : ""}</div>`;
   if (kind === "lifetime") return card("Lifetime member", "You get 10% off eligible items and free shipping over $60.", "Membership details");
   if (kind === "manage") return card("Annual member", "You get 10% off eligible items and free shipping over $60.", "Manage membership", "Renews May 12, 2027");
-  return card("Membership", "Save 10% on every eligible order (and other perks).", "Join to save");
+  return card("Membership", "Save 10% on eligible items (and other perks).", "Join to save");
 }
 function renderAccount() {
   const u = state.user;
