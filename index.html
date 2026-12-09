@@ -652,7 +652,6 @@
       <span class="proto-label">Landed on</span>
       <div class="proto-seg" role="group" aria-label="Landed on">
         <button data-landed="home" aria-pressed="true">Homepage</button>
-        <button data-landed="product" aria-pressed="false">PLP / PDP</button>
         <button data-landed="email" aria-pressed="false">From email</button>
       </div>
     </div>
@@ -1214,7 +1213,6 @@ document.getElementById("protoAdd").addEventListener("click", e => {
    signed-in accounts manage email in their account and are already signed in.
    Email pop-up:
    - First visit, homepage: 8 sec after landing (6–10 sec converts best).
-   - First visit, PLP / PDP (search, social): pop-up 8 sec into the 2nd page.
    - Came from an email: no pop-up, they're already on the list.
    - Returning visit: no pop-up.
    - Once closed or signed up, it doesn't come back this visit.
@@ -1228,7 +1226,7 @@ const joinForm = document.getElementById("joinForm"), joinDone = document.getEle
 const joinEmail = document.getElementById("joinEmail"), joinEmailInput = document.getElementById("joinEmailInput"), joinError = document.getElementById("joinError");
 const protoEl = document.querySelector(".proto");
 const scenario = { visit: "new", landed: "home" };
-let session, popTimers = [], tipTimer = null, popWaiting = false, pageViews = 1;
+let session, popTimers = [], tipTimer = null;
 
 const signedOut = () => state.user === "signed-out";
 const busy = () => layer || header.classList.contains("is-open") || drawer.classList.contains("is-open") || joinPop.classList.contains("is-open");
@@ -1238,7 +1236,7 @@ const setProtoH = () => document.documentElement.style.setProperty("--proto-h", 
 function showPop() {
   if (!signedOut() || session.joined || session.popShown) return;
   if (busy()) { later(600, showPop); return; }              // wait for menus and panels to close
-  hideTip(); popWaiting = false; session.popShown = true;
+  hideTip(); session.popShown = true;
   joinForm.hidden = false; joinDone.hidden = true; joinError.hidden = true;
   document.body.classList.add("has-pop"); joinPop.classList.add("is-open");
   const sheet = !desktop.matches;
@@ -1269,7 +1267,6 @@ function ruleText() {
   const tip = "Sign-in tooltip 5 sec after landing, visible for 5.";
   if (scenario.landed === "email") return "Came from an email: they're already on the list, so no pop-up. " + tip;
   if (scenario.visit === "returning") return "Returning visit: they've seen the pop-up, so no pop-up. " + tip;
-  if (scenario.landed === "product") return "First visit, landed on a PLP or PDP: email pop-up 8 sec into their 2nd page (click any link to try it). " + tip;
   return "First visit, homepage: email pop-up 8 sec after landing. Sign-in tooltip 5 sec after the pop-up closes, visible for 5.";
 }
 
@@ -1277,25 +1274,15 @@ function startScenario() {
   popTimers.forEach(clearTimeout); popTimers = []; clearTimeout(tipTimer);
   hideTip(); closePop(false);
   session = { popShown: false, joined: false, tipShown: false };
-  popWaiting = false; pageViews = 1;
   document.getElementById("protoRule").textContent = ruleText();
   if (!signedOut()) return;
   if (scenario.visit === "new" && scenario.landed === "home") return later(8000, showPop);
   later(5000, showTip);
-  if (scenario.visit === "new" && scenario.landed === "product") popWaiting = "page";
 }
 
 window.addEventListener("scroll", () => {
   hideTip();
 }, { passive: true });
-// In the prototype, clicking any placeholder link counts as viewing another page
-document.addEventListener("click", e => {
-  if (popWaiting !== "page") return;
-  const a = e.target.closest('a[href="#"]');
-  if (!a || a.closest(".join-pop, .proto")) return;
-  pageViews += 1;
-  if (pageViews >= 2) { popWaiting = false; later(8000, showPop); }
-});
 document.addEventListener("click", e => { if (!signinTip.contains(e.target)) hideTip(); }, true);
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closePop(); hideTip(); } });
 popDim.addEventListener("click", () => closePop());
