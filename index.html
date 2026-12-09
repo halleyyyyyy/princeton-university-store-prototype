@@ -70,10 +70,10 @@
       transform: translateY(-50%);
       transition: transform .4s var(--ease);
     }
-    /* The header moves up 85px while the icons move down 68px, so on screen they
-       travel just 17px: from the logo row's centre (55px) to the category labels' (38px). */
+    /* The header moves up 85px while the icons move down 47.5px, so on screen they
+       travel 37.5px: from the logo row's centre (55px) to the category labels' (17.5px). */
     .site-header.is-condensed .topbar .utility {
-      transform: translateY(calc(-50% + var(--collapse) - 17px));
+      transform: translateY(calc(-50% + var(--collapse) - 37.5px));
     }
   }
   /* ---------- Messaging bar: one message at a time, rotating ---------- */
@@ -128,13 +128,13 @@
 
   /* Primary nav row */
   .primary {
-    position: relative; height: 60px; padding: 0 var(--margin);
+    position: relative; height: 41px; padding: 0 var(--margin);   /* 10 + 15 label + 15, plus the 1px rule (Figma) */
     border-bottom: 1px solid var(--rule);
   }
   .primary-list { display: flex; gap: 20px; height: 100%; }
   .primary-item { height: 100%; }
   .primary-link {
-    height: 100%; display: flex; align-items: flex-start; padding-top: 30px;
+    height: 100%; display: flex; align-items: flex-start; padding-top: 10px;
     white-space: nowrap; transition: opacity .2s ease;
   }
   .site-header.is-open .primary-link { opacity: .5; }
