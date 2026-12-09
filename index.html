@@ -173,6 +173,7 @@
   .m-section .col-title { font-size: 14px; }
   .link-list { display: flex; flex-direction: column; gap: 15px; }
   .link-list.two-up { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); row-gap: 20px; }
+  .panel .link-list.two-up .nav-link { white-space: nowrap; }   /* small laptops: long names (Swimming & Diving) stay on one line */
   .nav-link { display: inline-block; position: relative; }
   .nav-link::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
@@ -650,9 +651,8 @@
     <div class="proto-row">
       <span class="proto-label">Visit</span>
       <div class="proto-seg" role="group" aria-label="Visit">
-        <button data-visit="new" aria-pressed="true">First time</button>
+        <button data-visit="new" aria-pressed="true">First visit</button>
         <button data-visit="returning" aria-pressed="false">Returning</button>
-        <button data-visit="closed" aria-pressed="false">Closed it before</button>
       </div>
     </div>
     <div class="proto-row">
@@ -728,11 +728,11 @@ const MENUS = [
               { grid: "3 / 6", title: "Highlights", links: ["Bears", "Corkcicle", "Einstein", "Julia Gash", "Princeton In Words", "Princeton Tiger", "Riedel Glassware", "The Letter Collection", "Timeless Tartans", "Vintage"] }],
     features: ["Brand Favorites", "Limited Edition"] },
   { id: "your-princeton", label: "Your Princeton",
-    columns: [{ grid: "1 / 5", title: "Sports", twoUp: true,
+    columns: [{ grid: "1 / 4", title: "Sports", twoUp: true,
                 links: ["Baseball", "Basketball", "Cross Country", "Fencing", "Field Hockey", "Football", "Golf", "Ice Hockey", "Lacrosse", "Pickleball", "Rowing", "Rugby", "Soccer", "Softball", "Squash", "Swimming & Diving", "Tennis", "Track & Field", "Volleyball", "Water Polo", "Wrestling", "Summer Camps"] },
-              { grid: "5 / 7", title: "Class of", links: ["2027", "2028", "2029", "2030", "Personalized"] },
-              { grid: "7 / 9", title: "School", links: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] }],
-    features: ["Personalized Gear"] },
+              { grid: "4 / 5", title: "Class of", links: ["2027", "2028", "2029", "2030", "Personalized"] },
+              { grid: "5 / 7", title: "School", links: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] }],
+    features: ["Personalized Gear", "Princeton Tiger Shop"] },
 ];
 // Feature cards are 3 columns wide and sit flush right: 1 card → 10/13, 2 → 7/13, 3 → 4/13
 const FEATURE_SLOTS = ["1 / 4", "4 / 7", "7 / 10", "10 / 13"];
@@ -1220,13 +1220,13 @@ document.getElementById("protoAdd").addEventListener("click", e => {
 });
 /* ---------- Membership pop-up + sign-in tooltip ----------
    Rules (to confirm with Princeton):
+   One prompt per visit:
    - Signed-in members: never asked to join. No pop-up, no tab, no tooltip.
-   Timing follows cos.com: pop-up first, as soon as the page loads; sign-in tooltip after.
-   - Homepage: pop-up 5 sec after landing.
-   - Every signed-out visitor: sign-in tooltip 5 sec after the pop-up closes
-     (or 5 sec after landing when no pop-up opens), visible for 5 sec.
-   - PLP / PDP (search, social): corner tab right away; pop-up on the 2nd page view.
-   - From an email, or closed it in the last 14 days: corner tab only.
+   - First visit: the join pop-up (with "Already a member? Sign in"), no tooltip.
+     Homepage: 5 sec after landing. PLP / PDP (search, social): corner tab right away,
+     pop-up 5 sec into the 2nd page. From an email: corner tab only.
+   - Returning visit: no pop-up; corner tab, plus the sign-in tooltip if signed out
+     (5 sec after landing, visible for 5 sec).
    - Closing the pop-up leaves the corner tab; its x hides it for the session.
    - Joining hides everything for good. Max once per session.
    - Never over the menu, search, account panel or bag (waits until they close). */
@@ -1256,7 +1256,6 @@ function closePop(showTabAfter = true) {
   document.body.classList.remove("has-pop"); joinPop.classList.remove("is-open"); popDim.classList.remove("is-on");
   if (!layer) document.body.classList.remove("no-scroll");
   if (showTabAfter) showTab();
-  if (session.tipAfterPop) { session.tipAfterPop = false; later(5000, showTip); }   // COS: sign-in prompt follows the pop-up
 }
 function showTab() {
   if (isMember() || session.joined || session.tabClosed) return;
@@ -1277,13 +1276,12 @@ function hideTip() { signinTip.classList.remove("is-on"); clearTimeout(tipTimer)
 
 function ruleText() {
   if (isMember()) return "Signed-in member: never asked to join. No pop-up, corner tab or tooltip.";
-  const out = [];
   const signedOut = state.user === "signed-out";
-  if (signedOut) out.push(scenario.visit !== "closed" && scenario.landed === "home"
-    ? "Signed out, so the sign-in tooltip shows 5 sec after the pop-up closes and stays for 5."
-    : "Signed out, so the sign-in tooltip shows 5 sec after landing and stays for 5.");
-  if (scenario.visit === "closed") out.push("Closed the pop-up in the last 14 days: corner tab only.");
-  else if (scenario.landed === "email") out.push("Came from an email: corner tab only, no pop-up.");
+  if (scenario.visit === "returning") return signedOut
+    ? "Returning visit: they have seen the pop-up, so no pop-up. Corner tab now, and the sign-in tooltip 5 sec after landing (visible for 5) for members who are signed out."
+    : "Returning visit, signed in but not a member: corner tab only.";
+  const out = ["First visit: the join pop-up is the only prompt, no tooltip."];
+  if (scenario.landed === "email") out.push("Came from an email: corner tab only, no pop-up.");
   else if (scenario.landed === "product") out.push("Landed on a PLP or PDP: corner tab now, pop-up 5 sec into their 2nd page. Click any link to try it.");
   else out.push("Landed on the homepage: pop-up opens 5 sec after landing.");
   if (!signedOut) out.push("Signed in but not a member, so the pop-up drops “Already a member? Sign in”.");
@@ -1298,10 +1296,12 @@ function startScenario() {
   document.getElementById("protoRule").textContent = ruleText();
   if (isMember()) return;
   const signedOut = state.user === "signed-out";
-  const popOnLanding = scenario.visit !== "closed" && scenario.landed === "home";
-  if (signedOut && popOnLanding) session.tipAfterPop = true;     // tooltip waits for the pop-up to close
-  else if (signedOut) later(5000, showTip);
-  if (scenario.visit === "closed" || scenario.landed === "email") return later(1000, showTab);
+  if (scenario.visit === "returning") {          // one prompt per visit: the tooltip replaces the pop-up
+    later(1000, showTab);
+    if (signedOut) later(5000, showTip);
+    return;
+  }
+  if (scenario.landed === "email") return later(1000, showTab);
   if (scenario.landed === "product") { later(1000, showTab); popWaiting = "page"; return; }
   later(5000, showPop);
 }
