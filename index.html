@@ -51,7 +51,7 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
   /* Close (X) buttons: no box; keyboard focus shows as a dimmed X instead */
-  .join-close:focus-visible, .search-close:focus-visible, [data-close-layer]:focus-visible { outline: none; opacity: .55; }
+  .join-close:focus-visible, .join-tab-x:focus-visible, .search-close:focus-visible, [data-close-layer]:focus-visible { outline: none; opacity: .55; }
 
   /* ---------- Header ---------- */
   .site-header {
@@ -454,6 +454,28 @@
   .join-error { margin: 0; font-size: 14px; line-height: 1.35; color: #b3261e; }
   .join-done .join-text { margin-bottom: 0; }
 
+  /* Membership pop-up (alternative flow) */
+  .mem-pop { width: 400px; }
+  .mem-pop .mem-eyebrow { margin: 0 40px 10px 0; }
+  .mem-text { margin: 0 0 30px; font-size: 16px; line-height: 1.3; }                       /* Body */
+  .mem-plans { margin: 0 0 20px; border-top: 1px solid var(--rule); }
+  .mem-plans li { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.35; } /* Body Small */
+  .mem-plans li span:last-child { opacity: .6; }
+  .mem-alt { margin: 15px 0 0; font-size: 14px; line-height: 1.35; text-align: center; }
+  .mem-alt button { text-decoration: underline; text-underline-offset: 3px; }
+  .mem-fine { margin-top: 15px; text-align: center; }
+  /* Sticky "Save 10%" tab, left behind when the membership pop-up closes */
+  .join-tab {
+    position: fixed; z-index: 83; right: 20px; bottom: 20px;
+    display: flex; align-items: center; background: var(--ink); color: var(--paper);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .25s ease, transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .join-tab.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .3s var(--ease), visibility 0s; }
+  .join-tab-open { padding: 15px 10px 15px 20px; font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; } /* Button */
+  .join-tab-x { display: grid; place-items: center; width: 44px; height: 44px; }
+  body.has-layer .join-tab { display: none; }   /* stays out of the way of the bag and panels */
+
   .signin-tip {
     position: fixed; z-index: 72; width: 230px; padding: 12px 15px 10px;   /* less below: all caps have no descenders, so this centres them optically */
     background: var(--paper); border: 1px solid var(--ink); text-align: center;
@@ -535,6 +557,7 @@
     .join-pop { border: 0; box-shadow: none; }
     .join-logo { display: block; width: 110px; padding-bottom: 30px; }
     body.has-pop .proto { display: none; } /* keep the prototype bar off the sheet */
+    .join-tab { right: 8px; bottom: calc(var(--proto-h, 0px) + 18px); }
     .proto-pop { width: auto; right: 0; }
   }
   @media (min-width: 1024px) { .drawer { display: none; } }
@@ -642,6 +665,13 @@
   <button class="proto-toggle" id="protoPopToggle" aria-expanded="false" aria-controls="protoPop">Pop-up rules</button>
   <div class="proto-pop" id="protoPop" hidden>
     <div class="proto-row">
+      <span class="proto-label">Pop-up</span>
+      <div class="proto-seg" role="group" aria-label="Pop-up">
+        <button data-flow="email" aria-pressed="true">Tiger List</button>
+        <button data-flow="membership" aria-pressed="false">Membership</button>
+      </div>
+    </div>
+    <div class="proto-row">
       <span class="proto-label">Visit</span>
       <div class="proto-seg" role="group" aria-label="Visit">
         <button data-visit="new" aria-pressed="true">First visit</button>
@@ -684,6 +714,33 @@
     </div>
   </div>
 </div>
+<!-- Membership pop-up (alternative flow): same corner, then shrinks to the sticky tab -->
+<div class="join-pop mem-pop" id="memPop" role="dialog" aria-modal="true" aria-labelledby="memTitle">
+  <div class="join-body">
+    <button class="join-close" id="memClose" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+    </button>
+    <img class="join-logo" src="assets/logo.png" alt="Princeton University Store">
+    <p class="eyebrow mem-eyebrow">Membership</p>
+    <p class="join-title" id="memTitle">Save 10% on eligible items</p>
+    <p class="mem-text">Join once and your discount applies automatically, online and in store.</p>
+    <p class="eyebrow mem-eyebrow">Cost to you</p>
+    <ul class="mem-plans">
+      <li><span>Annual</span><span>$15 a year</span></li>
+      <li><span>Lifetime</span><span>$35 one time</span></li>
+    </ul>
+    <a class="btn btn-dark" href="#" id="memCta">Join now</a>
+    <p class="mem-alt" id="memAlt">Already a member? <button type="button" id="memSignIn">Sign in</button></p>
+    <p class="fine mem-fine">Excludes departmental merch, souvenirs and sale items.</p>
+  </div>
+</div>
+<div class="join-tab" id="memTab">
+  <button class="join-tab-open" id="memTabOpen">Save 10% with membership</button>
+  <button class="join-tab-x" id="memTabX" aria-label="Dismiss membership offer">
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#faf9f5" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+  </button>
+</div>
+
 <!-- Sign-in tooltip under the account icon -->
 <button class="signin-tip" id="signinTip" type="button">Sign in or become a member to access your benefits</button>
 
@@ -1208,46 +1265,62 @@ document.getElementById("protoAdd").addEventListener("click", e => {
   state.justAdded = p.name; renderCart();
   e.stopPropagation();
 });
-/* ---------- Email sign-up pop-up + sign-in tooltip ----------
-   Rules (to confirm with Princeton). Both are for signed-out shoppers only;
-   signed-in accounts manage email in their account and are already signed in.
-   Email pop-up:
+/* ---------- Pop-up flows + sign-in tooltip ----------
+   Two flows to compare (switch in the prototype's Pop-up rules panel).
+   Tiger List (email), signed-out shoppers only:
    - First visit, homepage: 8 sec after landing (6–10 sec converts best).
-   - Came from an email: no pop-up, they're already on the list.
-   - Returning visit: no pop-up.
+   - Came from an email, or returning: no pop-up.
    - Once closed or signed up, it doesn't come back this visit.
-   Sign-in tooltip (like COS), under the account icon, every visit:
-   - 2 sec after the pop-up closes, or 5 sec after landing when there's no pop-up waiting.
-   - Visible for 5 sec; hides on scroll or any click.
-   - Never over the menu, search, account panel or bag (waits until they close). */
-const joinPop = document.getElementById("joinPop"), popDim = document.getElementById("popDim");
-const signinTip = document.getElementById("signinTip");
+   - Sign-in tooltip 2 sec after the pop-up closes, or 5 sec after landing when there's no pop-up.
+   Membership (alternative), anyone who isn't a member:
+   - First visit, homepage: 8 sec after landing. One prompt per visit, so no tooltip
+     (the pop-up already offers "Already a member? Sign in"; hidden when signed in).
+   - Closing leaves the sticky "Save 10% with membership" tab; its x hides it for the visit.
+   - Came from an email, or returning: sticky tab only, plus the sign-in tooltip
+     5 sec after landing if signed out.
+   - Joining hides everything.
+   Tooltip: visible for 5 sec; hides on scroll or any click.
+   Nothing opens over the menu, search, account panel or bag (waits until they close). */
+const joinPop = document.getElementById("joinPop"), memPop = document.getElementById("memPop"), popDim = document.getElementById("popDim");
+const memTab = document.getElementById("memTab"), signinTip = document.getElementById("signinTip");
 const joinForm = document.getElementById("joinForm"), joinDone = document.getElementById("joinDone");
 const joinEmail = document.getElementById("joinEmail"), joinEmailInput = document.getElementById("joinEmailInput"), joinError = document.getElementById("joinError");
 const protoEl = document.querySelector(".proto");
-const scenario = { visit: "new", landed: "home" };
+const scenario = { flow: "email", visit: "new", landed: "home" };
 let session, popTimers = [], tipTimer = null;
 
 const signedOut = () => state.user === "signed-out";
-const busy = () => layer || header.classList.contains("is-open") || drawer.classList.contains("is-open") || joinPop.classList.contains("is-open");
+const membershipFlow = () => scenario.flow === "membership";
+const eligible = () => membershipFlow() ? !isMember() : signedOut();
+const activePop = () => membershipFlow() ? memPop : joinPop;
+const popOpen = () => joinPop.classList.contains("is-open") || memPop.classList.contains("is-open");
+const busy = () => layer || header.classList.contains("is-open") || drawer.classList.contains("is-open") || popOpen();
 const later = (ms, fn) => popTimers.push(setTimeout(fn, ms));
 const setProtoH = () => document.documentElement.style.setProperty("--proto-h", protoEl.offsetHeight + "px");
 
 function showPop() {
-  if (!signedOut() || session.joined || session.popShown) return;
+  if (!eligible() || session.joined || session.popShown) return;
   if (busy()) { later(600, showPop); return; }              // wait for menus and panels to close
   hideTip(); session.popShown = true;
-  joinForm.hidden = false; joinDone.hidden = true; joinError.hidden = true;
-  document.body.classList.add("has-pop"); joinPop.classList.add("is-open");
+  const pop = activePop();
+  if (pop === joinPop) { joinForm.hidden = false; joinDone.hidden = true; joinError.hidden = true; }
+  else { document.getElementById("memAlt").hidden = !signedOut(); memTab.classList.remove("is-on"); }
+  document.body.classList.add("has-pop"); pop.classList.add("is-open");
   const sheet = !desktop.matches;
-  joinPop.setAttribute("aria-modal", sheet);
+  pop.setAttribute("aria-modal", sheet);
   if (sheet) { popDim.classList.add("is-on"); document.body.classList.add("no-scroll"); }
 }
 function closePop(after = true) {
-  if (!joinPop.classList.contains("is-open")) return;
-  document.body.classList.remove("has-pop"); joinPop.classList.remove("is-open"); popDim.classList.remove("is-on");
+  if (!popOpen()) return;
+  document.body.classList.remove("has-pop"); joinPop.classList.remove("is-open"); memPop.classList.remove("is-open"); popDim.classList.remove("is-on");
   if (!layer) document.body.classList.remove("no-scroll");
-  if (after) later(2000, showTip);                        // tooltip follows 2 sec after the pop-up closes
+  if (!after) return;
+  if (membershipFlow()) showTab();                         // membership: shrinks to the sticky tab
+  else later(2000, showTip);                               // Tiger List: tooltip 2 sec after it closes
+}
+function showTab() {
+  if (!membershipFlow() || isMember() || session.joined || session.tabClosed) return;
+  memTab.classList.add("is-on");
 }
 function showTip() {
   if (!signedOut() || session.tipShown) return;
@@ -1263,8 +1336,15 @@ function showTip() {
 function hideTip() { signinTip.classList.remove("is-on"); clearTimeout(tipTimer); }
 
 function ruleText() {
-  if (!signedOut()) return "Signed in: no email pop-up or sign-in tooltip. Email preferences live in their account.";
   const tip = "Sign-in tooltip 5 sec after landing, visible for 5.";
+  if (membershipFlow()) {
+    if (isMember()) return "Member: never asked to join. No pop-up, sticky tab or tooltip.";
+    const so = signedOut();
+    if (scenario.visit === "new" && scenario.landed === "home")
+      return "First visit, homepage: membership pop-up 8 sec after landing. Closing leaves the sticky “Save 10%” tab. One prompt per visit, so no tooltip." + (so ? "" : " Signed in, so the pop-up drops “Already a member? Sign in”.");
+    return (scenario.landed === "email" ? "Came from an email" : "Returning visit") + ": no pop-up, sticky “Save 10%” tab only." + (so ? " " + tip : "");
+  }
+  if (!signedOut()) return "Signed in: no email pop-up or sign-in tooltip. Email preferences live in their account.";
   if (scenario.landed === "email") return "Came from an email: they're already on the list, so no pop-up. " + tip;
   if (scenario.visit === "returning") return "Returning visit: they've seen the pop-up, so no pop-up. " + tip;
   return "First visit, homepage: email pop-up 8 sec after landing. Sign-in tooltip 2 sec after the pop-up closes, visible for 5.";
@@ -1272,11 +1352,12 @@ function ruleText() {
 
 function startScenario() {
   popTimers.forEach(clearTimeout); popTimers = []; clearTimeout(tipTimer);
-  hideTip(); closePop(false);
-  session = { popShown: false, joined: false, tipShown: false };
+  hideTip(); closePop(false); memTab.classList.remove("is-on");
+  session = { popShown: false, joined: false, tipShown: false, tabClosed: false };
   document.getElementById("protoRule").textContent = ruleText();
-  if (!signedOut()) return;
+  if (!eligible()) return;
   if (scenario.visit === "new" && scenario.landed === "home") return later(8000, showPop);
+  if (membershipFlow()) later(1000, showTab);
   later(5000, showTip);
 }
 
@@ -1286,9 +1367,8 @@ window.addEventListener("scroll", () => {
 document.addEventListener("click", e => { if (!signinTip.contains(e.target)) hideTip(); }, true);
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closePop(); hideTip(); } });
 popDim.addEventListener("click", () => closePop());
-document.getElementById("joinClose").addEventListener("click", () => {
-  closePop();
-});
+document.getElementById("joinClose").addEventListener("click", () => closePop());
+document.getElementById("memClose").addEventListener("click", () => closePop());
 joinEmail.addEventListener("submit", e => {
   e.preventDefault();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(joinEmailInput.value.trim())) { joinError.hidden = false; joinEmailInput.focus(); return; }
@@ -1297,6 +1377,14 @@ joinEmail.addEventListener("submit", e => {
   later(3000, () => closePop());
 });
 joinEmailInput.addEventListener("input", () => { joinError.hidden = true; });
+document.getElementById("memCta").addEventListener("click", e => {
+  e.preventDefault(); session.joined = true; closePop(false); memTab.classList.remove("is-on");
+});
+document.getElementById("memSignIn").addEventListener("click", e => {
+  e.stopPropagation(); closePop(); openLayer("account", accountBtn);
+});
+document.getElementById("memTabOpen").addEventListener("click", () => { session.popShown = false; showPop(); });
+document.getElementById("memTabX").addEventListener("click", () => { session.tabClosed = true; memTab.classList.remove("is-on"); });
 signinTip.addEventListener("click", e => { e.stopPropagation(); hideTip(); openLayer("account", accountBtn); });
 
 // Prototype controls for the rules
@@ -1309,7 +1397,7 @@ const pick = (attr, key) => document.querySelectorAll(`[data-${attr}]`).forEach(
   document.querySelectorAll(`[data-${attr}]`).forEach(x => x.setAttribute("aria-pressed", x === b));
   startScenario();
 }));
-pick("visit", "visit"); pick("landed", "landed");
+pick("flow", "flow"); pick("visit", "visit"); pick("landed", "landed");
 document.getElementById("protoReplay").addEventListener("click", startScenario);
 document.querySelectorAll("[data-user]").forEach(b => b.addEventListener("click", startScenario));
 window.addEventListener("resize", setProtoH);
