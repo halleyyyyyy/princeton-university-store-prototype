@@ -448,7 +448,7 @@
   .join-title { margin: 0 40px 10px 0; font-size: 20px; line-height: 1.25; }             /* Heading */
   .join-text { margin: 0 0 30px; font-size: 16px; line-height: 1.3; opacity: .6; }   /* Body, 60% */
   .join-email { display: flex; align-items: center; border-bottom: 1px solid var(--ink); }
-  .join-email input { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: none; font: inherit; font-size: 14px; line-height: 1.35; color: var(--ink); outline: none; } /* Body Small */
+  .join-email input { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: none; font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink); outline: none; } /* Body */
   .join-email input::placeholder { color: var(--ink); opacity: .6; }
   .join-email button { display: grid; place-items: center; width: 36px; height: 36px; margin-right: -10px; }
   .join-error { margin: 10px 0 0; font-size: 14px; line-height: 1.35; color: #b3261e; }
@@ -534,7 +534,6 @@
     .join-body { padding: 25px 20px calc(30px + env(safe-area-inset-bottom)); }
     .join-pop { border: 0; box-shadow: none; }
     .join-logo { display: block; width: 110px; padding-bottom: 30px; }
-    .join-email input { font-size: 16px; }   /* 16px stops iOS zooming into the field */
     body.has-pop .proto { display: none; } /* keep the prototype bar off the sheet */
     .proto-pop { width: auto; right: 0; }
   }
@@ -670,8 +669,8 @@
     </button>
     <img class="join-logo" src="assets/logo.png" alt="Princeton University Store">
     <div class="join-form" id="joinForm">
-      <p class="join-title" id="joinTitle">Sign up for exclusive updates and member offers.</p>
-      <p class="join-text">Get first access to new arrivals, events and news.</p>
+      <p class="join-title" id="joinTitle">Get on the Tiger List</p>
+      <p class="join-text">First access to new arrivals and exclusive offers, direct to your inbox.</p>
       <form class="join-email" id="joinEmail" novalidate>
         <label class="sr-only" for="joinEmailInput">Email address</label>
         <input id="joinEmailInput" type="email" placeholder="Enter email address" autocomplete="email">
@@ -682,8 +681,8 @@
       <p class="join-error" id="joinError" hidden>Enter a valid email address.</p>
     </div>
     <div class="join-done" id="joinDone" hidden>
-      <p class="join-title">You're on the list.</p>
-      <p class="join-text">Look out for new arrivals, events and member offers in your inbox.</p>
+      <p class="join-title">You're on the Tiger List.</p>
+      <p class="join-text">Look out for new arrivals and exclusive offers in your inbox.</p>
     </div>
   </div>
 </div>
