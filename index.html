@@ -317,7 +317,7 @@
   .h-tile-note { margin: 5px 0 0; font-size: 14px; line-height: 1.35; opacity: .6; }          /* Body Small */
 
   /* 1 Hero */
-  .h-hero { position: relative; height: min(78vh, 760px); min-height: 520px; color: var(--paper); }
+  .h-hero { position: relative; height: 560px; color: var(--paper); }   /* same as Baggu: 560 desktop, 420 mobile */
   .h-hero .ph { position: absolute; inset: 0; background: #8d8c86; }
   .h-hero .ph > span { position: absolute; top: 30px; right: var(--margin); opacity: .7; }
   .h-hero-copy { position: absolute; left: var(--margin); bottom: 60px; width: min(560px, calc(100% - 2 * var(--margin))); }
@@ -389,16 +389,32 @@
   .h-story-side p { margin: 0 0 20px; }
 
   /* 10 Footer */
-  .h-foot { margin-top: var(--sec); padding: 60px var(--margin) 40px; border-top: 1px solid var(--rule); }
-  .h-foot .grid { row-gap: 40px; }
-  .h-foot-list { grid-column: 1 / 5; }
-  .h-foot-list .h-sub { margin: 10px 0 20px; }
-  .h-foot-col { grid-column: span 2; }
-  .h-foot-col:first-of-type { grid-column: 6 / 8; }
-  .h-foot-col p { margin: 0 0 20px; font-weight: 700; }
-  .h-foot-col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
-  .h-foot-col a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .h-foot-bottom { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 25px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 12px; opacity: .6; }
+  /* Footer: value props, sign-up + link columns, small compliance row */
+  .h-foot { margin-top: var(--sec); padding: 0 var(--margin) 30px; border-top: 1px solid var(--rule); }
+  .f-main { padding: 60px 0 80px; row-gap: 40px; }
+  .f-list { grid-column: 1 / 5; }
+  .f-list .h-sub { margin: 10px 0 30px; }
+  .f-consent { margin: 15px 0 0; font-size: 12px; line-height: 1.45; opacity: .6; }
+  .f-consent a { text-decoration: underline; text-underline-offset: 2px; }
+  .f-done[hidden] { display: none; }
+  .f-done p { margin: 0; }
+  .f-done p + p { margin-top: 5px; opacity: .6; }
+  .f-social { display: flex; gap: 10px; margin-top: 40px; }
+  .f-social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; }
+  .f-social a:hover { border-color: var(--ink); }
+  .f-col { grid-column: span 2; }
+  .f-col:first-of-type { grid-column: 7 / 9; }
+  .f-col-title { margin: 0 0 20px; font-size: 16px; line-height: 1; font-weight: 700; }   /* Column Title */
+  .f-col-title button { width: 100%; text-align: left; font-weight: inherit; cursor: default; display: flex; justify-content: space-between; }
+  .f-col-title svg { display: none; }
+  .f-col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .f-col a:hover, .f-legal a:hover, .f-legal button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .f-visit { margin: 30px 0 0; font-size: 14px; line-height: 1.35; }
+  .f-visit span { opacity: .6; }
+  .f-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 25px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.45; }
+  .f-legal > span { margin-right: auto; opacity: .6; }
+  .f-legal a, .f-legal button { opacity: .6; display: inline-flex; align-items: center; gap: 6px; }
+  .f-legal a:hover, .f-legal button:hover { opacity: 1; }
   .h-foot-bottom span:first-child { margin-right: auto; }
 
   /* ---------- Shared overlay for search, account (mobile) and bag ---------- */
@@ -626,16 +642,16 @@
     .h-title { font-size: 22px; }
     .h-head { margin-bottom: 20px; }
     .h-head .car-btns { display: none; }                     /* swipe on touch */
-    .h-hero { height: 78vh; min-height: 480px; }
+    .h-hero { height: 420px; }
     .h-hero h1 { font-size: 32px; }
-    .h-hero-copy { bottom: 40px; }
+    .h-hero-copy { bottom: 30px; }
     .h-cats { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 38%; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--margin)); padding: 0 var(--margin); scroll-padding: 0 var(--margin); scroll-snap-type: x mandatory; }
     .h-cats > * { scroll-snap-align: start; }
     .car-track { grid-auto-columns: 62%; margin: 0 calc(-1 * var(--margin)); padding: 0 var(--margin); scroll-padding: 0 var(--margin); }
     .car-track.three { grid-auto-columns: 80%; }
     .h-band { padding: 40px var(--margin); }
     .h-band-main, .h-perks, .h-two-img, .h-two-copy, .h-two.flip .h-two-img, .h-two.flip .h-two-copy,
-    .h-story-main, .h-story-side, .h-foot-list { grid-column: 1 / -1; grid-row: auto; }
+    .h-story-main, .h-story-side, .f-list { grid-column: 1 / -1; grid-row: auto; }
     .h-perks { grid-template-columns: 1fr 1fr; }
     .h-perk { min-height: 130px; padding: 15px; }
     .h-two-img { margin: 0 calc(-1 * var(--margin)); aspect-ratio: 4 / 5; }
@@ -643,7 +659,20 @@
     .h-story-img { aspect-ratio: 4 / 5; margin: 0 calc(-1 * var(--margin)) 20px; }
     .h-tabs { gap: 20px; overflow-x: auto; scrollbar-width: none; }
     .h-tab { white-space: nowrap; }
-    .h-foot-col, .h-foot-col:first-of-type { grid-column: span 6; }
+    .f-main { padding: 40px 0 40px; row-gap: 0; }
+    .f-list { margin-bottom: 40px; }
+    .f-col, .f-col:first-of-type { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
+    .f-col:last-of-type { border-bottom: 1px solid var(--rule); }
+    .f-col-title { margin: 0; font-size: 14px; }                                 /* Column Title Mobile */
+    .f-col-title button { padding: 20px 0; cursor: pointer; align-items: center; }
+    .f-col-title svg { display: block; transition: transform .2s var(--ease); }
+    .f-col.open .f-col-title svg { transform: rotate(180deg); }
+    .f-col ul, .f-col .f-visit { display: none; }
+    .f-col.open ul { display: flex; padding-bottom: 20px; }
+    .f-col.open .f-visit { display: block; margin: 0; padding-bottom: 20px; }
+    .f-social { margin-top: 30px; }
+    .f-legal { gap: 10px 20px; border-top: 0; padding-top: 0; }
+    .f-legal > span { flex-basis: 100%; order: 2; }
 
     .primary, .scrim { display: none; }
     .topbar { display: grid; grid-template-columns: 1fr auto 1fr; height: 55px; }
@@ -1432,6 +1461,52 @@ const tile = (name, note = "") => '<a class="h-tile" href="#">' + ph("Image") + 
 const carBtns = () => '<div class="car-btns"><button class="car-btn" data-car="-1" aria-label="Previous">' + chevron("left") + '</button><button class="car-btn" data-car="1" aria-label="Next">' + chevron("right") + '</button></div>';
 const head = (title, link, carousel, sub = "") => '<div class="h-head"><div><h2 class="h-title">' + esc(title) + '</h2>' + (sub ? '<p class="h-sub">' + esc(sub) + '</p>' : "") + '</div><div class="h-head-end">' + (link ? '<a class="h-link" href="#">' + esc(link) + ' →</a>' : "") + (carousel ? carBtns() : "") + '</div></div>';
 
+/* Footer. Links follow the brief's page list, grouped so there are fewer of them (Shipping + Returns merged).
+   Compliance links sit in the small bottom row. Copy marked TBC needs confirming. */
+const FOOT_COLS = [
+  ["Help", ["Contact Us", "Order Status", "Shipping & Returns", "FAQs"]],
+  ["Shop", ["Membership", "Gift Card Balance", "Upcycle Program"]],
+  ["About", ["Hours & Locations", "Board of Trustees", "Financial Statements (PDF)"]],
+];
+const SOCIAL = {
+  Instagram: '<rect x="2.5" y="2.5" width="13" height="13" rx="3.5"/><circle cx="9" cy="9" r="3"/><circle cx="13" cy="5" r=".6" fill="currentColor"/>',
+  Facebook: '<path d="M10.5 16V9.5h2.2l.3-2.5h-2.5V5.6c0-.7.2-1.2 1.2-1.2h1.4V2.2c-.3 0-1-.1-2-.1-2 0-3.3 1.2-3.3 3.4V7H5.6v2.5h2.2V16"/>',
+  TikTok: '<path d="M11.5 2.5c.3 1.8 1.5 3 3.5 3.2v2.4c-1.3 0-2.5-.4-3.5-1.1v5a4 4 0 1 1-4-4v2.4a1.6 1.6 0 1 0 1.6 1.6V2.5z"/>',
+};
+const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>';
+function renderFooter() {
+  return '<footer class="h-foot">' +
+    '<div class="grid f-main">' +
+      '<div class="f-list"><h2 class="h-title">Get on the Tiger List</h2><p class="h-sub">First access to new arrivals and exclusive offers, direct to your inbox.</p>' +
+        '<form class="join-email" id="footForm" novalidate><label class="sr-only" for="footEmail">Email address</label><input id="footEmail" type="email" placeholder="Enter email address" autocomplete="email">' +
+          '<p class="join-error" id="footError" hidden>Enter a valid email address.</p><button class="btn btn-dark" type="submit">Sign up</button></form>' +
+        '<div class="f-done" id="footDone" hidden><p>You\'re on the Tiger List.</p><p>Look out for new arrivals and exclusive offers in your inbox.</p></div>' +
+        '<p class="f-consent">By signing up, you agree to receive marketing emails from the Princeton University Store. Unsubscribe anytime. See our <a href="#">Privacy Policy</a>.</p>' +
+        '<div class="f-social">' + Object.entries(SOCIAL).map(([n, p]) => '<a href="#" aria-label="' + n + '"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">' + p + '</svg></a>').join("") + '</div></div>' +
+      FOOT_COLS.map(([t, l], i) => '<div class="f-col"><h3 class="f-col-title"><button type="button" aria-expanded="false" aria-controls="fcol' + i + '">' + t + CHEV + '</button></h3>' +
+        '<ul id="fcol' + i + '">' + l.map(x => '<li><a href="#">' + esc(x) + '</a></li>').join("") + '</ul>' +
+        (t === "About" ? '<p class="f-visit">36 University Place, Princeton, NJ<br><span>Open today, 10am–6pm</span></p>' : "") + '</div>').join("") +
+    '</div>' +
+    '<div class="f-legal"><span>© 2026 Princeton University Store. Member-owned since 1905.</span>' +
+      '<a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Accessibility</a><button type="button">Cookie Settings</button>' +
+      '<a href="#"><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.1"><rect x=".6" y=".6" width="24.8" height="10.8" rx="5.4"/><path d="m4.5 6 1.8 1.8L9.5 4.2M16 4l4 4M20 4l-4 4"/></svg>Your Privacy Choices</a></div>' +
+  '</footer>';
+}
+function initFooter(root) {
+  const form = root.querySelector("#footForm"), input = root.querySelector("#footEmail"), err = root.querySelector("#footError");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) { err.hidden = false; input.focus(); return; }
+    form.hidden = true; root.querySelector("#footDone").hidden = false;
+  });
+  input.addEventListener("input", () => { err.hidden = true; });
+  // Mobile: link groups are accordions. Desktop: always open.
+  root.querySelectorAll(".f-col-title button").forEach(b => b.addEventListener("click", () => {
+    if (desktop.matches) return;
+    const col = b.closest(".f-col"), open = !col.classList.contains("open");
+    col.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+  }));
+}
 function renderHome() {
   const H = HOME, el = document.getElementById("home");
   const bundleFull = H.bundle.items.reduce((t, i) => t + i[1], 0);
@@ -1463,14 +1538,9 @@ function renderHome() {
     '<section class="h-sec wrap h-story"><div class="h-story-img ph"><span>Editorial image</span></div><div class="grid">' +
       '<div class="h-story-main"><p class="eyebrow">' + H.story.eyebrow + '</p><h2 class="h-title">' + H.story.title + '</h2></div>' +
       '<div class="h-story-side"><p>' + H.story.body + '</p><a class="h-link" href="#">' + H.story.cta + ' →</a></div></div></section>' +
-    // 10 Footer with the Tiger List
-    '<footer class="h-foot"><div class="grid">' +
-      '<div class="h-foot-list"><h2 class="h-title">Get on the Tiger List</h2><p class="h-sub">First access to new arrivals and exclusive offers, direct to your inbox.</p>' +
-        '<form class="join-email" onsubmit="event.preventDefault()"><label class="sr-only" for="footEmail">Email address</label><input id="footEmail" type="email" placeholder="Enter email address"><button class="btn btn-dark" type="submit">Sign up</button></form></div>' +
-      [["Shop", ["New Arrivals", "Best Sellers", "Apparel", "Gifts"]], ["Help", ["Orders & Returns", "Shipping", "Contact Us", "FAQ"]],
-       ["Membership", ["Join", "Benefits", "Sign In"]], ["About", ["Our Story", "Visit the Store", "Careers"]]]
-        .map(([t, l]) => '<div class="h-foot-col"><p>' + t + '</p><ul>' + l.map(x => '<li><a href="#">' + esc(x) + '</a></li>').join("") + '</ul></div>').join("") +
-      '<div class="h-foot-bottom"><span>© Princeton University Store</span><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Accessibility</a></div></div></footer>';
+    // 10 Footer
+    renderFooter();
+  initFooter(el);
   initHome(el);
 }
 function initHome(el) {
