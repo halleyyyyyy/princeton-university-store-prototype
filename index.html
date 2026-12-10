@@ -62,27 +62,26 @@
   .site-header {
     --collapse: 85px; /* messaging bar (25) + logo row (60) */
     position: sticky; top: 0; z-index: 50; background: var(--paper);
-    transition: transform .4s var(--ease);
   }
-  /* Condensed on scroll down: logo row slides away, category row stays pinned */
-  .site-header.is-condensed { transform: translateY(calc(-1 * var(--collapse))); }
+  /* Condense on scroll (desktop): the logo row moves up exactly as far as the page scrolls,
+     so it never outruns the content. --hide is set from JS (0–85px); --p is 0–1. */
+  .site-header { --hide: 0; --p: 0; transform: translateY(calc(var(--hide) * -1px)); }
   /* Desktop: one set of search/account/bag icons stays put while the logo row
      scrolls away, then settles into the category row. */
   @media (min-width: 1024px) {
     .topbar { position: relative; }
     .topbar .utility {
       position: absolute; right: var(--margin); top: 50%; z-index: 2;
-      transform: translateY(-50%);
-      transition: transform .4s var(--ease);
+      transform: translateY(calc(-50% + var(--p) * (var(--collapse) - 27px)));
     }
     /* Scrolled (condensed): the category row gets 20px above the labels instead of 10px.
        The header moves up 85px and the icons settle on the labels' centre (20 + 8 = 28px),
        so on screen they travel 27px from the logo row's centre (55px). */
-    .primary, .primary-link { transition: height .4s var(--ease), padding .4s var(--ease), opacity .2s ease; }
-    .site-header.is-condensed .primary { height: 52px; }
-    .site-header.is-condensed .primary-link { padding-top: 20px; }
-    .site-header.is-condensed .topbar .utility {
-      transform: translateY(calc(-50% + var(--collapse) - 27px));
+    .site-header .primary { height: calc(42px + var(--p) * 10px); }
+    .site-header .primary-link { padding-top: calc(10px + var(--p) * 10px); }
+    /* When scrolling stops halfway, ease to fully open or fully condensed */
+    .site-header.is-snapping, .site-header.is-snapping .topbar .utility, .site-header.is-snapping .primary, .site-header.is-snapping .primary-link {
+      transition: transform .3s ease-in-out, height .3s ease-in-out, padding .3s ease-in-out, background-color .25s ease, opacity .2s ease;
     }
   }
   /* ---------- Messaging bar: one message at a time, rotating ---------- */
@@ -164,7 +163,7 @@
     transition: height .38s var(--ease), visibility 0s linear .38s;
   }
   /* Open menu: the whole header (logo row, category row, panel and the strip below) turns beige */
-  .site-header { transition: transform .4s var(--ease), background-color .25s ease; }   /* keep the condense slide */
+  .site-header { transition: background-color .25s ease; }
   .site-header.is-open { background: var(--beige); }
   .site-header.is-open .mega { visibility: visible; transition: height .38s var(--ease), visibility 0s; }
   .panel {
@@ -1198,25 +1197,40 @@ document.addEventListener("keydown", e => {
 });
 // Close when keyboard focus leaves the header
 header.addEventListener("focusout", e => { if (!header.contains(e.relatedTarget)) close(); });
-/* ---------- Desktop: condense on scroll (logo hides down, returns up) ---------- */
-const COLLAPSE = 84, THRESHOLD = 6;
-let lastY = window.scrollY, ticking = false;
+/* ---------- Desktop: condense on scroll (logo hides down, returns up) ----------
+   Scroll-linked: the logo row moves 1:1 with the page, never faster. Scrolling down
+   hides up to 85px of it, scrolling up brings it back the same way. If the page
+   stops halfway, it eases to whichever state you were heading towards. */
+const COLLAPSE = 85;
+let lastY = window.scrollY, ticking = false, hide = 0, dir = 0, snapTimer = 0;
+function setHide(v) {
+  hide = v;
+  header.style.setProperty("--hide", v.toFixed(2));
+  header.style.setProperty("--p", (v / COLLAPSE).toFixed(4));
+  header.classList.toggle("is-condensed", v >= COLLAPSE);
+}
 function onScroll() {
   ticking = false;
   const y = Math.max(0, window.scrollY);
-  const delta = y - lastY;
-  if (!desktop.matches || y <= COLLAPSE) header.classList.remove("is-condensed");
-  else if (delta > THRESHOLD) header.classList.add("is-condensed");
-  else if (delta < -THRESHOLD) header.classList.remove("is-condensed");
-  else return; // ignore tiny jitter, keep lastY anchored
-  lastY = y;
+  const delta = y - lastY; lastY = y;
+  if (!desktop.matches) { if (hide) setHide(0); return; }
+  if (delta) dir = Math.sign(delta);
+  header.classList.remove("is-snapping");
+  setHide(Math.min(Math.max(hide + delta, 0), COLLAPSE, y));
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => {
+    if (hide <= 0 || hide >= COLLAPSE) return;
+    header.classList.add("is-snapping");
+    setHide(dir > 0 && window.scrollY > COLLAPSE ? COLLAPSE : 0);
+    setTimeout(() => header.classList.remove("is-snapping"), 320);
+  }, 140);
 }
 window.addEventListener("scroll", () => {
   if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
 }, { passive: true });
 
 window.addEventListener("resize", () => {
-  if (!desktop.matches) { close(); header.classList.remove("is-condensed"); }
+  if (!desktop.matches) { close(); setHide(0); }
   else if (active) { moveIndicator(list.querySelector(`[data-menu="${active}"]`)); sizeMega(); }
   if (desktop.matches && drawer.classList.contains("is-open")) closeDrawer();
 });
