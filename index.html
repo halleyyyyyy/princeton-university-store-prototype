@@ -145,7 +145,7 @@
     height: 100%; display: flex; align-items: flex-start; padding-top: 10px;
     white-space: nowrap; transition: opacity .2s ease;
   }
-  .site-header.is-open .primary-link { opacity: .5; }
+  .site-header.is-open .primary-link { opacity: .6;   /* 5.4:1 on beige (AA) */ }
   .site-header.is-open .primary-link[aria-expanded="true"],
   .site-header.is-open .primary-link:hover { opacity: 1; }
   .indicator {
@@ -218,7 +218,7 @@
     font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; /* Body */
     display: flex; justify-content: space-between; gap: var(--gutter);
   }
-  .mega-foot p { margin: 0; opacity: .5; transition: opacity .2s ease; }
+  .mega-foot p { margin: 0; opacity: .6; transition: opacity .2s ease; }
   .mega-foot p:hover { opacity: 1; }
 
   /* Scrim */
@@ -1698,7 +1698,7 @@ function renderHome() {
       '<div class="car-track">' + H.best.map(id => productCard(byId(id))).join("") + '</div></section>' +
     // 5 Membership band
     '<section class="h-sec h-band"><div class="grid">' +
-      '<div class="h-band-main"><h2 class="h-title join-only">Membership pays for itself (for a lifetime)</h2><h2 class="h-title member-only">Your member perks</h2>' +
+      '<div class="h-band-main"><h2 class="h-title join-only">Membership pays for itself</h2><h2 class="h-title member-only">Your member perks</h2>' +
         '<a class="h-pill h-pill-dark join-only" href="#">Join To Save</a><a class="h-pill h-pill-dark member-only" href="#">Manage Membership</a></div>' +
       '<ul class="h-perks">' + PERKS.map(([ic, t, sub]) => '<li class="h-perk"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">' + PERK_ICONS[ic] + '</svg><p><b>' + t + '</b><span>' + sub + '</span></p></li>').join("") + '</ul></div></section>' +
     // 6 Shop by collection
