@@ -498,6 +498,15 @@
   .h-bundle .h-two-copy .h-pill-dark { margin-top: 0; }
   [data-two="bundle"] .h-two-img > img { object-position: 50% 72%; }
 
+  /* Figma 1:1 — every module is padded 60 (mobile 40) on its own, so two white modules sit 120 apart
+     but a coloured band (category, membership, Your Princeton, bundle) only gets half that on each side */
+  .h-band, .h-yours, .h-bundle { margin-top: calc(var(--sec) / 2); }
+  .h-every + .h-sec, .h-band + .h-sec, .h-yours + .h-sec { margin-top: calc(var(--sec) / 2); }
+  .h-band-main .h-title { margin-bottom: 15px; }                 /* + the pill's 15 = Figma's 30 */
+  .h-two-copy .eyebrow { margin-bottom: 15px; opacity: 1; }      /* Figma: label 15 above the title, full ink */
+  .h-two-copy .h-pill-dark { margin-top: 0; }                    /* body → CTA is the body's 30 only */
+  .h-ytile-name { margin-top: 35px; }                            /* 20 under the image box + 15 above the name */
+
   /* 10 Footer */
   /* Footer: value props, sign-up + link columns, small compliance row */
   /* Dark footer (Figma "10 Footer"): ink at 90%, white type, white rules at 14% */
@@ -842,8 +851,35 @@
     .h-yours-bar { display: contents; }
     .h-yours-bar .h-tabs { margin-bottom: 20px; gap: 20px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
     .h-yours-bar .car-btns { order: 1; margin-top: 20px; padding: 0; }
+    .h-yours .car-track { grid-auto-columns: 69%; }   /* Figma: 232px cards */
+
+    /* ---- Figma mobile 1:1 ---- */
+    /* carousel arrows: small bare chevrons under the cards, left aligned (bigger invisible tap area) */
+    .car-btns { gap: 10px; }
+    .car-btn { position: relative; width: 10px; height: 10px; border: 0; border-radius: 0; background: none; }
+    .car-btn svg { width: 6px; height: 10px; }
+    .car-btn::after { content: ""; position: absolute; inset: -15px -5px; }
+    .car-btn:hover:not(:disabled) { background: none !important; box-shadow: none !important; }
+    .h-every .every-btns { justify-content: flex-start; padding: 0 var(--margin); }
+    .h-every .h-title { text-align: left; }
+    .h-cat-name { margin-top: 15px; }
+    /* Best sellers + collections: title and "Shop All" / "See All" on one row, cards, then the arrows */
+    .h-best, .h-coll { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 15px; row-gap: 20px; }
+    .h-best .h-head, .h-coll .h-head, .h-best .h-head-end, .h-coll .h-head-end { display: contents; }
+    .h-best .h-title, .h-coll .h-title { grid-column: 1; grid-row: 1; align-self: center; }
+    .h-best .h-text-link, .h-coll .h-text-link { display: none; }
+    .h-best .h-link-m, .h-coll .h-link-m { display: inline; grid-column: 2; grid-row: 1; align-self: center; text-decoration: underline; text-underline-offset: 4px; }
+    .h-best .car-track, .h-coll .car-track { grid-column: 1 / -1; grid-row: 2; }
+    .h-best .car-btns, .h-coll .car-btns { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+    /* two-ups: image → copy 20, no extra top padding on the copy */
+    .h-two { row-gap: 20px; }
+    .h-two-copy { padding-top: 0; }
+    .h-band .h-pill-dark { margin-top: 5px; }        /* perks → CTA: 30 + 5 */
+    /* "View Products" on phones: the + circle, like the Figma modules */
+    .vp-btn { padding: 0 16px; }
+    .vp-btn span { max-width: 0; margin-right: 0; }
     .h-ytile { padding: 15px; }
-    .h-ytile-name { margin-top: 10px; }
+    .h-ytile-name { margin-top: 25px; }   /* Figma: 15 under the image box + 10 */
     /* Bundle: photo first, then copy */
     .h-bundle { padding-top: 40px; padding-bottom: 40px; }
     .h-bundle .h-two-img { aspect-ratio: 4 / 5; }
@@ -852,7 +888,7 @@
     .h-bundle .h-two-copy .eyebrow { grid-column: 1 / -1; grid-row: 1; }
     .h-bundle .h-two-copy .h-title { grid-column: 2; grid-row: 2; }
     .h-bundle .h-two-copy > p:not(.eyebrow):not(.h-price) { grid-column: 2; grid-row: 3; }
-    .h-bundle .h-two-copy > .h-price { grid-column: 2; grid-row: 4; margin: 0; }
+    .h-bundle .h-two-copy > p.h-price { grid-column: 2; grid-row: 4; margin: 0; }
     .h-pack { grid-column: 1; grid-row: 2 / 5; width: 80px; margin: 0; padding: 5px; }
     .h-bundle .h-two-copy .h-pill-dark { grid-column: 1 / -1; grid-row: 5; margin-top: 20px; }
     .h-tabs { gap: 20px; overflow-x: auto; scrollbar-width: none; }
@@ -1072,11 +1108,6 @@
     <button data-user="member" aria-pressed="false">Member</button>
     <button data-user="lifetime" aria-pressed="false">Lifetime</button>
   </div>
-  <div class="proto-seg" role="group" aria-label="Hero">
-    <button data-hero="card" aria-pressed="true">Hero: Card</button>
-    <button data-hero="overlay" aria-pressed="false">Overlay</button>
-  </div>
-  <button class="proto-add" id="protoAdd">Add to bag</button>
   <button class="proto-toggle" id="protoPopToggle" aria-expanded="false" aria-controls="protoPop">Pop-up rules</button>
   <div class="proto-pop" id="protoPop" hidden>
     <div class="proto-row">
@@ -1489,7 +1520,9 @@ const cartEl = document.getElementById("cart");
 const bagBtn = document.getElementById("bagBtn");
 let layer = null, layerTrigger = null;
 
+const CART_ENABLED = false;   // mini cart is out of scope for this review: the bag icon and "add" actions only update the count
 function openLayer(name, trigger) {
+  if (name === "cart" && !CART_ENABLED) return;
   if (layer === name) return closeLayer();
   closeLayer(false);
   close();                                   // close any open category menu
@@ -1727,16 +1760,6 @@ function quickAdd(id) {
   if (layer !== "cart") openLayer("cart", bagBtn);
   state.justAdded = p.name; renderCart();
 }
-document.getElementById("protoAdd").addEventListener("click", e => {
-  const p = byId("crew");
-  const existing = state.bag.find(l => l.id === p.id);
-  if (existing) existing.qty += 1;
-  else state.bag.unshift({ id: p.id, name: p.name, meta: ["Size: L", "Orange"], price: p.price, qty: 1 });
-  renderBadge();
-  if (layer !== "cart") openLayer("cart", bagBtn);
-  state.justAdded = p.name; renderCart();
-  e.stopPropagation();
-});
 /* =====================================================================
    Homepage (wireframe). Grey boxes stand in for photography.
    ===================================================================== */
