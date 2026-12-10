@@ -11,11 +11,11 @@
   @font-face { font-family: "ABC Diatype"; src: url("assets/fonts/ABCDiatype-BoldItalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
 
   :root {
-    --ink: #20221f;
-    --paper: #faf9f5;
-    --orange: #ee7f2d;
+    --ink: #000202;       /* Rich Black */
+    --paper: #ffffff;     /* White (was the lightest cream) */
+    --orange: #e77223;    /* Orange */
     --placeholder: #d9d9d9;
-    --rule: rgba(32, 34, 31, .14);
+    --rule: rgba(0, 2, 2, .14);
     --margin: 40px;
     --gutter: 20px;
     --ease: cubic-bezier(.2, .7, .2, 1);
@@ -192,9 +192,9 @@
   }
   .feature-img::before {
     content: ""; display: block; width: 100%; height: 100%;
-    background: rgba(32, 34, 31, 0); transition: background .3s ease;
+    background: rgba(0, 2, 2, 0); transition: background .3s ease;
   }
-  .feature:hover .feature-img::before { background: rgba(32, 34, 31, .06); }
+  .feature:hover .feature-img::before { background: rgba(0, 2, 2, .06); }
   .feature-label { margin-top: 20px; display: inline-block; position: relative; }
   /* Links and card labels are Title Case; the category row stays all caps */
   .panel .link-list, .panel .feature-label, .level-sub .link-list, .level-sub .feature-label { text-transform: none; letter-spacing: 0; }
@@ -255,7 +255,7 @@
   .m-row svg { flex: none; }
   .m-secondary { padding: 30px 20px 35px; display: flex; flex-direction: column; gap: 20px; }
   .m-secondary a { display: flex; align-items: center; gap: 10px; }
-  .m-promo { margin: 0; padding: 20px; background: rgba(238, 127, 45, .1); font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  .m-promo { margin: 0; padding: 20px; background: rgba(231, 114, 35, .1); font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
 
   .m-back {
     position: sticky; top: 0; z-index: 2; background: var(--paper);
@@ -275,7 +275,7 @@
   .m-features::-webkit-scrollbar { display: none; }
   .m-features .feature { flex: 0 0 min(62vw, 280px); scroll-snap-align: start; }
   .m-features .feature-label { margin-top: 15px; }
-  .m-shop-all { font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; display: block; margin: 0 20px 30px; padding: 15px; text-align: center; border: 1px solid var(--ink); }
+  .m-shop-all { font-size: 16px; line-height: 1; letter-spacing: 0; text-transform: none; border-radius: 100px; display: block; margin: 0 20px 30px; padding: 15px; text-align: center; border: 1px solid var(--ink); }
 
   /* Mobile first screen: categories at 20, Semi Bold, Title Case, with dividers */
   .level-root .m-row { font-size: 20px; line-height: 1; }
@@ -335,18 +335,19 @@
   .h-every .h-title { text-align: center; margin-bottom: 30px; }
   .h-cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
   .h-cat { display: flex; flex-direction: column; align-items: center; padding-bottom: 20px; background: #fff; border-radius: 15px; text-align: center; }
-  .h-cat-img { display: block; width: 100%; aspect-ratio: 1; padding: 20px; }
-  .h-cat-img img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .4s var(--ease); }
+  /* Square image area; the photo is positioned inside it so a portrait shot (Kids) can't stretch the card */
+  .h-cat-img { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+  .h-cat-img img { position: absolute; inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); object-fit: contain; display: block; transition: transform .4s var(--ease); }
   .h-cat:hover .h-cat-img img { transform: scale(1.04); }
   .h-cat-name { margin: 15px 0 0; font-weight: 700; }   /* Body Bold */
 
   /* 4 Membership band */
-  .h-band { background: rgba(238, 127, 45, .12); padding: 60px var(--margin); }
+  .h-band { background: rgba(231, 114, 35, .12); padding: 60px var(--margin); }
   .h-band .grid { align-items: center; row-gap: 30px; }
   .h-band-main { grid-column: 1 / 4; }
   .h-band-main .h-title { margin-bottom: 20px; }
   .h-perks { grid-column: 5 / 13; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .h-perk { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; min-height: 160px; padding: 20px; background: rgba(250, 249, 245, .7); }
+  .h-perk { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; min-height: 160px; padding: 20px; background: rgba(255, 255, 255, .7); }
   .h-perk svg { width: 28px; height: 28px; }
   .h-perk p { margin: 0; }
   .h-band .member-only { display: none; }
@@ -366,7 +367,7 @@
   .h-price em { font-style: normal; font-size: 14px; color: #a34f12; }
   .vp-btn {
     position: absolute; left: 20px; bottom: 20px; height: 40px; padding: 0 11px; border-radius: 20px;
-    display: inline-flex; align-items: center; background: rgba(32, 34, 31, .85); color: var(--paper); font-size: 14px;
+    display: inline-flex; align-items: center; background: rgba(0, 2, 2, .85); color: var(--paper); font-size: 14px;
   }
   .vp-btn svg { flex: none; }
   .vp-btn span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s var(--ease), margin .3s var(--ease); }
@@ -374,7 +375,7 @@
   .vp-btn[aria-expanded="true"] { outline: 2px solid var(--paper); outline-offset: 2px; }
   .vp-card {
     position: absolute; left: 20px; bottom: 75px; z-index: 2; width: 360px; max-width: calc(100% - 40px); padding: 0 20px;
-    background: var(--paper); box-shadow: 0 10px 30px rgba(32, 34, 31, .15); text-align: left;
+    background: var(--paper); box-shadow: 0 10px 30px rgba(0, 2, 2, .15); text-align: left;
   }
   .vp-card::after { content: ""; position: absolute; left: 20px; bottom: -6px; width: 12px; height: 12px; background: var(--paper); transform: rotate(45deg); }
   .vp-item { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
@@ -434,10 +435,13 @@
     transition: opacity .3s ease, visibility 0s linear .3s;
   }
   .dim.is-on { opacity: .3; visibility: visible; transition: opacity .3s ease, visibility 0s; }
+  /* CTAs: pill shape, Body type in Title Case (Figma hero button) */
   .btn {
     display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; padding: 0 25px;
-    font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; /* Button */
+    border-radius: 100px; font-size: 16px; line-height: 1; letter-spacing: 0; text-transform: none; /* Body */
+    transition: opacity .2s ease;
   }
+  .btn:hover { opacity: .85; }
   .btn-dark { background: var(--ink); color: var(--paper); }
   .btn-line { border: 1px solid var(--ink); }
   .eyebrow { margin: 0 0 20px; font-size: 12px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; font-weight: 700; opacity: .65; }
@@ -481,7 +485,7 @@
   .s-product { position: relative; display: block; }
   .s-product .img { aspect-ratio: 4 / 5; margin-bottom: 10px; background: var(--placeholder); }
   /* Wishlist save toggle on product cards */
-  .save-btn { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(250, 249, 245, .85); }
+  .save-btn { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .85); }
   .save-btn[aria-pressed="true"] svg path { fill: var(--ink); }
   .wish-btn { position: relative; }
   .s-product .name { margin: 0; font-size: 14px; line-height: 1.35; }
@@ -500,7 +504,7 @@
   /* ---------- Account menu ---------- */
   .account-menu {
     position: fixed; z-index: 72; top: 0; right: var(--margin); width: 340px; padding: 25px;
-    background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 16px 40px rgba(32, 34, 31, .12);
+    background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 16px 40px rgba(0, 2, 2, .12);
     opacity: 0; transform: translateY(-6px); visibility: hidden;
     transition: opacity .2s ease, transform .25s var(--ease), visibility 0s linear .25s;
   }
@@ -509,7 +513,7 @@
   .acct-hello { margin: 0 0 5px; font-size: 20px; line-height: 1.25; }
   .acct-sub { margin: 0 0 20px; font-size: 14px; line-height: 1.35; opacity: .6; }
   .acct-btns { display: flex; flex-direction: column; gap: 10px; }
-  .member-card { margin: 20px 0; padding: 15px; background: rgba(238, 127, 45, .12); }
+  .member-card { margin: 20px 0; padding: 15px; background: rgba(231, 114, 35, .12); }
   .member-card .big { margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
   .member-card .fine { margin-top: 20px; }
   .member-card .text-link + .text-link { display: block; margin-top: 10px; }
@@ -534,7 +538,7 @@
     flex: none; height: 65px; padding: 0 25px; display: flex; align-items: center; justify-content: space-between;
     border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1; letter-spacing: .05em; text-transform: uppercase;
   }
-  .cart-added { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 25px; background: rgba(32, 34, 31, .05); font-size: 14px; line-height: 1.35; }
+  .cart-added { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 25px; background: rgba(0, 2, 2, .05); font-size: 14px; line-height: 1.35; }
   .cart-items { flex: 1; overflow-y: auto; padding: 0 25px; }
   .line { display: grid; grid-template-columns: 80px 1fr auto; gap: 15px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
   .line:last-child { border-bottom: 0; }
@@ -561,7 +565,7 @@
     font-size: 12px;
   }
   .proto-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
-  .proto-seg { display: flex; padding: 2px; border-radius: 999px; background: rgba(32, 34, 31, .06); }
+  .proto-seg { display: flex; padding: 2px; border-radius: 999px; background: rgba(0, 2, 2, .06); }
   .proto-seg button { padding: 6px 10px; border-radius: 999px; }
   .proto-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .proto-add { padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; }
@@ -575,7 +579,7 @@
   .join-pop {
     position: fixed; z-index: 85; right: 20px; bottom: 20px; width: 360px;   /* corner card, page stays usable */
     display: grid; grid-template-columns: 1fr; background: var(--paper);
-    border: 1px solid var(--rule); box-shadow: 0 16px 40px rgba(32, 34, 31, .12);
+    border: 1px solid var(--rule); border-radius: 15px; overflow: hidden; box-shadow: 0 16px 40px rgba(0, 2, 2, .12);
     opacity: 0; visibility: hidden; transform: translateY(12px);
     transition: opacity .25s ease, transform .35s var(--ease), visibility 0s linear .35s;
   }
@@ -586,7 +590,8 @@
   .join-title { margin: 0 40px 10px 0; font-size: 20px; line-height: 1.25; }             /* Heading */
   .join-text { margin: 0 0 30px; font-size: 16px; line-height: 1.3; opacity: .6; }   /* Body, 60% */
   .join-email { display: flex; flex-direction: column; gap: 10px; }
-  .join-email input { height: 50px; padding: 0 15px; border: 1px solid var(--ink); border-radius: 0; background: none; font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink); outline: none; } /* Body */
+  /* Fields: pill shape, cream fill, no outline (matches the CTAs). Focus shows a 1px ink ring. */
+  .join-email input { height: 50px; padding: 0 25px; border: 0; border-radius: 100px; background: #edebe5; font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink); outline: none; } /* Body */
   .join-email input::placeholder { color: var(--ink); opacity: .6; }
   .join-email input:focus-visible { box-shadow: inset 0 0 0 1px var(--ink); }
   .join-error { margin: 0; font-size: 14px; line-height: 1.35; color: #b3261e; }
@@ -605,12 +610,12 @@
   /* Sticky "Save 10%" tab, left behind when the membership pop-up closes */
   .join-tab {
     position: fixed; z-index: 83; right: 20px; bottom: 20px;
-    display: flex; align-items: center; background: var(--ink); color: var(--paper);
+    display: flex; align-items: center; background: var(--ink); color: var(--paper); border-radius: 100px;
     opacity: 0; visibility: hidden; transform: translateY(10px);
     transition: opacity .25s ease, transform .3s var(--ease), visibility 0s linear .3s;
   }
   .join-tab.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .3s var(--ease), visibility 0s; }
-  .join-tab-open { padding: 15px 10px 15px 20px; font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; } /* Button */
+  .join-tab-open { padding: 14px 5px 14px 20px; font-size: 16px; line-height: 1; } /* Body */
   .join-tab-x { display: grid; place-items: center; width: 44px; height: 44px; }
   body.has-layer .join-tab { display: none; }   /* stays out of the way of the bag and panels */
 
@@ -660,7 +665,7 @@
     .h-hero-copy > p:not(.eyebrow) { max-width: none; }
     .h-every { padding: 40px 0; }
     .h-every .h-title { margin-bottom: 20px; padding: 0 var(--margin); }
-    .h-cat-img { padding: 15px; }
+    .h-cat-img img { inset: 15px; width: calc(100% - 30px); height: calc(100% - 30px); }
     .h-cat-name { margin-top: 5px; }
     .h-cats { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 38%; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--margin)); padding: 0 var(--margin); scroll-padding: 0 var(--margin); scroll-snap-type: x mandatory; }
     .h-every .h-cats { margin: 0; }
@@ -722,7 +727,7 @@
       border: 0; border-radius: 14px 14px 0 0; transform: translateY(100%);
     }
     .account-menu.is-open { transform: none; }
-    .sheet-handle { display: block; width: 36px; height: 4px; margin: 0 auto 20px; border-radius: 2px; background: rgba(32, 34, 31, .2); }
+    .sheet-handle { display: block; width: 36px; height: 4px; margin: 0 auto 20px; border-radius: 2px; background: rgba(0, 2, 2, .2); }
 
     .proto { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; }
     .proto-label { display: none; }
@@ -732,7 +737,7 @@
 
     .join-pop {
       left: 0; right: 0; top: auto; bottom: 0; width: auto; grid-template-columns: 1fr;
-      border-radius: 14px 14px 0 0; opacity: 1; transform: translateY(100%);
+      border-radius: 15px 15px 0 0; opacity: 1; transform: translateY(100%);
     }
     .join-pop.is-open { transform: none; }
     .join-body { padding: 25px 20px calc(30px + env(safe-area-inset-bottom)); }
@@ -753,11 +758,11 @@
 <header class="site-header" id="header">
   <div class="announcement" role="region" aria-roledescription="carousel" aria-label="Store messages">
     <button class="ann-arrow" data-ann="-1" aria-label="Previous message">
-      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="#20221F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1 1 5l4 4"/></svg>
+      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="#000202" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1 1 5l4 4"/></svg>
     </button>
     <div class="ann-track" id="annTrack" aria-live="polite"></div>
     <button class="ann-arrow" data-ann="1" aria-label="Next message">
-      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="#20221F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4-4 4"/></svg>
+      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="#000202" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4-4 4"/></svg>
     </button>
   </div>
 
@@ -765,28 +770,28 @@
     <!-- Mobile only: menu + search on the left -->
     <div class="topbar-left">
       <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
-        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
       </button>
       <button class="icon-btn" data-open-search aria-label="Search" aria-controls="searchPanel">
-        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M14.875 14.875 11.8 11.8m1.658-4.008a5.667 5.667 0 1 1-11.333 0 5.667 5.667 0 0 1 11.333 0Z" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M14.875 14.875 11.8 11.8m1.658-4.008a5.667 5.667 0 1 1-11.333 0 5.667 5.667 0 0 1 11.333 0Z" stroke="#000202" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
     </div>
     <a class="logo" href="#" aria-label="Princeton University Store home"><img src="assets/logo.png" alt=""></a>
     <div class="utility">
       <button class="icon-btn desktop-only" data-open-search aria-label="Search" aria-controls="searchPanel">
-        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M14.875 14.875 11.8 11.8m1.658-4.008a5.667 5.667 0 1 1-11.333 0 5.667 5.667 0 0 1 11.333 0Z" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M14.875 14.875 11.8 11.8m1.658-4.008a5.667 5.667 0 1 1-11.333 0 5.667 5.667 0 0 1 11.333 0Z" stroke="#000202" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
       <button class="icon-btn account-btn" id="accountBtn" aria-label="Account" aria-haspopup="dialog" aria-controls="accountMenu" aria-expanded="false">
-        <svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg>
+        <svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg>
         <!-- Desktop only: shows who is signed in, without opening the menu -->
         <span class="acct-greet" id="acctGreet" hidden><span class="acct-greet-name">Hi, Alex</span></span>
       </button>
       <a class="icon-btn wish-btn desktop-only" id="wishBtn" href="#" aria-label="Wishlist">
-        <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg>
+        <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg>
         <span class="bag-count" id="wishCount" aria-hidden="true" hidden></span>
       </a>
       <button class="icon-btn bag-btn" id="bagBtn" aria-label="Bag" aria-controls="cart" aria-expanded="false">
-        <svg width="16" height="16" viewBox="0 0 16.1 16.05" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.404 4h13.292c.333 0 .604.28.604.625v10c0 .345-.27.625-.604.625H1.404A.615.615 0 0 1 .8 14.625v-10C.8 4.28 1.07 4 1.404 4Z"/><path d="M5.05 6V3.778c0-.737.316-1.443.879-1.964A3.12 3.12 0 0 1 8.05 1c.796 0 1.559.293 2.121.814.563.52.879 1.227.879 1.964V6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16.1 16.05" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.404 4h13.292c.333 0 .604.28.604.625v10c0 .345-.27.625-.604.625H1.404A.615.615 0 0 1 .8 14.625v-10C.8 4.28 1.07 4 1.404 4Z"/><path d="M5.05 6V3.778c0-.737.316-1.443.879-1.964A3.12 3.12 0 0 1 8.05 1c.796 0 1.559.293 2.121.814.563.52.879 1.227.879 1.964V6"/></svg>
         <span class="bag-count" id="bagCount" aria-hidden="true"></span>
       </button>
     </div>
@@ -805,7 +810,7 @@
   <div class="drawer-top">
     <a class="logo" href="#" aria-label="Princeton University Store home"><img src="assets/logo.png" alt=""></a>
     <button class="icon-btn" id="drawerClose" aria-label="Close menu">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
     </button>
   </div>
   <div class="drawer-viewport" id="drawerViewport"></div>
@@ -816,12 +821,12 @@
 <!-- Search: Shopify Search & Discovery predictive search -->
 <div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-label="Search">
   <form class="search-bar" id="searchForm" role="search">
-    <svg width="20" height="20" viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M14.875 14.875 11.8 11.8m1.658-4.008a5.667 5.667 0 1 1-11.333 0 5.667 5.667 0 0 1 11.333 0Z" stroke="#20221F" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg width="20" height="20" viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M14.875 14.875 11.8 11.8m1.658-4.008a5.667 5.667 0 1 1-11.333 0 5.667 5.667 0 0 1 11.333 0Z" stroke="#000202" stroke-width="1.4" stroke-linecap="round"/></svg>
     <label class="sr-only" for="searchInput">Search the store</label>
     <input id="searchInput" type="search" placeholder="Search products, collections and more" autocomplete="off" aria-controls="searchBody">
     <button type="button" class="search-clear" id="searchClear" hidden>Clear</button>
     <button type="button" class="icon-btn search-close" data-close-layer aria-label="Close search">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
     </button>
     <button type="button" class="search-cancel" data-close-layer>Cancel</button>
   </form>
@@ -877,7 +882,7 @@
 <div class="join-pop" id="joinPop" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
   <div class="join-body">
     <button class="join-close" id="joinClose" aria-label="Close">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
     </button>
     <img class="join-logo" src="assets/logo.png" alt="Princeton University Store">
     <div class="join-form" id="joinForm">
@@ -887,7 +892,7 @@
         <label class="sr-only" for="joinEmailInput">Email address</label>
         <input id="joinEmailInput" type="email" placeholder="Enter email address" autocomplete="email">
         <p class="join-error" id="joinError" hidden>Enter a valid email address.</p>
-        <button class="btn btn-dark" type="submit">Sign up</button>
+        <button class="btn btn-dark" type="submit">Sign Up</button>
       </form>
     </div>
     <div class="join-done" id="joinDone" hidden>
@@ -900,7 +905,7 @@
 <div class="join-pop mem-pop" id="memPop" role="dialog" aria-modal="true" aria-labelledby="memTitle">
   <div class="join-body">
     <button class="join-close" id="memClose" aria-label="Close">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
     </button>
     <img class="join-logo" src="assets/logo.png" alt="Princeton University Store">
     <p class="eyebrow mem-eyebrow">Membership</p>
@@ -911,15 +916,15 @@
       <li><span>Annual</span><span>$15 a year</span></li>
       <li><span>Lifetime</span><span>$35 one time</span></li>
     </ul>
-    <a class="btn btn-dark" href="#" id="memCta">Join now</a>
+    <a class="btn btn-dark" href="#" id="memCta">Join Now</a>
     <p class="mem-alt" id="memAlt">Already a member? <button type="button" id="memSignIn">Sign in</button></p>
     <p class="fine mem-fine">Excludes departmental merch, souvenirs and sale items.</p>
   </div>
 </div>
 <div class="join-tab" id="memTab">
-  <button class="join-tab-open" id="memTabOpen">Save 10% with membership</button>
+  <button class="join-tab-open" id="memTabOpen">Save 10% With Membership</button>
   <button class="join-tab-x" id="memTabX" aria-label="Dismiss membership offer">
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#faf9f5" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
   </button>
 </div>
 
@@ -963,7 +968,7 @@ const FEATURE_SLOTS = ["1 / 4", "4 / 7", "7 / 10", "10 / 13"];
 const featureSlot = (i, n) => FEATURE_SLOTS[FEATURE_SLOTS.length - n + i];
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const chevron = dir => `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#20221F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="${dir === "left" ? "M7 1 1 7l6 6" : "M1 1l6 6-6 6"}"/></svg>`;
+const chevron = dir => `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#000202" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="${dir === "left" ? "M7 1 1 7l6 6" : "M1 1l6 6-6 6"}"/></svg>`;
 const linkList = (c) => `<ul class="link-list${c.twoUp ? " two-up" : ""}">${c.links.map(l => `<li><a class="nav-link" href="#">${esc(l)}</a></li>`).join("")}</ul>`;
 const blocks = (c) => c.stack || [c];   // a column can stack several titled lists
 const colTitle = (c) => c.title ? `<p class="col-title">${esc(c.title)}</p>` : "";
@@ -1097,7 +1102,7 @@ viewport.innerHTML =
        `<li><button class="m-row" data-sub="${m.id}"><span>${esc(m.label)}</span>${chevron("right")}</button></li>`).join("")}
      </ul>
      <div class="m-secondary">
-       <button type="button" class="m-account" data-drawer-account><svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg><span class="m-account-text" id="drawerAccountText">Sign In / Account</span></button>
+       <button type="button" class="m-account" data-drawer-account><svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg><span class="m-account-text" id="drawerAccountText">Sign In / Account</span></button>
        <a href="#">Wishlist</a>
        <a href="#">Gift Cards</a>
        <a href="#">Help</a>
@@ -1111,7 +1116,7 @@ viewport.innerHTML =
       <button class="m-back" data-back>${chevron("left")}<span>${esc(m.label)}</span></button>
       ${sections}
       <div class="m-features">${feats}</div>
-      ${m.noShopAll ? "" : `<a class="m-shop-all" href="#">Shop all ${esc(m.label)}</a>`}
+      ${m.noShopAll ? "" : `<a class="m-shop-all" href="#">Shop All ${esc(m.label)}</a>`}
       <p class="m-promo"><a class="nav-link" href="#">Become a member</a> for 10% off all orders</p>
     </div>`;
   }).join("");
@@ -1286,7 +1291,7 @@ const mark = (text, q) => {
   const i = text.toLowerCase().indexOf(q);
   return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
 };
-const productCard = p => `<div class="s-product"><a href="#"><div class="img"></div><p class="name">${esc(p.name)}</p><p class="price">${p.from ? "From " : ""}${money(p.price)}</p></a><button type="button" class="save-btn" data-save="${p.id}" aria-pressed="${state.wishlist.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist"><svg width="16" height="14" viewBox="0 0 18 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg></button></div>`;
+const productCard = p => `<div class="s-product"><a href="#"><div class="img"></div><p class="name">${esc(p.name)}</p><p class="price">${p.from ? "From " : ""}${money(p.price)}</p></a><button type="button" class="save-btn" data-save="${p.id}" aria-pressed="${state.wishlist.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist"><svg width="16" height="14" viewBox="0 0 18 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg></button></div>`;
 function renderSearch(raw) {
   const q = raw.trim().toLowerCase();
   searchClear.hidden = !q;
@@ -1336,7 +1341,7 @@ function renderAccount() {
   accountMenu.innerHTML = u === "signed-out"
     ? `${top}<p class="acct-hello">Welcome</p>
        <p class="acct-sub">Sign in to track orders, manage your membership and check out faster.</p>
-       <div class="acct-btns"><button class="btn btn-dark" data-set-user="signed-in">Sign in</button><a class="btn btn-line" href="#">Create account</a></div>
+       <div class="acct-btns"><button class="btn btn-dark" data-set-user="signed-in">Sign In</button><a class="btn btn-line" href="#">Create Account</a></div>
        ${memberCard("join")}
        <div class="acct-links"><a href="#">Orders</a><a href="#">Help</a></div>`
     : `${top}<p class="acct-hello">Hi, Alex</p>
@@ -1373,15 +1378,15 @@ function renderBadge() {
 function renderCart() {
   const n = bagQty();
   const head = `<div class="cart-head"><span>Bag${n ? ` (${n})` : ""}</span>
-    <button class="icon-btn" data-close-layer aria-label="Close bag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>`;
+    <button class="icon-btn" data-close-layer aria-label="Close bag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>`;
   if (!n) {
-    cartEl.innerHTML = head + `<div class="cart-empty"><p class="acct-hello">Your bag is empty</p><p class="fine">Find something orange and black.</p><a class="btn btn-dark" href="#">Shop best sellers</a></div>`;
+    cartEl.innerHTML = head + `<div class="cart-empty"><p class="acct-hello">Your bag is empty</p><p class="fine">Find something orange and black.</p><a class="btn btn-dark" href="#">Shop Best Sellers</a></div>`;
     return;
   }
   const subtotal = state.bag.reduce((s, l) => s + l.price * l.qty, 0);
   const savings = Math.round(subtotal * 0.1 * 100) / 100;
   const added = state.justAdded ? `<div class="cart-added" role="status">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7.5 3 3 7-7"/></svg>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7.5 3 3 7-7"/></svg>
       Added to bag: ${esc(state.justAdded)}</div>` : "";
   const lines = state.bag.map(l => `<div class="line" data-line="${l.id}">
       <div class="img"></div>
@@ -1396,7 +1401,7 @@ function renderCart() {
     <div class="cart-foot">${member}
       <div class="sum-row total"><span>Subtotal</span><span>${money(isMember() ? subtotal - savings : subtotal)}</span></div>
       <p class="fine">Shipping or in-store pickup, taxes and discount codes are added at checkout.</p>
-      <a class="btn btn-dark" href="#">Checkout</a><a class="btn btn-line" href="#">View bag</a></div>`;
+      <a class="btn btn-dark" href="#">Checkout</a><a class="btn btn-line" href="#">View Bag</a></div>`;
 }
 cartEl.addEventListener("click", e => {
   const line = e.target.closest("[data-line]");
@@ -1497,7 +1502,7 @@ function renderFooter() {
     '<div class="grid f-main">' +
       '<div class="f-list"><h2 class="h-title">Get on the Tiger List</h2><p class="h-sub">First access to new arrivals and exclusive offers, direct to your inbox.</p>' +
         '<form class="join-email" id="footForm" novalidate><label class="sr-only" for="footEmail">Email address</label><input id="footEmail" type="email" placeholder="Enter email address" autocomplete="email">' +
-          '<p class="join-error" id="footError" hidden>Enter a valid email address.</p><button class="btn btn-dark" type="submit">Sign up</button></form>' +
+          '<p class="join-error" id="footError" hidden>Enter a valid email address.</p><button class="btn btn-dark" type="submit">Sign Up</button></form>' +
         '<div class="f-done" id="footDone" hidden><p>You\'re on the Tiger List.</p><p>Look out for new arrivals and exclusive offers in your inbox.</p></div>' +
         '<p class="f-consent">By signing up, you agree to receive marketing emails from the Princeton University Store. Unsubscribe anytime. See our <a href="#">Privacy Policy</a>.</p>' +
         '<div class="f-social">' + Object.entries(SOCIAL).map(([n, p]) => '<a href="#" aria-label="' + n + '"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">' + p + '</svg></a>').join("") + '</div></div>' +
@@ -1597,7 +1602,7 @@ function initHome(el) {
     const id = b.closest("[data-two]").dataset.two;
     card = document.createElement("div"); card.className = "vp-card";
     card.innerHTML = PRODUCTS[id].map(p => '<a class="vp-item" href="#"><span class="thumb"></span><span><p class="name">' + esc(p.name) + '</p><p class="price">' + money(p.price) + '</p></span></a>').join("") +
-      (id === "bundle" ? '<button class="btn btn-dark" type="button" id="addBundle">Add bundle to bag</button>' : "");
+      (id === "bundle" ? '<button class="btn btn-dark" type="button" id="addBundle">Add Bundle to Bag</button>' : "");
     b.parentElement.appendChild(card); b.setAttribute("aria-expanded", "true"); cardBtn = b;
   }));
   document.addEventListener("click", e => { if (card && !card.contains(e.target)) closeCard(); });
