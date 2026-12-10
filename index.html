@@ -280,7 +280,7 @@
   .m-features::-webkit-scrollbar { display: none; }
   .m-features .feature { flex: 0 0 min(62vw, 280px); scroll-snap-align: start; }
   .m-features .feature-label { margin-top: 15px; }
-  .m-shop-all { font-size: 16px; line-height: 1; letter-spacing: 0; text-transform: none; border-radius: 100px; display: block; margin: 0 20px 30px; padding: 15px; text-align: center; border: 1px solid var(--ink); }
+  .m-shop-all { font-size: 16px; line-height: 1; letter-spacing: 0; text-transform: none; border-radius: 100px; display: flex; align-items: center; justify-content: center; height: 40px; margin: 0 20px 30px; padding: 0 20px; border: 1px solid var(--ink); }
 
   /* Mobile first screen: categories at 20, Semi Bold, Title Case, with dividers */
   .level-root .m-row { font-size: 20px; line-height: 1; }
@@ -471,7 +471,7 @@
   .dim.is-on { opacity: .3; visibility: visible; transition: opacity .3s ease, visibility 0s; }
   /* CTAs: pill shape, Body type in Title Case (Figma hero button) */
   .btn {
-    display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; padding: 0 25px;
+    display: flex; align-items: center; justify-content: center; width: 100%; height: 40px; padding: 0 20px;   /* all CTAs 40px */
     border-radius: 100px; font-size: 16px; line-height: 1; letter-spacing: 0; text-transform: none; /* Body */
     transition: opacity .2s ease;
   }
@@ -643,7 +643,7 @@
   .join-text { margin: 0 0 30px; font-size: 16px; line-height: 1.3; opacity: .6; }   /* Body, 60% */
   .join-email { display: flex; flex-direction: column; gap: 10px; }
   /* Fields: pill shape, cream fill, no outline (matches the CTAs). Focus shows a 1px ink ring. */
-  .join-email input { height: 50px; padding: 0 25px; border: 0; border-radius: 100px; background: var(--beige); font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink); outline: none; } /* Body */
+  .join-email input { height: 40px; padding: 0 20px; border: 0; border-radius: 100px; background: var(--beige); font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink); outline: none; } /* Body */
   .join-email input::placeholder { color: var(--ink); opacity: .6; }
   .join-email input:focus-visible { box-shadow: inset 0 0 0 1px var(--ink); }
   .join-error { margin: 0; font-size: 14px; line-height: 1.35; color: #b3261e; }
@@ -667,8 +667,8 @@
     transition: opacity .25s ease, transform .3s var(--ease), visibility 0s linear .3s;
   }
   .join-tab.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .3s var(--ease), visibility 0s; }
-  .join-tab-open { padding: 14px 5px 14px 20px; font-size: 16px; line-height: 1; } /* Body */
-  .join-tab-x { display: grid; place-items: center; width: 44px; height: 44px; }
+  .join-tab-open { padding: 12px 5px 12px 20px; font-size: 16px; line-height: 1; } /* Body */
+  .join-tab-x { display: grid; place-items: center; width: 40px; height: 40px; }
   body.has-layer .join-tab { display: none; }   /* stays out of the way of the bag and panels */
 
   .signin-tip {
