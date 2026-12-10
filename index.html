@@ -195,12 +195,11 @@
   }
   .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
 
-  /* Feature card (Figma "Desktop / Feature card"): white rounded square with the product photo and a heart */
+  /* Feature card (Figma "Desktop / Feature card"): white rounded square with the product photo (no heart in the menus) */
   .feature { grid-row: 1; position: relative; }
   .feature > a { display: block; }
   .feature-img { aspect-ratio: 1; background: #fff; border-radius: 15px; overflow: hidden; }
-  .feature-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
-  .feature .save-btn { top: 3px; right: 3px; }
+  .feature-img img { width: 100%; height: 100%; padding: 8%; object-fit: contain; display: block; transition: transform .5s var(--ease); }   /* product shots sit inside the white card, off the edges */
 
   .feature-label { margin-top: 20px; display: inline-block; position: relative; }
   /* Links and card labels are Title Case; the category row stays all caps */
@@ -482,6 +481,11 @@
   /* Open (Figma): the label collapses and the button becomes a black × circle */
   .h-two-img .vp-btn[aria-expanded="true"], .h-story-img .vp-btn[aria-expanded="true"] { padding: 0 16px; }
   .h-two-img .vp-btn[aria-expanded="true"] span, .h-story-img .vp-btn[aria-expanded="true"] span { max-width: 0; margin-right: 0; }
+  /* open: hovering the × itself spells out "Close Products" */
+  .h-two-img .vp-btn[aria-expanded="true"]:hover, .h-story-img .vp-btn[aria-expanded="true"]:hover,
+  .h-two-img .vp-btn[aria-expanded="true"]:focus-visible, .h-story-img .vp-btn[aria-expanded="true"]:focus-visible { padding: 0 16px 0 20px; }
+  .h-two-img .vp-btn[aria-expanded="true"]:hover span, .h-story-img .vp-btn[aria-expanded="true"]:hover span,
+  .h-two-img .vp-btn[aria-expanded="true"]:focus-visible span, .h-story-img .vp-btn[aria-expanded="true"]:focus-visible span { max-width: 140px; margin-right: 16px; }
   .h-story-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
   .h-story-main { max-width: 670px; }
   .h-story-main p { max-width: 555px; margin: 15px 0 0; }
@@ -1200,7 +1204,7 @@
 const CLOTHING = ["Tops", "Sweatshirts", "Sweaters", "Bottoms", "Outerwear", "Performance", "All"];
 const MENUS = [
   { id: "top-picks", label: "Top Picks", noShopAll: true,
-    columns: [{ grid: "1 / 3", links: ["New Arrivals", "Best Sellers", "Sale"] }],
+    columns: [{ grid: "1 / 3", links: ["New Arrivals", "Best Sellers", "Sale", "Gift Cards"] }],
     features: ["The Standards", "The Letter Collection", "Gifts Under $50"] },
   { id: "apparel", label: "Apparel",
     columns: [{ grid: "1 / 3", title: "Men & Unisex", links: CLOTHING },
@@ -1234,7 +1238,6 @@ const chevron = dir => `<svg width="8" height="14" viewBox="0 0 8 14" fill="none
 const linkList = (c) => `<ul class="link-list${c.twoUp ? " two-up" : ""}">${c.links.map(l => `<li><a class="nav-link" href="#">${esc(l)}</a></li>`).join("")}</ul>`;
 const blocks = (c) => c.stack || [c];   // a column can stack several titled lists
 const colTitle = (c) => c.title ? `<p class="col-title">${esc(c.title)}</p>` : "";
-const HEART_SVG = '<svg width="16" height="14" viewBox="0 0 18 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg>';
 const FEATURE_IMG = {   // product photos from pustore.com
   "The Standards": "standards-crew", "The Letter Collection": "letter-p-crew", "Gifts Under $50": "tiger-pillow-squishy",
   "Apparel Favorites": "heritage-hood", "Vintage": "vintage-tiger-crew",
@@ -1244,8 +1247,7 @@ const FEATURE_IMG = {   // product photos from pustore.com
   "Personalized Gear": "class-banner", "Princeton Tiger Shop": "nike-track-qz",
 };
 const featureImg = f => FEATURE_IMG[f] ? "assets/products/" + FEATURE_IMG[f] + ".jpg" : "assets/home/prod-hoodie.jpg";
-const feature = (f) => `<div class="feature"><a href="#"><div class="feature-img"><img src="${featureImg(f)}" alt="" loading="lazy"></div><span class="feature-label">${esc(f)}</span></a>` +
-  `<button type="button" class="save-btn" data-save="feat-${esc(f)}" aria-pressed="false" aria-label="Save ${esc(f)}">${HEART_SVG}</button></div>`;
+const feature = (f) => `<div class="feature"><a href="#"><div class="feature-img"><img src="${featureImg(f)}" alt="" loading="lazy"></div><span class="feature-label">${esc(f)}</span></a></div>`;
 
 /* ---------- Desktop: render ---------- */
 const header = document.getElementById("header");
@@ -1972,6 +1974,13 @@ function initHome(el) {
   sheet.addEventListener("click", e => { if (e.target.closest("#addBundle")) { e.stopPropagation(); closeSheet(); addBundle(); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetBtn) closeSheet(); });
   desktop.addEventListener("change", closeSheet);
+  // label follows the state: "View Products" closed, "Close Products" open (shown on hover of the ×)
+  const vpLabel = new MutationObserver(list => list.forEach(({ target: b }) => {
+    const open = b.getAttribute("aria-expanded") === "true";
+    b.querySelector("span").textContent = open ? "Close Products" : "View Products";
+    b.setAttribute("aria-label", open ? "Close products" : "View products in this photo");
+  }));
+  el.querySelectorAll(".vp-btn").forEach(b => vpLabel.observe(b, { attributes: true, attributeFilter: ["aria-expanded"] }));
   el.querySelectorAll(".vp-btn").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
     const id = b.closest("[data-two]").dataset.two;
