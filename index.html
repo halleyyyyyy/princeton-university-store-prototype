@@ -303,8 +303,13 @@
   .h-link { font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }   /* Button */
   .h-link:hover, .h-tile:hover .h-tile-name, .h-row:hover .h-row-name { text-decoration: underline; text-underline-offset: 3px; }
   .car-btns { display: flex; gap: 10px; }
-  .car-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; }
-  .car-btn:hover:not(:disabled) { border-color: var(--ink); }
+  .car-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; transition: background .2s ease, color .2s ease; }
+  .car-btn:hover:not(:disabled) { background: var(--ink); color: #fff; }
+  .h-head .h-text-link { font-size: 16px; line-height: 1.3; white-space: nowrap; }   /* Body: "Shop All" next to the arrows */
+  .h-text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .h-head-end:has(.h-text-link) { gap: 30px; }
+  .h-best .h-head { align-items: center; }
+  .h-best .h-link-m { display: none; }
   .car-btn:disabled { opacity: .3; cursor: default; }
   .car-track {
     display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * var(--gutter)) / 4); gap: var(--gutter);
@@ -364,35 +369,46 @@
 
   /* 5 + 7 Two-up: lifestyle image with "View products", plus messaging and a link (used for featured product and bundles) */
   .h-two { align-items: start; row-gap: 30px; }
-  .h-two-img { grid-column: 1 / 8; aspect-ratio: 1; }
+  .h-two-img { grid-column: 1 / 8; aspect-ratio: 785 / 589; border-radius: 15px; }
+  .h-two-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; border-radius: inherit; }
   .h-two-copy { grid-column: 9 / 12; }
   .h-two.flip .h-two-img { grid-column: 6 / 13; grid-row: 1; }
   .h-two.flip .h-two-copy { grid-column: 2 / 5; grid-row: 1; }
   .h-two-copy .h-title { margin-bottom: 15px; }
+  .h-two-copy { padding-top: 15px; }
   .h-two-copy > p:not(.eyebrow) { margin: 0 0 30px; }
+  .h-pill-dark { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 16px; line-height: 1; transition: opacity .2s ease; }
+  .h-pill-dark:hover { opacity: .85; }
   .h-price { display: flex; align-items: baseline; gap: 10px; margin: -15px 0 30px; }
   .h-price s { opacity: .5; }
   .h-price em { font-style: normal; font-size: 14px; color: #a34f12; }
+  /* "View Products" (Figma Featured product variants): black + circle → orange pill on hover → product card when open */
   .vp-btn {
-    position: absolute; left: 20px; bottom: 20px; height: 40px; padding: 0 11px; border-radius: 20px;
-    display: inline-flex; align-items: center; background: rgba(0, 2, 2, .85); color: var(--paper); font-size: 14px;
+    position: absolute; left: 20px; bottom: 20px; z-index: 1; height: 40px; padding: 0 16px; border-radius: 20px;
+    display: inline-flex; align-items: center; background: var(--ink); color: #fff; font-size: 14px; line-height: 1;   /* Body Small */
+    transition: background .25s ease, color .25s ease, padding .3s var(--ease);
   }
-  .vp-btn svg { flex: none; }
   .vp-btn span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s var(--ease), margin .3s var(--ease); }
-  .h-two-img:hover .vp-btn span, .vp-btn:focus-visible span, .vp-btn[aria-expanded="true"] span { max-width: 120px; margin-left: 8px; }
-  .vp-btn[aria-expanded="true"] { outline: 2px solid var(--paper); outline-offset: 2px; }
+  .vp-plus { flex: none; transition: transform .25s var(--ease); }
+  .h-two-img:hover .vp-btn, .vp-btn:focus-visible, .vp-btn[aria-expanded="true"] { padding: 0 16px 0 20px; background: var(--orange); color: var(--ink); }
+  .h-two-img:hover .vp-btn span, .vp-btn:focus-visible span, .vp-btn[aria-expanded="true"] span { max-width: 120px; margin-right: 16px; }
+  .vp-btn[aria-expanded="true"] .vp-plus { transform: rotate(45deg); }
   .vp-card {
-    position: absolute; left: 20px; bottom: 75px; z-index: 2; width: 360px; max-width: calc(100% - 40px); padding: 0 20px;
-    background: var(--paper); box-shadow: 0 10px 30px rgba(0, 2, 2, .15); text-align: left;
+    position: absolute; left: 20px; bottom: 70px; z-index: 2; width: 420px; max-width: calc(100% - 40px); padding: 15px;
+    background: #fff; border-radius: 15px; text-align: left;
   }
-  .vp-card::after { content: ""; position: absolute; left: 20px; bottom: -6px; width: 12px; height: 12px; background: var(--paper); transform: rotate(45deg); }
-  .vp-item { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
-  .vp-item:last-of-type { border-bottom: 0; }
-  .vp-item .thumb { width: 64px; aspect-ratio: 1; background: var(--placeholder); flex: none; }
+  .vp-item { display: flex; align-items: center; gap: 20px; }
+  .vp-item + .vp-item { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0, 2, 2, .2); }
+  .vp-item .thumb { width: 100px; aspect-ratio: 1; background: var(--placeholder); flex: none; overflow: hidden; }
+  .vp-item .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .vp-item p { margin: 0; }
-  .vp-item .price { margin-top: 5px; font-size: 14px; opacity: .6; }
+  .vp-item .price { display: flex; align-items: baseline; gap: 10px; margin-top: 5px; }
+  .vp-item .price .was { opacity: .5; }
+  .vp-item .price .mem { color: var(--orange); }
+  .vp-item .price .mem small { font-size: 12px; }
+  .vp-item .note { margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }   /* Caption */
   .vp-item:hover .name { text-decoration: underline; text-underline-offset: 3px; }
-  .vp-card .btn { width: 100%; margin-bottom: 20px; }
+  .vp-card .btn { width: 100%; margin-top: 15px; }
 
   /* 8 Your Princeton */
   .h-tabs { display: flex; gap: 30px; margin-bottom: 30px; border-bottom: 1px solid var(--rule); }
@@ -490,17 +506,34 @@
   .s-list small { display: block; margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }
   .s-list mark { background: none; color: inherit; font-weight: 700; }
   .s-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
-  .s-product { position: relative; display: block; }
-  .s-product .img { aspect-ratio: 4 / 5; margin-bottom: 10px; background: var(--placeholder); }
+  .s-product { position: relative; display: block; container-type: inline-size; }
+  .s-product .img { position: relative; aspect-ratio: 1; margin-bottom: 10px; background: #fff; overflow: hidden; }
+  .s-product .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .s-product .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+  .s-product .was { opacity: .6; }
+  .s-product .mem { color: var(--orange); opacity: 1; }
+  .s-product .mem small { font-size: 12px; }
+  .swatches { display: flex; gap: 5px; margin-top: 8px; }
+  .swatches button { width: 20px; height: 20px; border-radius: 50%; background: var(--sw); }
+  .swatches button[aria-checked="true"] { box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px var(--ink); }
+  .quick-btn {
+    position: absolute; left: 10px; right: 10px; top: calc(100cqw - 50px); height: 40px;   /* 10px above the bottom of the square image */
+    border-radius: 100px; background: var(--ink); color: #fff; font-size: 16px; line-height: 1;
+    opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .2s ease, transform .25s var(--ease);
+  }
+  @media (hover: hover) and (min-width: 1024px) {
+    .s-product:hover .quick-btn, .quick-btn:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
+  }
   /* Wishlist save toggle on product cards */
-  .save-btn { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .85); }
+  .save-btn { position: absolute; top: 3px; right: 3px; z-index: 1; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }   /* heart sits 10px in, per Figma */
   .save-btn[aria-pressed="true"] svg path { fill: var(--ink); }
   .wish-btn { position: relative; }
   .s-product .name { margin: 0; font-size: 14px; line-height: 1.35; }
-  .s-product .price { margin: 5px 0 0; font-size: 14px; opacity: .6; }
+  .s-product .price { margin: 5px 0 0; font-size: 14px; }
   .s-product:hover .name { text-decoration: underline; text-underline-offset: 3px; }
   /* Desktop product cards use Body (16 / 130%); mobile stays Body Small */
   @media (min-width: 1024px) { .s-product .name, .s-product .price { font-size: 16px; line-height: 1.3; } }
+  .s-product .mem small { font-size: 12px; }
   .s-all:hover .nav-link::after, .s-all:focus-visible .nav-link::after { transform: scaleX(1); }
   .s-all {
     grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--rule);
@@ -665,6 +698,9 @@
     .h-title { font-size: 22px; font-weight: 400; letter-spacing: 0; }
     .h-head { margin-bottom: 20px; }
     .h-head .car-btns { display: none; }                     /* swipe on touch */
+    .h-best .h-text-link { display: none; }
+    .h-best .h-link-m { display: inline; }
+    .h-best .h-head { align-items: flex-end; }
     .h-hero { height: 420px; }
     .h-hero-img { width: auto; height: 139.5%; object-fit: initial; left: 0; right: auto; }   /* Figma crop: zoomed in, anchored top left */
     .h-hero::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .7)); }
@@ -691,8 +727,12 @@
     .h-story-main, .h-story-side, .f-list { grid-column: 1 / -1; grid-row: auto; }
     .h-perks { grid-template-columns: 1fr 1fr; }
     .h-perk { min-height: 130px; padding: 15px; }
-    .h-two-img { margin: 0 calc(-1 * var(--margin)); aspect-ratio: 4 / 5; }
-    .vp-btn span { max-width: 120px; margin-left: 8px; }   /* no hover on touch: always show the label */
+    .h-two-img { aspect-ratio: 4 / 5; }
+    /* no hover on touch: always show the orange "View Products" pill */
+    .vp-btn { padding: 0 16px 0 20px; background: var(--orange); color: var(--ink); }
+    .vp-btn span { max-width: 120px; margin-right: 16px; }
+    .vp-item .thumb { width: 80px; }
+    .vp-item { gap: 15px; }
     .h-story-img { aspect-ratio: 4 / 5; margin: 0 calc(-1 * var(--margin)) 20px; }
     .h-tabs { gap: 20px; overflow-x: auto; scrollbar-width: none; }
     .h-tab { white-space: nowrap; }
@@ -1309,7 +1349,15 @@ const mark = (text, q) => {
   const i = text.toLowerCase().indexOf(q);
   return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
 };
-const productCard = p => `<div class="s-product"><a href="#"><div class="img"></div><p class="name">${esc(p.name)}</p><p class="price">${p.from ? "From " : ""}${money(p.price)}</p></a><button type="button" class="save-btn" data-save="${p.id}" aria-pressed="${state.wishlist.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist"><svg width="16" height="14" viewBox="0 0 18 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg></button></div>`;
+/* Product card (Figma "Search / Product card"): image, name, price with member price, colour swatches.
+   Hover (desktop) shows Quick Shop over the image. Every product uses the Figma placeholder photo for now. */
+const PRODUCT_IMG = "assets/home/prod-hoodie.jpg";
+const SWATCHES = [["Gray", "#8e8c91"], ["Black", "#000202"]];
+const memberPrice = n => money(Math.round(n * 90) / 100);
+const priceRow = p => `<span class="was">${p.from ? "From " : ""}${money(p.price)}</span><span class="mem">${memberPrice(p.price)} <small>Member</small></span>`;
+const productCard = p => `<div class="s-product"><a href="#"><div class="img"><img src="${PRODUCT_IMG}" alt="" loading="lazy"></div><p class="name">${esc(p.name)}</p><p class="price">${priceRow(p)}</p></a>` +
+  `<div class="swatches" role="radiogroup" aria-label="Colour">${SWATCHES.map(([n, c], i) => `<button type="button" role="radio" aria-checked="${i === 0}" aria-label="${n}" style="--sw:${c}"></button>`).join("")}</div>` +
+  `<button type="button" class="quick-btn" data-quick="${p.id}">Quick Shop</button>` + `<button type="button" class="save-btn" data-save="${p.id}" aria-pressed="${state.wishlist.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist"><svg width="16" height="14" viewBox="0 0 18 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg></button></div>`;
 function renderSearch(raw) {
   const q = raw.trim().toLowerCase();
   searchClear.hidden = !q;
@@ -1466,6 +1514,14 @@ document.querySelectorAll("[data-hero]").forEach(b => b.addEventListener("click"
   const hero = document.getElementById("hero");
   hero.classList.toggle("is-card", heroVariant === "card"); hero.classList.toggle("is-overlay", heroVariant === "overlay");
 }));
+function quickAdd(id) {
+  const p = byId(id), existing = state.bag.find(l => l.id === p.id);
+  if (existing) existing.qty += 1;
+  else state.bag.unshift({ id: p.id, name: p.name, meta: ["Size: M", "Gray"], price: p.price, qty: 1 });
+  renderBadge();
+  if (layer !== "cart") openLayer("cart", bagBtn);
+  state.justAdded = p.name; renderCart();
+}
 document.getElementById("protoAdd").addEventListener("click", e => {
   const p = byId("crew");
   const existing = state.bag.find(l => l.id === p.id);
@@ -1483,11 +1539,13 @@ const HOME = {
   hero: { eyebrow: "New!", title: "Made for keeps", body: "The latest heavyweight sweatshirts, tees and caps you’ll wear forever.", cta: "Shop New Arrivals", img: "assets/home/hero.jpg" },
   cats: [["Sweatshirts", "cat-sweatshirts.png"], ["T-Shirts", "cat-tees.jpg"], ["Hats", "cat-hats.jpg"], ["Drinkware", "cat-drinkware.jpg"], ["Kids", "cat-kids.jpg"], ["Gifts", "cat-gifts.jpg"]],
   best: ["crew", "hood", "class-sweater", "cap", "tumbler", "womens-qz", "scarf", "shield-mug"],
-  look: { eyebrow: "Featured", title: "The Heritage Crewneck", body: "Our heaviest fleece, garment dyed in Princeton orange and made to be worn for years.", cta: "Shop the collection",
-          products: ["crew", "cap", "scarf"].map(id => ({ name: byId(id).name, price: byId(id).price })) },
+  look: { eyebrow: "Featured", title: "Knitted P Rugby Sweater", body: "Our most-loved rugby, woven in rich colors and made to be worn for years.", cta: "Shop Now",
+          img: "assets/home/feat-rugby.jpg",
+          products: [{ name: "Knitted P Rugby Sweater", price: 110, note: "Gray (+2 Colors)", img: "assets/home/prod-rugby.jpg" },
+                     { name: "Princeton Hooded Sweatshirt", price: 72, note: "Gray (+1 Color)", img: "assets/home/prod-hoodie.jpg" }] },
   collections: [["The Standards", "Everyday essentials"], ["The Letter Collection", "Varsity-inspired knits"], ["Vintage", "Archive graphics, reissued"],
                 ["Reunions", "Gear for the P-rade"], ["Graduation", "Frames, gifts and keepsakes"], ["Princeton Tiger Shop", "Purchases support Princeton Athletics"]],
-  bundle: { eyebrow: "Bundle", title: "The Dorm Starter Bundle", body: "Everything a first-year room needs, in orange and black.", price: 98, cta: "Shop the bundle",
+  bundle: { eyebrow: "Bundle", title: "The Dorm Starter Bundle", body: "Everything a first-year room needs, in orange and black.", price: 98, cta: "Shop the Bundle",
             items: [["Tiger Throw Blanket", 60], ["Princeton Shield Mug", 16], ["Princeton Notebook Set", 18], ["Princeton Pennant", 22]] },
   yours: { Class: ["Personalized", "Class of 2027", "Class of 2028", "Class of 2029", "Class of 2030"],
            Sports: ["Rowing", "Football", "Basketball", "Lacrosse", "Ice Hockey", "Soccer", "Princeton Tiger Shop"],
@@ -1501,13 +1559,15 @@ const PERK_ICONS = {
   life: '<path d="M14 14c-2.5-3.2-4.4-5-6.8-5a5 5 0 0 0 0 10c2.4 0 4.3-1.8 6.8-5s4.4-5 6.8-5a5 5 0 0 1 0 10c-2.4 0-4.3-1.8-6.8-5Z"/>',
 };
 const PERKS = [["pct", "10% off all eligible items"], ["ship", "Free shipping on orders $60+"], ["star", "Exclusive offers"], ["life", "Lifetime membership options"]];
+const PLUS_ICON = '<svg class="vp-plus" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 0v8M0 4h8"/></svg>';
 const BAG_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 5.5h11l-.8 9h-9.4z"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>';
 // Two-up: lifestyle image with a "View products" button, plus eyebrow, title, body and a link
 const twoUp = (m, { flip = false, extra = "", id }) =>
   '<section class="h-sec wrap"><div class="grid h-two' + (flip ? " flip" : "") + '" data-two="' + id + '">' +
-    '<div class="h-two-img ph"><span>Lifestyle image</span><button class="vp-btn" type="button" aria-expanded="false" aria-label="View products in this photo">' + BAG_ICON + '<span>View products</span></button></div>' +
+    '<div class="h-two-img ph">' + (m.img ? '<img src="' + m.img + '" alt="" loading="lazy">' : '<span>Lifestyle image</span>') +
+      '<button class="vp-btn" type="button" aria-expanded="false" aria-label="View products in this photo"><span>View Products</span>' + PLUS_ICON + '</button></div>' +
     '<div class="h-two-copy"><p class="eyebrow">' + m.eyebrow + '</p><h2 class="h-title">' + m.title + '</h2><p>' + m.body + '</p>' + extra +
-      '<a class="h-link" href="#">' + m.cta + ' →</a></div></div></section>';
+      '<a class="h-pill h-pill-dark" href="#">' + m.cta + '</a></div></div></section>';
 const ph = label => '<div class="ph"><span>' + esc(label) + '</span></div>';
 const tile = (name, note = "") => '<a class="h-tile" href="#">' + ph("Image") + '<p class="h-tile-name">' + esc(name) + '</p>' + (note ? '<p class="h-tile-note">' + esc(note) + '</p>' : "") + '</a>';
 const carBtns = () => '<div class="car-btns"><button class="car-btn" data-car="-1" aria-label="Previous">' + chevron("left") + '</button><button class="car-btn" data-car="1" aria-label="Next">' + chevron("right") + '</button></div>';
@@ -1571,7 +1631,9 @@ function renderHome() {
     '<section class="h-every" aria-labelledby="everyTitle"><h2 class="h-title" id="everyTitle">Something for every tiger</h2><div class="h-cats">' +
       H.cats.map(([n, img]) => '<a class="h-cat" href="#"><span class="h-cat-img"><img src="assets/home/' + img + '" alt="" loading="lazy"></span><span class="h-cat-name">' + esc(n) + '</span></a>').join("") + '</div></section>' +
     // 3 Best sellers
-    '<section class="h-sec wrap" data-carousel>' + head("Best sellers", "Shop all", true) + '<div class="car-track">' + H.best.map(id => productCard(byId(id))).join("") + '</div></section>' +
+    '<section class="h-sec wrap h-best" data-carousel><div class="h-head"><h2 class="h-title">Best sellers</h2><div class="h-head-end">' +
+      '<a class="h-text-link" href="#">Shop All</a><a class="h-link h-link-m" href="#">Shop all →</a>' + carBtns() + '</div></div>' +
+      '<div class="car-track">' + H.best.map(id => productCard(byId(id))).join("") + '</div></section>' +
     // 4 Membership band
     '<section class="h-sec h-band"><div class="grid">' +
       '<div class="h-band-main"><h2 class="h-title join-only">Membership pays for itself.</h2><h2 class="h-title member-only">Your member perks.</h2>' +
@@ -1631,7 +1693,8 @@ function initHome(el) {
     const was = b === cardBtn; closeCard(); if (was) return;
     const id = b.closest("[data-two]").dataset.two;
     card = document.createElement("div"); card.className = "vp-card";
-    card.innerHTML = PRODUCTS[id].map(p => '<a class="vp-item" href="#"><span class="thumb"></span><span><p class="name">' + esc(p.name) + '</p><p class="price">' + money(p.price) + '</p></span></a>').join("") +
+    card.innerHTML = PRODUCTS[id].map(p => '<a class="vp-item" href="#"><span class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : "") + '</span><span><p class="name">' + esc(p.name) + '</p>' +
+      (p.note ? '<p class="price">' + priceRow(p) + '</p><p class="note">' + esc(p.note) + '</p>' : '<p class="price"><span>' + money(p.price) + '</span></p>') + '</span></a>').join("") +
       (id === "bundle" ? '<button class="btn btn-dark" type="button" id="addBundle">Add Bundle to Bag</button>' : "");
     b.parentElement.appendChild(card); b.setAttribute("aria-expanded", "true"); cardBtn = b;
   }));
@@ -1644,6 +1707,17 @@ function initHome(el) {
     const id = b.dataset.save, i = state.wishlist.indexOf(id);
     if (i < 0) state.wishlist.push(id); else state.wishlist.splice(i, 1);
     b.setAttribute("aria-pressed", i < 0); renderWishCount();
+  });
+  // Quick Shop on product cards: add the default option and open the bag
+  el.addEventListener("click", e => {
+    const q = e.target.closest("[data-quick]"); if (!q) return;
+    e.preventDefault(); e.stopPropagation();
+    quickAdd(q.dataset.quick);
+  });
+  // Swatches
+  el.addEventListener("click", e => {
+    const sw = e.target.closest(".swatches button"); if (!sw) return;
+    sw.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b === sw));
   });
   // Add the bundle to the bag
   el.addEventListener("click", e => {
