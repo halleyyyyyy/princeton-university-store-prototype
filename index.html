@@ -118,7 +118,6 @@
   /* Members don't need the join offer */
   body.is-member .mega-foot p:first-child, body.is-member .m-promo { display: none; }
   .mega-foot p:last-child { margin-left: auto; }
-  .account-btn.is-signed-in:hover .acct-greet-name { text-decoration: underline; text-underline-offset: 3px; }
   /* Mobile menu: account row */
   .m-account { display: flex; align-items: center; gap: 10px; text-align: left; }
   .m-account-text { display: flex; flex-direction: column; gap: 5px; }
@@ -195,11 +194,11 @@
     content: ""; display: block; width: 100%; height: 100%;
     background: rgba(0, 2, 2, 0); transition: background .3s ease;
   }
-  .feature:hover .feature-img::before { background: rgba(0, 2, 2, .06); }
+
   .feature-label { margin-top: 20px; display: inline-block; position: relative; }
   /* Links and card labels are Title Case; the category row stays all caps */
   .panel .link-list, .panel .feature-label, .level-sub .link-list, .level-sub .feature-label { text-transform: none; letter-spacing: 0; }
-  .feature:hover .feature-label::after { transform: scaleX(1); }
+
   .feature-label::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
     background: currentColor; transform: scaleX(0); transform-origin: left;
@@ -302,12 +301,9 @@
   .h-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 30px; }
   .h-head-end { display: flex; align-items: center; gap: 20px; }
   .h-link { font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }   /* Button */
-  .h-link:hover, .h-tile:hover .h-tile-name, .h-row:hover .h-row-name { text-decoration: underline; text-underline-offset: 3px; }
   .car-btns { display: flex; gap: 10px; }
   .car-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; transition: background .2s ease, color .2s ease; }
-  .car-btn:hover:not(:disabled) { background: var(--ink); color: #fff; }
   .h-head .h-text-link { font-size: 16px; line-height: 1.3; white-space: nowrap; }   /* Body: "Shop All" next to the arrows */
-  .h-text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .h-head-end:has(.h-text-link) { gap: 30px; }
   .h-best .h-head { align-items: center; }
   .h-best .h-link-m { display: none; }
@@ -327,7 +323,6 @@
   /* Shop by collection (Figma "6 Shop by collection"): rounded photo, Body Bold name, Body note */
   .h-coll-img { position: relative; aspect-ratio: 440 / 587; border-radius: 15px; overflow: hidden; }
   .h-coll-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
-  .h-coll-tile:hover .h-coll-img img { transform: scale(1.03); }
   .h-coll-tile .h-tile-name { font-weight: 700; }
   .h-coll-tile .h-tile-note { font-size: 16px; line-height: 1.3; }
   .h-coll .h-head, .h-best .h-head { align-items: center; }
@@ -347,10 +342,8 @@
   .h-hero.is-card .h-pill { margin-top: 10px; }
   .h-hero.is-card .h-hero-copy > p:not(.eyebrow) { max-width: none; }
   .h-hero.is-card .h-pill { background: var(--ink); color: #fff; }
-  .h-hero.is-card .h-pill:hover { opacity: .85; }
   .h-hero-copy > p:not(.eyebrow) { margin: 0; max-width: 325px; }
   .h-pill { margin-top: 15px; height: 40px; padding: 0 20px; border-radius: 100px; display: inline-flex; align-items: center; background: #fff; color: #000202; font-size: 16px; line-height: 1; transition: background .2s ease; }   /* Body */
-  .h-pill:hover { background: var(--paper); }
 
   /* 2 Shop by category */
   .h-every { background: #edebe5; padding: 60px var(--margin); }
@@ -360,7 +353,6 @@
   /* Square image area; the photo is positioned inside it so a portrait shot (Kids) can't stretch the card */
   .h-cat-img { position: relative; display: block; width: 100%; aspect-ratio: 1; }
   .h-cat-img img { position: absolute; inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); object-fit: contain; display: block; transition: transform .4s var(--ease); }
-  .h-cat:hover .h-cat-img img { transform: scale(1.04); }
   .h-cat-name { margin: 15px 0 0; font-weight: 700; }   /* Body Bold */
 
   /* 4 Membership band */
@@ -390,7 +382,6 @@
   .h-two-copy { padding-top: 15px; }
   .h-two-copy > p:not(.eyebrow) { margin: 0 0 30px; }
   .h-pill-dark { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 16px; line-height: 1; transition: opacity .2s ease; }
-  .h-pill-dark:hover { opacity: .85; }
   .h-price { display: flex; align-items: baseline; gap: 10px; margin: -15px 0 30px; }
   .h-price s { opacity: .5; }
   .h-price em { font-style: normal; font-size: 14px; color: #a34f12; }
@@ -419,7 +410,6 @@
   .vp-item .price .mem { color: var(--orange); }
   .vp-item .price .mem small { font-size: 12px; }
   .vp-item .note { margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }   /* Caption */
-  .vp-item:hover .name { text-decoration: underline; text-underline-offset: 3px; }
   .vp-card .btn { width: 100%; margin-top: 15px; }
 
   /* 8 Your Princeton */
@@ -448,14 +438,12 @@
   .f-done p + p { margin-top: 5px; opacity: .6; }
   .f-social { display: flex; gap: 10px; margin-top: 40px; }
   .f-social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; }
-  .f-social a:hover { border-color: var(--ink); }
   .f-col { grid-column: span 2; }
   .f-col:first-of-type { grid-column: 7 / 9; }
   .f-col-title { margin: 0 0 20px; font-size: 16px; line-height: 1; font-weight: 700; }   /* Column Title */
   .f-col-title button { width: 100%; text-align: left; font-weight: inherit; cursor: default; display: flex; justify-content: space-between; }
   .f-col-title svg { display: none; }
   .f-col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .f-col a:hover, .f-legal a:hover, .f-legal button:hover { text-decoration: underline; text-underline-offset: 3px; }
   .f-visit { margin: 30px 0 0; font-size: 14px; line-height: 1.35; }
   .f-visit span { opacity: .6; }
   .f-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 25px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.45; }
@@ -477,7 +465,6 @@
     border-radius: 100px; font-size: 16px; line-height: 1; letter-spacing: 0; text-transform: none; /* Body */
     transition: opacity .2s ease;
   }
-  .btn:hover { opacity: .85; }
   .btn-dark { background: var(--ink); color: var(--paper); }
   .btn-line { border: 1px solid var(--ink); }
   .eyebrow { margin: 0 0 20px; font-size: 12px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; font-weight: 700; opacity: .65; }
@@ -514,7 +501,6 @@
   /* Search headers and links match the menu: Column Title over Menu Link */
   .s-title { margin: 0 0 35px; font-size: 16px; line-height: 1; font-weight: 700; }
   .s-list { display: flex; flex-direction: column; gap: 15px; font-size: 16px; line-height: 1; }
-  .s-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .s-list small { display: block; margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }
   .s-list mark { background: none; color: inherit; font-weight: 700; }
   .s-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
@@ -543,7 +529,6 @@
   .wish-btn { position: relative; }
   .s-product .name { margin: 0; font-size: 14px; line-height: 1.35; }
   .s-product .price { margin: 5px 0 0; font-size: 14px; }
-  .s-product:hover .name { text-decoration: underline; text-underline-offset: 3px; }
   /* Desktop product cards use Body (16 / 130%); mobile stays Body Small */
   @media (min-width: 1024px) { .s-product .name, .s-product .price { font-size: 16px; line-height: 1.3; } }
   .s-product .mem small { font-size: 12px; }
@@ -576,7 +561,6 @@
   .account-menu .member-card .big { margin: 0 0 20px; font-size: 20px; line-height: 1.25; }   /* Heading */
   .account-menu .member-card .fine { margin-top: 20px; }
   .acct-links { display: flex; flex-direction: column; gap: 15px; font-size: 15px; line-height: 1; letter-spacing: .05em; text-transform: uppercase; }
-  .acct-links a:hover, .acct-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }
   .acct-foot { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
   .acct-foot button { opacity: .7; }
 
@@ -818,6 +802,45 @@
   @media (min-width: 1024px) { .drawer { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+  }
+
+  /* ---------- Hover states (site wide) ----------
+     1. Anything with a button (product cards with Quick Shop): no underline.
+     2. Text links and cards without a button: underline draws in from the left.
+     3. Buttons: orange fill, black text, 1px black outline.
+     4. Arrows and icon circles: same as buttons. */
+  .btn, .h-pill, .h-pill-dark, .quick-btn, .car-btn, .vp-btn, .m-shop-all, .join-tab, .f-social a {
+    transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, opacity .2s ease, transform .25s var(--ease);
+  }
+  @media (hover: hover) {
+    .btn:hover, .h-pill:hover, .h-pill-dark:hover, .quick-btn:hover, .car-btn:hover:not(:disabled),
+    .vp-btn:hover, .m-shop-all:hover, .join-tab:hover, .f-social a:hover {
+      background: var(--orange); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); border-color: var(--ink); opacity: 1;
+    }
+    .join-tab:hover .join-tab-x { color: var(--ink); }
+  }
+  .u-anim, .h-link, .h-text-link, .text-link, .f-col a, .f-legal a, .f-legal button, .s-list a, .acct-links a, .acct-foot button,
+  .acct-greet-name {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .3s var(--ease);
+    text-decoration: none;
+  }
+  .member-card .text-link { width: fit-content; }
+  @media (hover: hover) {
+    .u-anim:hover, .h-link:hover, .h-text-link:hover, .text-link:hover, .f-col a:hover, .f-legal a:hover, .f-legal button:hover,
+    .s-list a:hover, .acct-links a:hover, .acct-foot button:hover,
+    .account-btn.is-signed-in:hover .acct-greet-name { background-size: 100% 1px; }
+  }
+  .s-product .name { text-decoration: none !important; }
+  /* Cards: the image zooms on hover, names never underline */
+  .h-coll-img img, .h-cat-img img, .s-product .img img, .vp-item .thumb img { transition: transform .5s var(--ease); }
+  .h-tile .ph, .feature-img { position: relative; overflow: hidden; background: none; }
+  .h-tile .ph::before { content: ""; position: absolute; inset: 0; background: var(--placeholder); transition: transform .5s var(--ease); }
+  .h-tile .ph > span { position: relative; }
+  .feature-img::before { background: var(--placeholder) !important; transition: transform .5s var(--ease) !important; }
+  @media (hover: hover) {
+    .h-coll-tile:hover .h-coll-img img, .h-cat:hover .h-cat-img img, .s-product:hover .img img, .vp-item:hover .thumb img,
+    .h-tile:hover .ph::before, .feature:hover .feature-img::before { transform: scale(1.04); }
   }
 </style>
 </head>
@@ -1690,7 +1713,10 @@ function initHome(el) {
   };
   el.querySelectorAll("[data-carousel]").forEach(sec => {
     sec.querySelectorAll(".car-btn").forEach(b => b.addEventListener("click", () => {
-      const t = visibleTrack(sec); t.scrollBy({ left: Number(b.dataset.car) * (t.clientWidth + 20) });
+      // Advance one card at a time: card width + gap
+      const t = visibleTrack(sec), card = t.firstElementChild;
+      const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(t).columnGap || 0) : t.clientWidth;
+      t.scrollBy({ left: Number(b.dataset.car) * step });
     }));
     sec.querySelectorAll(".car-track").forEach(t => t.addEventListener("scroll", () => syncBtns(sec), { passive: true }));
     syncBtns(sec);
