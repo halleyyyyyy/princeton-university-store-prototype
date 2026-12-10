@@ -430,7 +430,9 @@
   .vp-card #addBundle::before, .vp-sheet #addBundle::before {
     content: ""; position: absolute; left: -15px; right: -15px; bottom: calc(100% + 15px); height: 60px; pointer-events: none;
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+    opacity: 0; transition: opacity .2s ease;
   }
+  .has-more #addBundle::before { opacity: 1; }   /* only while more products sit below; gone at the end so the last one is fully visible */
   .vp-item.is-pack .thumb { background: #fff; }               /* bundle items are product shots: show them whole */
   .vp-item.is-pack .thumb img { object-fit: contain; }
   /* Phones: "View Products" opens a bottom sheet (same as the Tiger List / membership sheets) */
@@ -443,6 +445,10 @@
       transition: transform .35s var(--ease), visibility 0s linear .35s;
     }
     .vp-sheet.is-open { transform: none; visibility: visible; transition: transform .35s var(--ease), visibility 0s; }
+    /* header stays put; only the product list scrolls */
+    .vp-sheet { display: flex; flex-direction: column; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); }
+    .vp-sheet-title { flex: none; }
+    .vp-sheet-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -15px; padding: 0 15px 15px; }
     .vp-sheet-title { margin: 0 40px 20px 0; font-size: 20px; line-height: 1.25; font-weight: 700; }   /* Heading, like the pop-ups */
     .vp-sheet .btn { margin-top: 15px; }
     body.has-vp .proto { display: none; }
@@ -1912,6 +1918,8 @@ function initHome(el) {
       (p.note ? '<p class="price">' + priceRow(p) + '</p><p class="note">' + esc(p.note) + '</p>' : '<p class="price"><span>' + money(p.price) + '</span></p>' + (p.color ? '<p class="note">Color: ' + esc(p.color) + '</p>' : "")) + '</span></a>').join("") +
       (id === "bundle" ? '<button class="btn btn-dark" type="button" id="addBundle"><span>Add Bundle to Bag</span><span class="ab-sep" aria-hidden="true"></span>' +
         '<span class="ab-price">$' + HOME.bundle.price + ' <s>$' + HOME.bundle.items.reduce((t, i) => t + i[1], 0) + '</s></span></button>' : "");
+  // Fade above the pinned bundle CTA shows only while there are more products to scroll to
+  const syncMore = box => box.classList.toggle("has-more", box.scrollTop + box.clientHeight < box.scrollHeight - 2);
   // Phones: bottom sheet
   const sheet = document.getElementById("vpSheet"), sheetList = document.getElementById("vpSheetList");
   let sheetBtn = null;
@@ -1927,9 +1935,11 @@ function initHome(el) {
     sheet.classList.add("is-open"); sheet.setAttribute("aria-hidden", "false");
     dim.classList.add("is-on"); document.body.classList.add("no-scroll", "has-vp");
     b.setAttribute("aria-expanded", "true"); sheetBtn = b;
+    sheetList.scrollTop = 0; syncMore(sheetList);
     setTimeout(() => document.getElementById("vpSheetClose").focus({ preventScroll: true }), 60);
   };
   document.getElementById("vpSheetClose").addEventListener("click", closeSheet);
+  sheetList.addEventListener("scroll", () => syncMore(sheetList), { passive: true });
   dim.addEventListener("click", closeSheet);
   sheet.addEventListener("click", e => { if (e.target.closest("#addBundle")) { e.stopPropagation(); closeSheet(); addBundle(); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetBtn) closeSheet(); });
@@ -1942,6 +1952,7 @@ function initHome(el) {
     card = document.createElement("div"); card.className = "vp-card";
     card.innerHTML = vpItems(id);
     b.parentElement.appendChild(card); b.setAttribute("aria-expanded", "true"); cardBtn = b;
+    syncMore(card); card.addEventListener("scroll", () => syncMore(card), { passive: true });
   }));
   document.addEventListener("click", e => { if (card && !card.contains(e.target)) closeCard(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && card) { const b = cardBtn; closeCard(); b.focus(); } });
