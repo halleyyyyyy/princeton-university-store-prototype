@@ -402,8 +402,8 @@
   }
   .vp-btn span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s var(--ease), margin .3s var(--ease); }
   .vp-plus { flex: none; transition: transform .25s var(--ease); }
-  .h-two-img:hover .vp-btn, .vp-btn:focus-visible, .vp-btn[aria-expanded="true"] { padding: 0 16px 0 20px; }   /* stays black (Figma); the button itself gets the orange hover */
-  .h-two-img:hover .vp-btn span, .vp-btn:focus-visible span, .vp-btn[aria-expanded="true"] span { max-width: 120px; margin-right: 16px; }
+  .h-two-img:hover .vp-btn, .vp-btn:focus-visible { padding: 0 16px 0 20px; }   /* stays black (Figma); the button itself gets the orange hover */
+  .h-two-img:hover .vp-btn span, .vp-btn:focus-visible span { max-width: 120px; margin-right: 16px; }
   .vp-btn[aria-expanded="true"] .vp-plus { transform: rotate(45deg); }
   .vp-card {
     position: absolute; left: 20px; bottom: 70px; z-index: 2; width: 420px; max-width: calc(100% - 40px); padding: 15px;
@@ -420,6 +420,19 @@
   .vp-item .price .mem small { font-size: 12px; }
   .vp-item .note { margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }   /* Caption */
   .vp-card .btn { width: 100%; margin-top: 15px; }
+  .vp-card { max-height: calc(100% - 90px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .vp-card #addBundle, .vp-sheet #addBundle { position: sticky; bottom: 15px; box-shadow: 0 0 0 15px #fff; }   /* white band hides rows scrolling underneath */
+  /* bundle CTA (Figma): label | price, with the full price struck through */
+  #addBundle { gap: 20px; }
+  #addBundle .ab-sep { width: 1px; height: 20px; background: currentColor; }
+  #addBundle .ab-price s { opacity: .5; margin-left: 3px; }
+  /* soft fade above the pinned CTA instead of a hard cut-off */
+  .vp-card #addBundle::before, .vp-sheet #addBundle::before {
+    content: ""; position: absolute; left: -15px; right: -15px; bottom: calc(100% + 15px); height: 60px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  }
+  .vp-item.is-pack .thumb { background: #fff; }               /* bundle items are product shots: show them whole */
+  .vp-item.is-pack .thumb img { object-fit: contain; }
   /* Phones: "View Products" opens a bottom sheet (same as the Tiger List / membership sheets) */
   .vp-sheet { display: none; }
   @media (max-width: 1023px) {
@@ -458,6 +471,9 @@
   .h-story-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 61%; display: block; border-radius: inherit; }
   .h-story-img:hover .vp-btn { padding: 0 16px 0 20px; }
   .h-story-img:hover .vp-btn span { max-width: 120px; margin-right: 16px; }
+  /* Open (Figma): the label collapses and the button becomes a black × circle */
+  .h-two-img .vp-btn[aria-expanded="true"], .h-story-img .vp-btn[aria-expanded="true"] { padding: 0 16px; }
+  .h-two-img .vp-btn[aria-expanded="true"] span, .h-story-img .vp-btn[aria-expanded="true"] span { max-width: 0; margin-right: 0; }
   .h-story-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
   .h-story-main { max-width: 670px; }
   .h-story-main p { max-width: 555px; margin: 15px 0 0; }
@@ -1728,10 +1744,12 @@ const HOME = {
                      { name: "Princeton Hooded Sweatshirt", price: 72, note: "Gray (+1 Color)", img: "assets/home/prod-hoodie.jpg" }] },
   collections: [["The Standards", "Everyday essentials", "coll-standards.jpg"], ["Vintage", "Archive graphics, reissued", "coll-vintage.jpg"], ["The Letter Collection", "Varsity-inspired knits", "coll-letter.jpg"],
                 ["Reunions", "Gear for the P-rade"], ["Graduation", "Frames, gifts and keepsakes"], ["Princeton Tiger Shop", "Purchases support Princeton Athletics"]],
-  bundle: { eyebrow: "Bundle & Save", title: "Dorm Starter Bundle", body: "Everything a first-year room needs, in orange and black.", price: 98, cta: "Shop Bundle",
+  bundle: { eyebrow: "Bundle & Save", title: "Dorm Starter Bundle", body: "Everything a first-year room needs, in orange and black.", price: 195, cta: "Shop Bundle",
             img: "assets/home/dorm-bundle.jpg", pack: "assets/products/princeton-pennant.jpg",
-            items: [["Tiger Throw Blanket", 60, "assets/products/shield-blanket.jpg"], ["Princeton Shield Mug", 16, "assets/products/university-mug.jpg"],
-                    ["Princeton Notebook Set", 18], ["Princeton Pennant", 22, "assets/products/princeton-pennant.jpg"]] },
+            // name, price, image, colour (optional)
+            items: [["Tiger Throw Blanket", 60, "assets/products/shield-blanket.jpg"], ["The Standards Hooded Sweatshirt", 45, "assets/products/standards-hood.jpg", "Orange"],
+                    ["Tiger Face Pillow", 38, "assets/products/tiger-face-pillow.jpg"], ["Classic Tumbler, 26 Oz", 45, "assets/products/classic-tumbler.jpg"],
+                    ["Princeton Pennant", 22, "assets/products/princeton-pennant.jpg"], ["University Mug, 19 Oz", 20, "assets/products/university-mug.jpg"]] },
   yours: { Class: ["Personalized", "Class of 2027", "Class of 2028", "Class of 2029", "Class of 2030"],
            Sports: ["Rowing", "Football", "Basketball", "Lacrosse", "Ice Hockey", "Soccer", "Princeton Tiger Shop"],
            Schools: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] },
@@ -1887,12 +1905,13 @@ function initHome(el) {
     syncBtns(sec);
   }));
   // Two-up "View products": opens a card above the button listing what's in the photo
-  const PRODUCTS = { look: HOME.look.products, story: HOME.story.products, bundle: HOME.bundle.items.map(([name, price, img]) => ({ name, price, img })) };
+  const PRODUCTS = { look: HOME.look.products, story: HOME.story.products, bundle: HOME.bundle.items.map(([name, price, img, color]) => ({ name, price, img, color })) };
   let card = null, cardBtn = null;
   const closeCard = () => { if (card) { card.remove(); cardBtn.setAttribute("aria-expanded", "false"); card = cardBtn = null; } };
-  const vpItems = id => PRODUCTS[id].map(p => '<a class="vp-item" href="#"><span class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : "") + '</span><span><p class="name">' + esc(p.name) + '</p>' +
-      (p.note ? '<p class="price">' + priceRow(p) + '</p><p class="note">' + esc(p.note) + '</p>' : '<p class="price"><span>' + money(p.price) + '</span></p>') + '</span></a>').join("") +
-      (id === "bundle" ? '<button class="btn btn-dark" type="button" id="addBundle">Add Bundle to Bag</button>' : "");
+  const vpItems = id => PRODUCTS[id].map(p => '<a class="vp-item' + (id === "bundle" ? " is-pack" : "") + '" href="#"><span class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : "") + '</span><span><p class="name">' + esc(p.name) + '</p>' +
+      (p.note ? '<p class="price">' + priceRow(p) + '</p><p class="note">' + esc(p.note) + '</p>' : '<p class="price"><span>' + money(p.price) + '</span></p>' + (p.color ? '<p class="note">Color: ' + esc(p.color) + '</p>' : "")) + '</span></a>').join("") +
+      (id === "bundle" ? '<button class="btn btn-dark" type="button" id="addBundle"><span>Add Bundle to Bag</span><span class="ab-sep" aria-hidden="true"></span>' +
+        '<span class="ab-price">$' + HOME.bundle.price + ' <s>$' + HOME.bundle.items.reduce((t, i) => t + i[1], 0) + '</s></span></button>' : "");
   // Phones: bottom sheet
   const sheet = document.getElementById("vpSheet"), sheetList = document.getElementById("vpSheetList");
   let sheetBtn = null;
