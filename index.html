@@ -824,7 +824,8 @@
     .h-hero::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .7)); }
     .h-hero h1 { font-size: 32px; letter-spacing: 0; }   /* Display Mobile */
     .h-hero-copy { bottom: 20px; }
-    .h-hero-copy > p:not(.eyebrow) { max-width: none; }
+    .h-hero-copy > p:not(.eyebrow), .h-hero h1 { max-width: 75%; }   /* 3/4 of the 10-col grid inside the 20px margins (Figma 249) */
+    .h-hero:not(.is-card) .h-pill { margin-top: 5px; }   /* Figma mobile: 20 between body and button (desktop keeps 30) */
     /* Card variant on mobile: taller (560), no gradient, a tighter crop on the centre of the photo */
     .h-hero.is-card { height: 500px; }
     .h-hero.is-card::after { display: none; }
