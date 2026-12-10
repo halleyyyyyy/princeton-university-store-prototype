@@ -14,6 +14,7 @@
     --ink: #000202;       /* Rich Black */
     --paper: #ffffff;     /* White (was the lightest cream) */
     --orange: #e77223;    /* Orange */
+    --peach: #f8d5bd;     /* membership: Orange at 30% on white, solid so it works on pop-ups too */
     --placeholder: #d9d9d9;
     --rule: rgba(0, 2, 2, .14);
     --margin: 40px;
@@ -255,7 +256,7 @@
   .m-row svg { flex: none; }
   .m-secondary { padding: 30px 20px 35px; display: flex; flex-direction: column; gap: 20px; }
   .m-secondary a { display: flex; align-items: center; gap: 10px; }
-  .m-promo { margin: 0; padding: 20px; background: rgba(231, 114, 35, .1); font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  .m-promo { margin: 0 var(--margin); padding: 20px; background: var(--peach); border-radius: 15px; font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
 
   .m-back {
     position: sticky; top: 0; z-index: 2; background: var(--paper);
@@ -323,6 +324,14 @@
   .h-tile .ph { aspect-ratio: 4 / 5; }
   .h-tile-name { margin: 15px 0 0; }
   .h-tile-note { margin: 5px 0 0; font-size: 14px; line-height: 1.35; opacity: .6; }          /* Body Small */
+  /* Shop by collection (Figma "6 Shop by collection"): rounded photo, Body Bold name, Body note */
+  .h-coll-img { position: relative; aspect-ratio: 440 / 587; border-radius: 15px; overflow: hidden; }
+  .h-coll-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+  .h-coll-tile:hover .h-coll-img img { transform: scale(1.03); }
+  .h-coll-tile .h-tile-name { font-weight: 700; }
+  .h-coll-tile .h-tile-note { font-size: 16px; line-height: 1.3; }
+  .h-coll .h-head, .h-best .h-head { align-items: center; }
+  .h-coll .h-link-m { display: none; }
 
   /* 1 Hero */
   .h-hero { position: relative; height: 560px; overflow: hidden; color: #fff; background: #8d8c86; }   /* same as Baggu: 560 desktop, 420 mobile */
@@ -355,7 +364,7 @@
   .h-cat-name { margin: 15px 0 0; font-weight: 700; }   /* Body Bold */
 
   /* 4 Membership band */
-  .h-band { background: rgba(231, 114, 35, .3); padding: 60px var(--margin); }
+  .h-band { background: var(--peach); padding: 60px var(--margin); }
   .h-band .grid { align-items: center; row-gap: 30px; }
   .h-band-main { grid-column: 1 / 4; display: flex; flex-direction: column; align-items: flex-start; }
   .h-band-main .h-title { margin-bottom: 30px; }
@@ -557,7 +566,7 @@
   .acct-hello { margin: 0 0 5px; font-size: 20px; line-height: 1.25; }
   .acct-sub { margin: 0 0 20px; font-size: 14px; line-height: 1.35; opacity: .6; }
   .acct-btns { display: flex; flex-direction: column; gap: 10px; }
-  .member-card { margin: 20px 0; padding: 15px; border-radius: 15px; background: rgba(231, 114, 35, .12); }
+  .member-card { margin: 20px 0; padding: 15px; border-radius: 15px; background: var(--peach); }
   .member-card .big { margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
   .member-card .fine { margin-top: 20px; }
   .member-card .text-link + .text-link { display: block; margin-top: 10px; }
@@ -642,7 +651,7 @@
   .join-done .join-text { margin-bottom: 0; }
 
   /* Membership pop-up (alternative flow) */
-  .mem-pop { width: 400px; }
+  .mem-pop { width: 400px; background: var(--peach); }
   .mem-pop .mem-eyebrow { margin: 0 40px 10px 0; }
   .mem-text { margin: 0 0 30px; font-size: 16px; line-height: 1.3; }                       /* Body */
   .mem-plans { margin: 0 0 20px; border-top: 1px solid var(--rule); }
@@ -701,9 +710,9 @@
     .h-title { font-size: 22px; font-weight: 400; letter-spacing: 0; }
     .h-head { margin-bottom: 20px; }
     .h-head .car-btns { display: none; }                     /* swipe on touch */
-    .h-best .h-text-link { display: none; }
-    .h-best .h-link-m { display: inline; }
-    .h-best .h-head { align-items: flex-end; }
+    .h-best .h-text-link, .h-coll .h-text-link { display: none; }
+    .h-best .h-link-m, .h-coll .h-link-m { display: inline; }
+    .h-best .h-head, .h-coll .h-head { align-items: flex-end; }
     .h-hero { height: 420px; }
     .h-hero-img { width: auto; height: 139.5%; object-fit: initial; left: 0; right: auto; }   /* Figma crop: zoomed in, anchored top left */
     .h-hero::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .7)); }
@@ -1547,7 +1556,7 @@ const HOME = {
           img: "assets/home/feat-rugby.jpg",
           products: [{ name: "Knitted P Rugby Sweater", price: 110, note: "Gray (+2 Colors)", img: "assets/home/prod-rugby.jpg" },
                      { name: "Princeton Hooded Sweatshirt", price: 72, note: "Gray (+1 Color)", img: "assets/home/prod-hoodie.jpg" }] },
-  collections: [["The Standards", "Everyday essentials"], ["The Letter Collection", "Varsity-inspired knits"], ["Vintage", "Archive graphics, reissued"],
+  collections: [["The Standards", "Everyday essentials", "coll-standards.jpg"], ["Vintage", "Archive graphics, reissued", "coll-vintage.jpg"], ["The Letter Collection", "Varsity-inspired knits", "coll-letter.jpg"],
                 ["Reunions", "Gear for the P-rade"], ["Graduation", "Frames, gifts and keepsakes"], ["Princeton Tiger Shop", "Purchases support Princeton Athletics"]],
   bundle: { eyebrow: "Bundle", title: "The Dorm Starter Bundle", body: "Everything a first-year room needs, in orange and black.", price: 98, cta: "Shop the Bundle",
             items: [["Tiger Throw Blanket", 60], ["Princeton Shield Mug", 16], ["Princeton Notebook Set", 18], ["Princeton Pennant", 22]] },
@@ -1648,7 +1657,10 @@ function renderHome() {
         '<a class="h-pill h-pill-dark join-only" href="#">Join To Save</a><a class="h-pill h-pill-dark member-only" href="#">Manage Membership</a></div>' +
       '<ul class="h-perks">' + PERKS.map(([ic, t, sub]) => '<li class="h-perk"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">' + PERK_ICONS[ic] + '</svg><p><b>' + t + '</b><span>' + sub + '</span></p></li>').join("") + '</ul></div></section>' +
     // 6 Shop by collection
-    '<section class="h-sec wrap" data-carousel>' + head("Shop by collection", "All collections", true) + '<div class="car-track three">' + H.collections.map(c => tile(c[0], c[1])).join("") + '</div></section>' +
+    '<section class="h-sec wrap h-coll" data-carousel><div class="h-head"><h2 class="h-title">Our most-loved collections</h2><div class="h-head-end">' +
+      '<a class="h-text-link" href="#">See All Collections</a><a class="h-link h-link-m" href="#">See all →</a>' + carBtns() + '</div></div>' +
+      '<div class="car-track three">' + H.collections.map(([n, note, img]) => '<a class="h-tile h-coll-tile" href="#">' + (img ? '<div class="h-coll-img"><img src="assets/home/' + img + '" alt="" loading="lazy"></div>' : '<div class="h-coll-img ph"><span>Image</span></div>') +
+        '<p class="h-tile-name">' + esc(n) + '</p><p class="h-tile-note">' + esc(note) + '</p></a>').join("") + '</div></section>' +
     // 7 Featured bundle
     twoUp(H.bundle, { id: "bundle", flip: true,
       extra: '<p class="h-price"><span>' + money(H.bundle.price) + '</span><s>' + money(bundleFull) + '</s><em>Save ' + money(bundleFull - H.bundle.price) + '</em></p>' }) +
