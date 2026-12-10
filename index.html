@@ -610,7 +610,7 @@
   .s-main { grid-column: 4 / 13; }
   /* Search headers and links match the menu: Column Title over Menu Link */
   .s-title { margin: 0 0 35px; font-size: 16px; line-height: 1; font-weight: 700; }
-  .s-list { display: flex; flex-direction: column; gap: 15px; font-size: 16px; line-height: 1; }
+  .s-list { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; font-size: 16px; line-height: 1; }
   .s-list small { display: block; margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }
   .s-list mark { background: none; color: inherit; font-weight: 700; }
   .s-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
@@ -951,7 +951,7 @@
     .search-cancel { display: block; }
     .search-body { display: flex; flex-direction: column; gap: 30px; padding: 25px 20px 40px; }
     .s-side { gap: 30px; }
-    .s-products { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .s-products { grid-template-columns: 1fr 1fr; gap: 30px 15px; }   /* a little more air between cards */
     .s-title { font-size: 14px; }   /* Column Title Mobile */
     .s-list { gap: 20px; }
 
@@ -1424,7 +1424,7 @@ viewport.innerHTML =
        `<li><button class="m-row" data-sub="${m.id}"><span>${esc(m.label)}</span>${chevron("right")}</button></li>`).join("")}
      </ul>
      <div class="m-secondary">
-       <button type="button" class="m-account" data-drawer-account><svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#000202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg><span class="m-account-text" id="drawerAccountText">Sign In / Account</span></button>
+       <button type="button" class="m-account" data-drawer-account><span class="m-account-text" id="drawerAccountText">Sign In / Account</span></button>
        <a href="#">Wishlist</a>
        <a href="#">Gift Cards</a>
        <a href="#">Help</a>
@@ -1914,12 +1914,12 @@ function renderHome() {
     // 2 Shop by category
     '<section class="h-every" data-carousel aria-labelledby="everyTitle"><h2 class="h-title" id="everyTitle">Something for every tiger</h2><div class="h-cats">' +
       H.cats.map(([n, img]) => '<a class="h-cat" href="#"><span class="h-cat-img"><img src="assets/home/' + img + '" alt="" loading="lazy"></span><span class="h-cat-name">' + esc(n) + '</span></a>').join("") + '</div>' + carBtns().replace('class="car-btns"', 'class="car-btns every-btns"') + '</section>' +
-    // 3 Best sellers
+    // 3 Featured collection (two-up), above best sellers
+    twoUp(H.look, { id: "look" }) +
+    // 4 Best sellers
     '<section class="h-sec wrap h-best" data-carousel><div class="h-head"><h2 class="h-title">Best sellers</h2><div class="h-head-end">' +
       '<a class="h-text-link" href="#">Shop All</a><a class="h-link h-link-m" href="#">Shop All</a>' + carBtns() + '</div></div>' +
       '<div class="car-track">' + H.best.map(id => productCard(byId(id))).join("") + '</div></section>' +
-    // 4 Featured product (two-up)
-    twoUp(H.look, { id: "look" }) +
     // 5 Membership band
     '<section class="h-sec h-band"><div class="grid">' +
       '<div class="h-band-main"><h2 class="h-title join-only">Membership pays for itself</h2><h2 class="h-title member-only">Your member perks</h2>' +
