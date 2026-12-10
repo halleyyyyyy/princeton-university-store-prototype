@@ -306,7 +306,7 @@
   .h-sub { margin: 10px 0 0; opacity: .6; }
   .h-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 30px; }
   .h-head-end { display: flex; align-items: center; gap: 20px; }
-  .h-link { font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }   /* Button */
+  .h-link { font-size: 16px; line-height: 1.3; white-space: nowrap; }   /* CTA: Body 16 regular */
   .car-btns { display: flex; gap: 10px; }
   .car-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; transition: background .2s ease, color .2s ease; }
   .h-head .h-text-link { font-size: 16px; line-height: 1.3; white-space: nowrap; }   /* Body: "Shop All" next to the arrows */
@@ -323,7 +323,7 @@
   .car-track[hidden] { display: none; }
   .car-track.three { grid-auto-columns: calc((100% - 2 * var(--gutter)) / 3); }
   .h-tile { display: block; }
-  .h-tile .ph { aspect-ratio: 4 / 5; }
+  .h-tile .ph { aspect-ratio: 4 / 5; border-radius: 15px; }
   .h-tile-name { margin: 15px 0 0; }
   .h-tile-note { margin: 5px 0 0; font-size: 14px; line-height: 1.35; opacity: .6; }          /* Body Small */
   /* Shop by collection (Figma "6 Shop by collection"): rounded photo, Body Bold name, Body note */
@@ -396,7 +396,7 @@
   /* "View Products" (Figma Featured product variants): black + circle → orange pill on hover → product card when open */
   .vp-btn {
     position: absolute; left: 20px; bottom: 20px; z-index: 1; height: 40px; padding: 0 16px; border-radius: 20px;
-    display: inline-flex; align-items: center; background: var(--ink); color: #fff; font-size: 14px; line-height: 1;   /* Body Small */
+    display: inline-flex; align-items: center; background: var(--ink); color: #fff; font-size: 16px; line-height: 1;   /* CTA */
     transition: background .25s ease, color .25s ease, padding .3s var(--ease);
   }
   .vp-btn span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s var(--ease), margin .3s var(--ease); }
@@ -422,12 +422,13 @@
 
   /* 8 Your Princeton */
   .h-tabs { display: flex; gap: 30px; margin-bottom: 30px; border-bottom: 1px solid var(--rule); }
-  .h-tab { position: relative; padding: 0 0 15px; font-size: 15px; line-height: 1; letter-spacing: .05em; text-transform: uppercase; opacity: .55; }  /* Nav */
+  .h-tab { position: relative; padding: 0 0 15px; font-size: 16px; line-height: 1.3; opacity: .6; }  /* Body */
   .h-tab[aria-selected="true"] { opacity: 1; }
   .h-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); }
 
   /* 9 Featured collection */
-  .h-story-img { aspect-ratio: 1360 / 560; margin-bottom: 30px; }
+  .h-story-img { position: relative; aspect-ratio: 1360 / 560; margin-bottom: 30px; border-radius: 15px; overflow: hidden; }
+  .h-story-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
   .h-story .grid { row-gap: 20px; align-items: start; }
   .h-story-main { grid-column: 1 / 7; }
   .h-story-side { grid-column: 8 / 13; }
@@ -477,7 +478,7 @@
   .btn-line { border: 1px solid var(--ink); }
   .eyebrow { margin: 0 0 20px; font-size: 12px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; font-weight: 700; opacity: .65; }
   .fine { margin: 0; font-size: 12px; line-height: 1.45; opacity: .6; }
-  .text-link { font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+  .text-link { font-size: 16px; line-height: 1.3; }   /* CTA: Body 16 regular */
 
   /* ---------- Search (Shopify predictive search pattern) ---------- */
   .search-panel {
@@ -497,7 +498,7 @@
   }
   .search-bar input::placeholder { color: var(--ink); opacity: .6; }   /* readable on cream */
   .search-bar input::-webkit-search-cancel-button { display: none; }
-  .search-clear { font-size: 15px; letter-spacing: .02em; text-transform: uppercase; opacity: .6; }
+  .search-clear { font-size: 16px; line-height: 1.3; opacity: .6; }
   .search-clear[hidden] { display: none; }
   .search-cancel { display: none; font-size: 16px; }
   .search-body {
@@ -545,7 +546,7 @@
   .s-all {
     grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--rule);
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; /* Button */
+    font-size: 16px; line-height: 1.3; /* CTA: Body 16 regular */
   }
   .s-none { margin: 0 0 10px; font-size: 20px; line-height: 1.25; font-weight: 700; }
 
@@ -569,8 +570,8 @@
   .account-menu .member-card { padding: 20px; }
   .account-menu .member-card .big { margin: 0 0 20px; font-size: 20px; line-height: 1.25; }   /* Heading, regular */
   .account-menu .member-card .fine { margin-top: 20px; }
-  .acct-links { display: flex; flex-direction: column; gap: 15px; font-size: 15px; line-height: 1; letter-spacing: .05em; text-transform: uppercase; }
-  .acct-foot { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+  .acct-links { display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.3; }
+  .acct-foot { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.3; }
   .acct-foot button { opacity: .7; }
 
   /* ---------- Mini cart ---------- */
@@ -648,7 +649,7 @@
   .join-done .join-text { margin-bottom: 0; }
 
   /* Membership pop-up (alternative flow) */
-  .mem-pop { width: 400px; background: var(--peach); }
+  .mem-pop { width: 400px; }   /* white, like the Tiger List pop-up */
   .mem-pop .mem-eyebrow { margin: 0 40px 10px 0; }
   .mem-text { margin: 0 0 30px; font-size: 16px; line-height: 1.3; }                       /* Body */
   .mem-plans { margin: 0 0 20px; border-top: 1px solid var(--rule); }
@@ -749,7 +750,7 @@
     .vp-btn span { max-width: 120px; margin-right: 16px; }
     .vp-item .thumb { width: 80px; }
     .vp-item { gap: 15px; }
-    .h-story-img { aspect-ratio: 4 / 5; margin: 0 calc(-1 * var(--margin)) 20px; }
+    .h-story-img { aspect-ratio: 4 / 5; margin: 0 0 20px; }   /* inset + rounded, like the other modules */
     .h-tabs { gap: 20px; overflow-x: auto; scrollbar-width: none; }
     .h-tab { white-space: nowrap; }
     .f-main { padding: 40px 0 40px; row-gap: 0; }
@@ -1466,10 +1467,10 @@ document.getElementById("searchForm").addEventListener("submit", e => e.preventD
 const isMember = () => state.user === "member" || state.user === "lifetime";
 function memberCard(kind) {
   const card = (eyebrow, big, link, fine = "") =>
-    `<div class="member-card"><p class="eyebrow">${eyebrow}</p><p class="big">${big}</p><a class="text-link" href="#">${link} →</a>${fine ? `<p class="fine">${fine}</p>` : ""}</div>`;
-  if (kind === "lifetime") return card("Lifetime member", "You get 10% off eligible items and free shipping over $60.", "Membership details");
-  if (kind === "manage") return card("Annual member", "You get 10% off eligible items and free shipping over $60.", "Manage membership", "Renews May 12, 2027");
-  return card("Membership", "Save 10% on eligible items (and other perks).", "Join to save");
+    `<div class="member-card"><p class="eyebrow">${eyebrow}</p><p class="big">${big}</p><a class="text-link" href="#">${link}</a>${fine ? `<p class="fine">${fine}</p>` : ""}</div>`;
+  if (kind === "lifetime") return card("Lifetime member", "You get 10% off eligible items and free shipping over $60.", "Membership Details");
+  if (kind === "manage") return card("Annual member", "You get 10% off eligible items and free shipping over $60.", "Manage Membership", "Renews May 12, 2027");
+  return card("Membership", "Save 10% on eligible items (and other perks).", "Join to Save");
 }
 function renderAccount() {
   const u = state.user;
@@ -1482,8 +1483,8 @@ function renderAccount() {
        <div class="acct-links"><a href="#">Orders</a><a href="#">Help</a></div>`
     : `${top}<p class="acct-hello">Hi, Alex</p>
        ${memberCard(u === "lifetime" ? "lifetime" : u === "member" ? "manage" : "join")}
-       <div class="acct-links"><a href="#">Orders</a><a href="#">Wishlist</a><a href="#">Help</a><a href="#">Account settings</a></div>
-       <div class="acct-foot"><button data-set-user="signed-out">Sign out</button></div>`;
+       <div class="acct-links"><a href="#">Orders</a><a href="#">Wishlist</a><a href="#">Help</a><a href="#">Account Settings</a></div>
+       <div class="acct-foot"><button data-set-user="signed-out">Sign Out</button></div>`;
 }
 accountMenu.addEventListener("click", e => {
   const b = e.target.closest("[data-set-user]");
@@ -1540,7 +1541,7 @@ function renderCart() {
       <div class="price">${money(l.price * l.qty)}</div></div>`).join("");
   const member = isMember()
     ? `<div class="sum-row"><span>Member savings (10%)</span><span>−${money(savings)}</span></div>`
-    : `<div class="member-card"><p class="big">Members save ${money(savings)} on this order</p><a class="text-link" href="#">Join to save →</a><p class="fine">Annual $15 a year, or lifetime for a one-time $35. Excludes departmental merch, souvenirs and sale items.</p></div>`;
+    : `<div class="member-card"><p class="big">Members save ${money(savings)} on this order</p><a class="text-link" href="#">Join to Save</a><p class="fine">Annual $15 a year, or lifetime for a one-time $35. Excludes departmental merch, souvenirs and sale items.</p></div>`;
   cartEl.innerHTML = head + added + `<div class="cart-items">${lines}</div>
     <div class="cart-foot">${member}
       <div class="sum-row total"><span>Subtotal</span><span>${money(isMember() ? subtotal - savings : subtotal)}</span></div>
@@ -1617,7 +1618,7 @@ const HOME = {
   hero: { eyebrow: "New!", title: "Made for keeps", body: "The latest heavyweight sweatshirts, tees and caps you’ll wear forever.", cta: "Shop New Arrivals", img: "assets/home/hero.jpg" },
   cats: [["Sweatshirts", "cat-sweatshirts.png"], ["T-Shirts", "cat-tees.jpg"], ["Hats", "cat-hats.jpg"], ["Drinkware", "cat-drinkware.jpg"], ["Kids", "cat-kids.jpg"], ["Gifts", "cat-gifts.jpg"]],
   best: ["hood", "crest-hood", "crew", "cap", "tumbler", "scarf"],   // real products from pustore.com
-  look: { eyebrow: "Featured", title: "Knitted P Rugby Sweater", body: "Our most-loved rugby, woven in rich colors and made to be worn for years.", cta: "Shop Now",
+  look: { eyebrow: "Featured", title: "Princeton Vintage never goes out of style", body: "Old School Princeton designs are back.", cta: "Shop Collection",
           img: "assets/home/feat-rugby.jpg",
           products: [{ name: "Knitted P Rugby Sweater", price: 110, note: "Gray (+2 Colors)", img: "assets/home/prod-rugby.jpg" },
                      { name: "Princeton Hooded Sweatshirt", price: 72, note: "Gray (+1 Color)", img: "assets/home/prod-hoodie.jpg" }] },
@@ -1628,7 +1629,7 @@ const HOME = {
   yours: { Class: ["Personalized", "Class of 2027", "Class of 2028", "Class of 2029", "Class of 2030"],
            Sports: ["Rowing", "Football", "Basketball", "Lacrosse", "Ice Hockey", "Soccer", "Princeton Tiger Shop"],
            Schools: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] },
-  story: { eyebrow: "Featured collection", title: "The Letter Collection", body: "Varsity-inspired knits and jackets, finished with chenille letters and built to be passed down.", cta: "Shop the collection" },
+  story: { eyebrow: "Featured collection", title: "The Letter Collection", body: "Varsity-inspired knits and jackets, finished with chenille letters and built to be passed down.", cta: "Shop the Collection" },
 };
 /* Membership perk icons (Figma band, 20×20) */
 const PERK_ICONS = {
@@ -1651,7 +1652,7 @@ const twoUp = (m, { flip = false, extra = "", id }) =>
 const ph = label => '<div class="ph"><span>' + esc(label) + '</span></div>';
 const tile = (name, note = "") => '<a class="h-tile" href="#">' + ph("Image") + '<p class="h-tile-name">' + esc(name) + '</p>' + (note ? '<p class="h-tile-note">' + esc(note) + '</p>' : "") + '</a>';
 const carBtns = () => '<div class="car-btns"><button class="car-btn" data-car="-1" aria-label="Previous">' + chevron("left") + '</button><button class="car-btn" data-car="1" aria-label="Next">' + chevron("right") + '</button></div>';
-const head = (title, link, carousel, sub = "") => '<div class="h-head"><div><h2 class="h-title">' + esc(title) + '</h2>' + (sub ? '<p class="h-sub">' + esc(sub) + '</p>' : "") + '</div><div class="h-head-end">' + (link ? '<a class="h-link" href="#">' + esc(link) + ' →</a>' : "") + (carousel ? carBtns() : "") + '</div></div>';
+const head = (title, link, carousel, sub = "") => '<div class="h-head"><div><h2 class="h-title">' + esc(title) + '</h2>' + (sub ? '<p class="h-sub">' + esc(sub) + '</p>' : "") + '</div><div class="h-head-end">' + (link ? '<a class="h-link" href="#">' + esc(link) + '</a>' : "") + (carousel ? carBtns() : "") + '</div></div>';
 
 /* Footer. Links follow the brief's page list, grouped so there are fewer of them (Shipping + Returns merged).
    Compliance links sit in the small bottom row. Copy marked TBC needs confirming. */
@@ -1714,7 +1715,7 @@ function renderHome() {
     twoUp(H.look, { id: "look" }) +
     // 4 Best sellers
     '<section class="h-sec wrap h-best" data-carousel><div class="h-head"><h2 class="h-title">Best sellers</h2><div class="h-head-end">' +
-      '<a class="h-text-link" href="#">Shop All</a><a class="h-link h-link-m" href="#">Shop all →</a>' + carBtns() + '</div></div>' +
+      '<a class="h-text-link" href="#">Shop All</a><a class="h-link h-link-m" href="#">Shop All</a>' + carBtns() + '</div></div>' +
       '<div class="car-track">' + H.best.map(id => productCard(byId(id))).join("") + '</div></section>' +
     // 5 Membership band
     '<section class="h-sec h-band"><div class="grid">' +
@@ -1723,7 +1724,7 @@ function renderHome() {
       '<ul class="h-perks">' + PERKS.map(([ic, t, sub]) => '<li class="h-perk"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">' + PERK_ICONS[ic] + '</svg><p><b>' + t + '</b><span>' + sub + '</span></p></li>').join("") + '</ul></div></section>' +
     // 6 Shop by collection
     '<section class="h-sec wrap h-coll" data-carousel><div class="h-head"><h2 class="h-title">Our most-loved collections</h2><div class="h-head-end">' +
-      '<a class="h-text-link" href="#">See All Collections</a><a class="h-link h-link-m" href="#">See all →</a>' + carBtns() + '</div></div>' +
+      '<a class="h-text-link" href="#">See All Collections</a><a class="h-link h-link-m" href="#">See All</a>' + carBtns() + '</div></div>' +
       '<div class="car-track three">' + H.collections.map(([n, note, img]) => '<a class="h-tile h-coll-tile" href="#">' + (img ? '<div class="h-coll-img"><img src="assets/home/' + img + '" alt="" loading="lazy"></div>' : '<div class="h-coll-img ph"><span>Image</span></div>') +
         '<p class="h-tile-name">' + esc(n) + '</p><p class="h-tile-note">' + esc(note) + '</p></a>').join("") + '</div></section>' +
     // 7 Featured bundle
@@ -1734,9 +1735,9 @@ function renderHome() {
       '<div class="h-tabs" role="tablist">' + Object.keys(H.yours).map((k, i) => '<button class="h-tab" role="tab" aria-selected="' + (i === 0) + '" data-tab="' + k + '">' + (k === "Class" ? "Class Year" : k) + '</button>').join("") + '</div>' +
       Object.entries(H.yours).map(([k, list], i) => '<div class="car-track" role="tabpanel" data-panel="' + k + '"' + (i ? " hidden" : "") + '>' + list.map(n => tile(n)).join("") + '</div>').join("") + '</section>' +
     // 9 Featured collection / story
-    '<section class="h-sec wrap h-story"><div class="h-story-img ph"><span>Editorial image</span></div><div class="grid">' +
+    '<section class="h-sec wrap h-story"><div class="h-story-img"><img src="assets/home/coll-letter.jpg" alt="" loading="lazy"></div><div class="grid">' +
       '<div class="h-story-main"><p class="eyebrow">' + H.story.eyebrow + '</p><h2 class="h-title">' + H.story.title + '</h2></div>' +
-      '<div class="h-story-side"><p>' + H.story.body + '</p><a class="h-link" href="#">' + H.story.cta + ' →</a></div></div></section>' +
+      '<div class="h-story-side"><p>' + H.story.body + '</p><a class="h-pill h-pill-dark" href="#">' + H.story.cta + '</a></div></div></section>' +
     // 10 Footer
     renderFooter();
   initFooter(el);
