@@ -16,7 +16,7 @@
     --orange: #e77223;    /* Orange */
     --peach: #f8d5bd;     /* membership: Orange at 30% on white, solid so it works on pop-ups too */
     --placeholder: #d9d9d9;
-    --beige: #edebe5;     /* Cream: open menu panel, category band, form fields */
+    --beige: #f5f1e8;     /* Cream: open menu panel, category band, form fields */
     --rule: rgba(0, 2, 2, .14);
     --margin: 40px;
     --gutter: 20px;
@@ -261,7 +261,7 @@
   .m-row svg { flex: none; }
   .m-secondary { padding: 30px 20px 35px; display: flex; flex-direction: column; gap: 20px; }
   .m-secondary a { display: flex; align-items: center; gap: 10px; }
-  .m-promo { margin: 0 var(--margin); padding: 20px; background: var(--peach); border-radius: 15px; font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  .m-promo { margin: 0 var(--margin); padding: 20px; background: var(--peach); border: 1px solid rgba(0, 2, 2, .2); border-radius: 15px; font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
 
   .m-back {
     position: sticky; top: 0; z-index: 2; background: var(--beige);
@@ -353,8 +353,9 @@
   .h-pill { margin-top: 15px; height: 40px; padding: 0 20px; border-radius: 100px; display: inline-flex; align-items: center; background: #fff; color: #000202; font-size: 16px; line-height: 1; transition: background .2s ease; }   /* Body */
 
   /* 2 Shop by category */
-  .h-every { background: #edebe5; padding: 60px var(--margin); }
+  .h-every { background: var(--beige); padding: 60px var(--margin); }
   .h-every .h-title { text-align: center; margin-bottom: 30px; }
+  .every-btns { display: none; }   /* category band arrows: mobile only, where it scrolls */
   .h-cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
   .h-cat { display: flex; flex-direction: column; align-items: center; padding-bottom: 20px; background: #fff; border-radius: 15px; text-align: center; }
   /* Square image area; the photo is positioned inside it so a portrait shot (Kids) can't stretch the card */
@@ -481,7 +482,7 @@
   /* ---------- Search (Shopify predictive search pattern) ---------- */
   .search-panel {
     position: fixed; top: 0; left: 0; right: 0; z-index: 70; max-height: 100vh; overflow-y: auto;
-    background: var(--paper);
+    background: var(--beige);   /* open search is cream, like the open menu */
     opacity: 0; transform: translateY(-12px); visibility: hidden;
     transition: opacity .2s ease, transform .3s var(--ease), visibility 0s linear .3s;
   }
@@ -494,7 +495,7 @@
     flex: 1; min-width: 0; border: 0; background: none; outline: none;
     font: inherit; font-size: 16px; line-height: 1.2; color: var(--ink); /* Search Input */
   }
-  .search-bar input::placeholder { color: var(--ink); opacity: .4; }
+  .search-bar input::placeholder { color: var(--ink); opacity: .6; }   /* readable on cream */
   .search-bar input::-webkit-search-cancel-button { display: none; }
   .search-clear { font-size: 15px; letter-spacing: .02em; text-transform: uppercase; opacity: .6; }
   .search-clear[hidden] { display: none; }
@@ -513,6 +514,7 @@
   .s-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   .s-product { position: relative; display: block; container-type: inline-size; }
   .s-product .img { position: relative; aspect-ratio: 1; margin-bottom: 10px; background: #fff; overflow: hidden; }
+  .search-panel .s-product .img { border-radius: 15px; }   /* white rounded cards on cream, like the menu feature cards */
   .s-product .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .s-product .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
   .s-product .was { opacity: .6; }
@@ -638,7 +640,7 @@
   .join-text { margin: 0 0 30px; font-size: 16px; line-height: 1.3; opacity: .6; }   /* Body, 60% */
   .join-email { display: flex; flex-direction: column; gap: 10px; }
   /* Fields: pill shape, cream fill, no outline (matches the CTAs). Focus shows a 1px ink ring. */
-  .join-email input { height: 50px; padding: 0 25px; border: 0; border-radius: 100px; background: #edebe5; font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink); outline: none; } /* Body */
+  .join-email input { height: 50px; padding: 0 25px; border: 0; border-radius: 100px; background: var(--beige); font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink); outline: none; } /* Body */
   .join-email input::placeholder { color: var(--ink); opacity: .6; }
   .join-email input:focus-visible { box-shadow: inset 0 0 0 1px var(--ink); }
   .join-error { margin: 0; font-size: 14px; line-height: 1.35; color: #b3261e; }
@@ -703,9 +705,16 @@
     .home { --sec: 80px; }
     .h-title { font-size: 22px; font-weight: 700; letter-spacing: 0; }   /* Title Mobile: 22 Semi Bold, as desktop */
     .h-head { margin-bottom: 20px; }
-    .h-head .car-btns { display: none; }                     /* swipe on touch */
+    /* Arrows on mobile too (swipe still works): title on its own line, then link left / arrows right */
+    .h-head { flex-wrap: wrap; row-gap: 15px; }
+    .h-head > div:first-child { flex: 1 1 100%; }
+    .h-head-end { flex: 1 1 100%; justify-content: space-between; }
+    .h-head-end .car-btns { margin-left: auto; }
+    .h-every .every-btns { display: flex; justify-content: center; margin-top: 20px; }
+    /* text → CTA: 20px on mobile (was 30 + the pill's 15) */
+    .h-two-copy > p:not(.eyebrow), .h-two-copy > .h-price { margin-bottom: 20px; }
+    .h-two-copy .h-pill-dark { margin-top: 0; }
     /* same Title Case text links as desktop ("Shop All", "See All Collections") */
-    .h-best .h-head, .h-coll .h-head { align-items: flex-end; }
     .h-hero { height: 420px; }
     .h-hero-img { width: auto; height: 139.5%; object-fit: initial; left: 0; right: auto; }   /* Figma crop: zoomed in, anchored top left */
     .h-hero::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .7)); }
@@ -1688,8 +1697,8 @@ function renderHome() {
     '<section class="h-hero is-' + heroVariant + '" id="hero" aria-label="Hero"><img class="h-hero-img" src="' + H.hero.img + '" alt="">' +
       '<div class="h-hero-copy"><p class="eyebrow">' + H.hero.eyebrow + '</p><h1>' + H.hero.title + '</h1><p>' + H.hero.body + '</p><a class="h-pill" href="#">' + H.hero.cta + '</a></div></section>' +
     // 2 Shop by category
-    '<section class="h-every" aria-labelledby="everyTitle"><h2 class="h-title" id="everyTitle">Something for every tiger</h2><div class="h-cats">' +
-      H.cats.map(([n, img]) => '<a class="h-cat" href="#"><span class="h-cat-img"><img src="assets/home/' + img + '" alt="" loading="lazy"></span><span class="h-cat-name">' + esc(n) + '</span></a>').join("") + '</div></section>' +
+    '<section class="h-every" data-carousel aria-labelledby="everyTitle"><h2 class="h-title" id="everyTitle">Something for every tiger</h2><div class="h-cats">' +
+      H.cats.map(([n, img]) => '<a class="h-cat" href="#"><span class="h-cat-img"><img src="assets/home/' + img + '" alt="" loading="lazy"></span><span class="h-cat-name">' + esc(n) + '</span></a>').join("") + '</div>' + carBtns().replace('class="car-btns"', 'class="car-btns every-btns"') + '</section>' +
     // 3 Featured product (two-up)
     twoUp(H.look, { id: "look" }) +
     // 4 Best sellers
@@ -1724,7 +1733,7 @@ function renderHome() {
 }
 function initHome(el) {
   // Carousels: the section's arrows scroll whichever track is showing
-  const visibleTrack = sec => [...sec.querySelectorAll(".car-track")].find(t => !t.hidden);
+  const visibleTrack = sec => [...sec.querySelectorAll(".car-track, .h-cats")].find(t => !t.hidden);
   const syncBtns = sec => {
     const t = visibleTrack(sec); if (!t) return;
     const [prev, next] = sec.querySelectorAll(".car-btn");
@@ -1739,7 +1748,7 @@ function initHome(el) {
       const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(t).columnGap || 0) : t.clientWidth;
       t.scrollBy({ left: Number(b.dataset.car) * step });
     }));
-    sec.querySelectorAll(".car-track").forEach(t => t.addEventListener("scroll", () => syncBtns(sec), { passive: true }));
+    sec.querySelectorAll(".car-track, .h-cats").forEach(t => t.addEventListener("scroll", () => syncBtns(sec), { passive: true }));
     syncBtns(sec);
   });
   window.addEventListener("resize", () => el.querySelectorAll("[data-carousel]").forEach(syncBtns));
