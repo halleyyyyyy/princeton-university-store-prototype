@@ -328,7 +328,10 @@
   .h-hero h1 { margin: 0; font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; }   /* Display */
   /* Hero variants (Figma "Hero"): Default = copy in a white card, Variant2 = copy over the gradient.
      Switch with "Hero" in the prototype bar. */
-  .h-hero.is-card .h-hero-copy { padding: 20px; border-radius: 15px; background: #fff; color: var(--ink); }
+  .h-hero.is-card .h-hero-copy { width: 325px; gap: 10px; padding: 15px; border-radius: 15px; background: #fff; color: var(--ink); }
+  .h-hero.is-card h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }   /* Title */
+  .h-hero.is-card .h-pill { margin-top: 10px; }
+  .h-hero.is-card .h-hero-copy > p:not(.eyebrow) { max-width: none; }
   .h-hero.is-card .h-pill { background: var(--ink); color: #fff; }
   .h-hero.is-card .h-pill:hover { opacity: .85; }
   .h-hero-copy > p:not(.eyebrow) { margin: 0; max-width: 325px; }
@@ -669,10 +672,11 @@
     .h-hero-copy { bottom: 20px; }
     .h-hero-copy > p:not(.eyebrow) { max-width: none; }
     /* Card variant on mobile: taller (560), no gradient, a tighter crop on the centre of the photo */
-    .h-hero.is-card { height: 560px; }
+    .h-hero.is-card { height: 500px; }
     .h-hero.is-card::after { display: none; }
-    .h-hero.is-card .h-hero-img { height: 121.2%; left: -113%; }
-    .h-hero.is-card .h-hero-copy { padding: 15px; }
+    .h-hero.is-card .h-hero-img { height: 135.8%; left: -113%; }   /* Figma crop */
+    .h-hero.is-card .h-hero-copy { width: auto; right: var(--margin); }
+    .h-hero.is-card h1 { font-size: 22px; letter-spacing: 0; }   /* Title Mobile, semibold */
     .h-every { padding: 40px 0; }
     .h-every .h-title { margin-bottom: 20px; padding: 0 var(--margin); }
     .h-cat-img img { inset: 15px; width: calc(100% - 30px); height: calc(100% - 30px); }
@@ -1264,7 +1268,7 @@ function openLayer(name, trigger) {
   }
   if (name === "account") {
     renderAccount();
-    if (!mobile) accountMenu.style.top = Math.round(accountBtn.getBoundingClientRect().bottom + 20) + "px";
+    placeAccountMenu();
     accountMenu.classList.add("is-open"); accountBtn.setAttribute("aria-expanded", "true");
     if (mobile) { dim.classList.add("is-on"); document.body.classList.add("no-scroll"); }
     setTimeout(() => accountMenu.querySelector("a, button")?.focus({ preventScroll: true }), 60);
@@ -1451,6 +1455,11 @@ document.querySelectorAll("[data-user]").forEach(b => b.addEventListener("click"
   setUser(b.dataset.user);
   if (layer === "account") renderAccount();
 }));
+/* Keep the account dropdown under the account icon, even if the window changes size while it's open */
+function placeAccountMenu() {
+  accountMenu.style.top = desktop.matches ? Math.round(accountBtn.getBoundingClientRect().bottom + 20) + "px" : "";
+}
+window.addEventListener("resize", () => { if (accountMenu.classList.contains("is-open")) placeAccountMenu(); });
 document.querySelectorAll("[data-hero]").forEach(b => b.addEventListener("click", () => {
   heroVariant = b.dataset.hero;
   document.querySelectorAll("[data-hero]").forEach(x => x.setAttribute("aria-pressed", x === b));
