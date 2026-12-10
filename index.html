@@ -417,6 +417,7 @@
   .vp-item p { margin: 0; }
   .vp-item .price { display: flex; align-items: baseline; gap: 10px; margin-top: 5px; }
   .vp-item .price .was { opacity: .5; }
+  .vp-item .price > span:only-child { opacity: .6; }   /* bundle pop-up: plain price, lighter than the name */
   .vp-item .price .mem { color: var(--orange); }
   .vp-item .price .mem small { font-size: 12px; }
   .vp-item .note { margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }   /* Caption */
@@ -447,7 +448,7 @@
     }
     .vp-sheet.is-open { transform: none; visibility: visible; transition: transform .35s var(--ease), visibility 0s; }
     /* header stays put; only the product list scrolls */
-    .vp-sheet { display: flex; flex-direction: column; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); }
+    .vp-sheet { display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }   /* room under Add Bundle to Cart */
     .vp-sheet-title { flex: none; }
     .vp-sheet-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -15px; padding: 0 15px 15px; }
     .vp-sheet-title { margin: 0 40px 20px 0; font-size: 20px; line-height: 1.25; font-weight: 700; }   /* Heading, like the pop-ups */
@@ -494,11 +495,13 @@
   /* Open (Figma): the label collapses and the button becomes a black × circle */
   .h-two-img .vp-btn[aria-expanded="true"], .h-story-img .vp-btn[aria-expanded="true"] { padding: 0 16px; }
   .h-two-img .vp-btn[aria-expanded="true"] span, .h-story-img .vp-btn[aria-expanded="true"] span { max-width: 0; margin-right: 0; }
-  /* open: hovering the × itself spells out "Close Products" */
-  .h-two-img .vp-btn[aria-expanded="true"]:hover, .h-story-img .vp-btn[aria-expanded="true"]:hover,
-  .h-two-img .vp-btn[aria-expanded="true"]:focus-visible, .h-story-img .vp-btn[aria-expanded="true"]:focus-visible { padding: 0 16px 0 20px; }
-  .h-two-img .vp-btn[aria-expanded="true"]:hover span, .h-story-img .vp-btn[aria-expanded="true"]:hover span,
-  .h-two-img .vp-btn[aria-expanded="true"]:focus-visible span, .h-story-img .vp-btn[aria-expanded="true"]:focus-visible span { max-width: 140px; margin-right: 16px; }
+  /* open: hovering the × itself spells out "Close Products" (desktop pointers only; on touch the tap would leave it stuck open) */
+  @media (hover: hover) and (min-width: 1024px) {
+    .h-two-img .vp-btn[aria-expanded="true"]:hover, .h-story-img .vp-btn[aria-expanded="true"]:hover,
+    .h-two-img .vp-btn[aria-expanded="true"]:focus-visible, .h-story-img .vp-btn[aria-expanded="true"]:focus-visible { padding: 0 16px 0 20px; }
+    .h-two-img .vp-btn[aria-expanded="true"]:hover span, .h-story-img .vp-btn[aria-expanded="true"]:hover span,
+    .h-two-img .vp-btn[aria-expanded="true"]:focus-visible span, .h-story-img .vp-btn[aria-expanded="true"]:focus-visible span { max-width: 140px; margin-right: 16px; }
+  }
   .h-story-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
   .h-story-main { max-width: 670px; }
   .h-story-main p { max-width: 555px; margin: 15px 0 0; }
@@ -1211,7 +1214,7 @@
     </ul>
     <a class="btn btn-dark" href="#" id="memCta">Join Now</a>
     <p class="mem-alt" id="memAlt">Already a member? <button type="button" id="memSignIn">Sign in</button></p>
-    <p class="fine mem-fine">Excludes departmental merch, souvenirs and sale items.</p>
+    <p class="fine mem-fine">Excludes departmental must-haves, souvenirs and sale items.</p>
   </div>
 </div>
 <div class="join-tab" id="memTab">
@@ -1254,7 +1257,7 @@ const MENUS = [
               { grid: "5 / 7", stack: [   // two short lists share one column (where Kids sits), Class of above School
                 { title: "Class of", links: ["Personalized", "2027", "2028", "2029", "2030"] },
                 { title: "School", links: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] }] }],
-    features: ["Personalized Gear", "Princeton Tiger Shop"] },
+    features: ["Personalized Must-haves", "Princeton Tiger Shop"] },
 ];
 // Feature cards are 3 columns wide and sit flush right: 1 card → 10/13, 2 → 7/13, 3 → 4/13
 const FEATURE_SLOTS = ["1 / 4", "4 / 7", "7 / 10", "10 / 13"];
@@ -1271,7 +1274,7 @@ const FEATURE_IMG = {   // product photos from pustore.com
   "Accessories Favorites": "emc2-hat", "Timeless Tartans": "tartan-tie",
   "Home Favorites": "shield-blanket", "Tiger Pride": "princeton-keychain",
   "Brand Favorites": "columbia-jacket", "Limited Edition": "rugby-sweater",
-  "Personalized Gear": "class-banner", "Princeton Tiger Shop": "nike-track-qz",
+  "Personalized Must-haves": "class-banner", "Princeton Tiger Shop": "nike-track-qz",
 };
 const featureImg = f => FEATURE_IMG[f] ? "assets/products/" + FEATURE_IMG[f] + ".jpg" : "assets/home/prod-hoodie.jpg";
 const feature = (f) => `<div class="feature"><a href="#"><div class="feature-img"><img src="${featureImg(f)}" alt="" loading="lazy"></div><span class="feature-label">${esc(f)}</span></a></div>`;
@@ -1536,7 +1539,7 @@ const POPULAR = ["Sweatshirts", "Class of 2029", "Tiger Shop", "Hats", "Mugs", "
 const QUERIES = ["sweatshirt", "sweatshirts for kids", "hoodie", "hat", "beanie", "baseball cap", "mug", "tumbler", "quarter zip",
   "class of 2027", "class of 2028", "class of 2029", "class of 2030", "personalized sweater", "rowing", "football", "tiger shop",
   "gift card", "socks", "scarf", "notebook", "diploma frame", "engineering"];
-const money = n => "$" + n.toFixed(2);
+const money = n => "$" + (Number.isInteger(+(+n).toFixed(2)) ? String(Math.round(n)) : (+n).toFixed(2));   // $45, $64.80
 const byId = id => CATALOG.find(p => p.id === id);
 
 /* =====================================================================
@@ -1734,7 +1737,7 @@ function renderCart() {
       <div class="price">${money(l.price * l.qty)}</div></div>`).join("");
   const member = isMember()
     ? `<div class="sum-row"><span>Member savings (10%)</span><span>−${money(savings)}</span></div>`
-    : `<div class="member-card"><p class="big">Members save ${money(savings)} on this order</p><a class="text-link" href="#">Join to Save</a><p class="fine">Annual $15 a year, or lifetime for a one-time $35. Excludes departmental merch, souvenirs and sale items.</p></div>`;
+    : `<div class="member-card"><p class="big">Members save ${money(savings)} on this order</p><a class="text-link" href="#">Join to Save</a><p class="fine">Annual $15 a year, or lifetime for a one-time $35. Excludes departmental must-haves, souvenirs and sale items.</p></div>`;
   cartEl.innerHTML = head + added + `<div class="cart-items">${lines}</div>
     <div class="cart-foot">${member}
       <div class="sum-row total"><span>Subtotal</span><span>${money(isMember() ? subtotal - savings : subtotal)}</span></div>
@@ -1806,7 +1809,7 @@ const HOME = {
           products: [{ name: "Knitted P Rugby Sweater", price: 110, note: "Gray (+2 Colors)", img: "assets/home/prod-rugby.jpg" },
                      { name: "Princeton Hooded Sweatshirt", price: 72, note: "Gray (+1 Color)", img: "assets/home/prod-hoodie.jpg" }] },
   collections: [["The Standards", "Everyday essentials", "coll-standards.jpg"], ["Vintage", "Archive graphics, reissued", "coll-vintage.jpg"], ["The Letter Collection", "Varsity-inspired knits", "coll-letter.jpg"],
-                ["Reunions", "Gear for the P-rade"], ["Graduation", "Frames, gifts and keepsakes"], ["Princeton Tiger Shop", "Purchases support Princeton Athletics"]],
+                ["Reunions", "Must-haves for the P-rade"], ["Graduation", "Frames, gifts and keepsakes"], ["Princeton Tiger Shop", "Purchases support Princeton Athletics"]],
   bundle: { eyebrow: "Bundle & Save", title: "Dorm Starter Bundle", body: "Everything a first-year room needs, in orange and black.", price: 195, cta: "Shop Bundle",
             img: "assets/home/dorm-bundle.jpg", pack: "assets/products/princeton-pennant.jpg",
             // name, price, image, colour (optional)
@@ -1816,7 +1819,7 @@ const HOME = {
   yours: { Class: ["Personalized", "Class of 2027", "Class of 2028", "Class of 2029"],   // the four Figma cards
            Sports: ["Rowing", "Track & Field", "Rugby", "Golf", "Princeton Tiger Shop"],
            Schools: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] },
-  story: { title: "Personalized Gear", body: "Varsity-inspired knits and jackets, finished with chenille letters and built to be passed down.", cta: "Shop the Collection",
+  story: { title: "Personalized Must-haves", body: "Varsity-inspired knits and jackets, finished with chenille letters and built to be passed down.", cta: "Shop the Collection",
            img: "assets/home/personalized-gear.jpg",
            products: [{ name: "Personalized Class Sweater", price: 98, note: "Black (+2 Colors)", img: "assets/products/letter-roomie.jpg" },
                       { name: "Personalized Class Banner", price: 65, note: "Black / Orange", img: "assets/products/class-banner.jpg" }] },
@@ -1928,10 +1931,10 @@ function renderHome() {
       '<div class="car-track three">' + H.collections.map(([n, note, img]) => '<a class="h-tile h-coll-tile" href="#">' + (img ? '<div class="h-coll-img"><img src="assets/home/' + img + '" alt="" loading="lazy"></div>' : '<div class="h-coll-img ph"><span>Image</span></div>') +
         '<p class="h-tile-name">' + esc(n) + '</p><p class="h-tile-note">' + esc(note) + '</p></a>').join("") + '</div></section>' +
     // 7 Your Princeton (cream band, centred title, tabs + arrows, white cards)
-    '<section class="h-sec h-yours" data-carousel><div class="h-yours-head"><h2 class="h-title">Your Princeton</h2><p>Gear for your class, your team and your school.</p></div>' +
+    '<section class="h-sec h-yours" data-carousel><div class="h-yours-head"><h2 class="h-title">Your Princeton</h2><p>Must-haves for your class, your team and your school.</p></div>' +
       '<div class="h-yours-bar"><div class="h-tabs" role="tablist">' + Object.keys(H.yours).map((k, i) => '<button class="h-tab" role="tab" aria-selected="' + (i === 0) + '" data-tab="' + k + '">' + (k === "Class" ? "Class Year" : k) + '</button>').join("") + '<span class="h-tab-ind" aria-hidden="true"></span></div>' + carBtns() + '</div>' +
       Object.entries(H.yours).map(([k, list], i) => '<div class="car-track" role="tabpanel" data-panel="' + k + '"' + (i ? " hidden" : "") + '>' + list.map(yTile).join("") + '</div>').join("") + '</section>' +
-    // 8 Featured collection (Personalized Gear): wide photo with "View Products", title + copy left, CTA right
+    // 8 Featured collection (Personalized Must-haves): wide photo with "View Products", title + copy left, CTA right
     '<section class="h-sec wrap h-story" data-two="story"><div class="h-story-img"><img src="' + H.story.img + '" alt="" loading="lazy">' +
       '<button class="vp-btn" type="button" aria-expanded="false" aria-label="View products in this photo"><span>View Products</span>' + PLUS_ICON + '</button></div>' +
       '<div class="h-story-row"><div class="h-story-main"><h2 class="h-title">' + H.story.title + '</h2><p>' + H.story.body + '</p></div>' +
