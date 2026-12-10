@@ -295,7 +295,7 @@
      New type for the homepage (add to the Figma type sheet):
      Display  48 / 105% (mobile 32)   hero headline
      Title    28 / 115% (mobile 22)   section titles                       */
-  .home { --sec: 120px; padding-bottom: 120px; }
+  .home { --sec: 120px; }   /* the dark footer runs to the bottom of the page */
   .wrap { padding: 0 var(--margin); }
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .h-sec { margin-top: var(--sec); }
@@ -478,12 +478,19 @@
 
   /* 10 Footer */
   /* Footer: value props, sign-up + link columns, small compliance row */
-  .h-foot { margin-top: var(--sec); padding: 0 var(--margin) 30px; border-top: 1px solid var(--rule); }
+  /* Dark footer (Figma "10 Footer"): ink at 90%, white type, white rules at 14% */
+  .h-foot { --rule: rgba(255, 255, 255, .14); margin-top: var(--sec); padding: 0 var(--margin) calc(30px + var(--proto-h, 0px) + 20px); background: #1a1b1b; color: #fff; }   /* extra bottom room so the prototype bar never covers the legal row */
+  .h-foot .h-sub { opacity: .6; }
+  .h-foot .join-email input { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+  .h-foot .join-email input::placeholder { color: #fff; }
+  .h-foot .join-email input:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
+  .h-foot .btn-dark { background: #fff; color: var(--ink); }
+  .h-foot .join-error { color: #ff9b8f; }
   .h-bundle + .h-foot { margin-top: 0; border-top: 0; }
   .f-main { padding: 60px 0 80px; row-gap: 40px; }
   .f-list { grid-column: 1 / 5; }
   .f-list .h-sub { margin: 10px 0 30px; }
-  .f-consent { margin: 15px 0 0; font-size: 12px; line-height: 1.45; opacity: .6; }
+  .f-consent { margin: 15px 0 0; font-size: 12px; line-height: 1.45; opacity: .5; }
   .f-consent a { text-decoration: underline; text-underline-offset: 2px; }
   .f-done[hidden] { display: none; }
   .f-done p { margin: 0; }
@@ -492,11 +499,11 @@
   .f-social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; }
   .f-col { grid-column: span 2; }
   .f-col:first-of-type { grid-column: 7 / 9; }
-  .f-col-title { margin: 0 0 20px; font-size: 16px; line-height: 1; font-weight: 700; }   /* Column Title */
+  .f-col-title { margin: 0 0 35px; font-size: 16px; line-height: 1; font-weight: 600; opacity: .6; }   /* Column Title */
   .f-col-title button { width: 100%; text-align: left; font-weight: inherit; cursor: default; display: flex; justify-content: space-between; }
   .f-col-title svg { display: none; }
   .f-col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .f-visit { margin: 30px 0 0; font-size: 14px; line-height: 1.35; }
+  .f-visit { margin: 45px 0 0; font-size: 14px; line-height: 1.35; }
   .f-visit span { opacity: .6; }
   .f-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 25px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.45; }
   .f-legal > span { margin-right: auto; opacity: .6; }
@@ -832,7 +839,7 @@
     .f-list { margin-bottom: 40px; }
     .f-col, .f-col:first-of-type { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
     .f-col:last-of-type { border-bottom: 1px solid var(--rule); }
-    .f-col-title { margin: 0; font-size: 14px; }                                 /* Column Title Mobile */
+    .f-col-title { margin: 0; font-size: 14px; opacity: 1; }                     /* Column Title Mobile: accordion headers stay full white */
     .f-col-title button { padding: 20px 0; cursor: pointer; align-items: center; }
     .f-col-title svg { display: block; transition: transform .2s var(--ease); }
     .f-col.open .f-col-title svg { transform: rotate(180deg); }
@@ -1763,8 +1770,8 @@ const head = (title, link, carousel, sub = "") => '<div class="h-head"><div><h2 
 /* Footer. Links follow the brief's page list, grouped so there are fewer of them (Shipping + Returns merged).
    Compliance links sit in the small bottom row. Copy marked TBC needs confirming. */
 const FOOT_COLS = [
-  ["Help", ["Contact Us", "Order Status", "Shipping & Returns", "FAQs"]],
-  ["Shop", ["Membership", "Gift Card Balance", "Upcycle Program"]],
+  ["Help", ["Contact Us", "Order Status", "Shipping & Returns", "Gift Card Balance", "FAQs"]],
+  ["Shop", ["Membership", "Gift Cards", "Upcycle Program"]],
   ["About", ["Hours & Locations", "Board of Trustees", "Financial Statements (PDF)"]],
 ];
 const SOCIAL = {
