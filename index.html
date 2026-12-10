@@ -164,7 +164,7 @@
     transition: height .38s var(--ease), visibility 0s linear .38s;
   }
   /* Open menu: the whole header (logo row, category row, panel and the strip below) turns beige */
-  .site-header { transition: background-color .25s ease; }
+  .site-header { transition: transform .4s var(--ease), background-color .25s ease; }   /* keep the condense slide */
   .site-header.is-open { background: var(--beige); }
   .site-header.is-open .mega { visibility: visible; transition: height .38s var(--ease), visibility 0s; }
   .panel {
