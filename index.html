@@ -324,6 +324,8 @@
   .car-track.three { grid-auto-columns: calc((100% - 2 * var(--gutter)) / 3); }
   .h-tile { display: block; }
   .h-tile .ph { aspect-ratio: 4 / 5; border-radius: 15px; }
+  .h-tile-img { aspect-ratio: 4 / 5; border-radius: 15px; overflow: hidden; background: #fff; }
+  .h-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
   .h-tile-name { margin: 15px 0 0; }
   .h-tile-note { margin: 5px 0 0; font-size: 14px; line-height: 1.35; opacity: .6; }          /* Body Small */
   /* Shop by collection (Figma "6 Shop by collection"): rounded photo, Body Bold name, Body note */
@@ -862,7 +864,7 @@
   .h-tile .ph > span { position: relative; }
   @media (hover: hover) {
     .h-coll-tile:hover .h-coll-img img, .h-cat:hover .h-cat-img img, .s-product:hover .img img, .vp-item:hover .thumb img,
-    .h-tile:hover .ph::before, .feature:hover .feature-img img { transform: scale(1.04); }
+    .h-tile:hover .ph::before, .h-tile:hover .h-tile-img img, .feature:hover .feature-img img { transform: scale(1.04); }
   }
 </style>
 </head>
@@ -1091,12 +1093,12 @@ const blocks = (c) => c.stack || [c];   // a column can stack several titled lis
 const colTitle = (c) => c.title ? `<p class="col-title">${esc(c.title)}</p>` : "";
 const HEART_SVG = '<svg width="16" height="14" viewBox="0 0 18 16" fill="none" stroke="#000202" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg>';
 const FEATURE_IMG = {   // product photos from pustore.com
-  "The Standards": "standards-crew", "The Letter Collection": "letter-roomie", "Gifts Under $50": "tiger-pillow-squishy",
+  "The Standards": "standards-crew", "The Letter Collection": "letter-p-crew", "Gifts Under $50": "tiger-pillow-squishy",
   "Apparel Favorites": "heritage-hood", "Vintage": "vintage-tiger-crew",
   "Accessories Favorites": "tournament-hat", "Timeless Tartans": "tartan-scarf",
   "Home Favorites": "shield-blanket", "Tiger Pride": "tiger-face-pillow",
   "Brand Favorites": "nike-rowing-qz", "Limited Edition": "rugby-sweater",
-  "Personalized Gear": "rocking-chair", "Princeton Tiger Shop": "nike-track-qz",
+  "Personalized Gear": "class-banner", "Princeton Tiger Shop": "nike-track-qz",
 };
 const featureImg = f => FEATURE_IMG[f] ? "assets/products/" + FEATURE_IMG[f] + ".jpg" : "assets/home/prod-hoodie.jpg";
 const feature = (f) => `<div class="feature"><a href="#"><div class="feature-img"><img src="${featureImg(f)}" alt="" loading="lazy"></div><span class="feature-label">${esc(f)}</span></a>` +
@@ -1650,7 +1652,8 @@ const twoUp = (m, { flip = false, extra = "", id }) =>
     '<div class="h-two-copy"><p class="eyebrow">' + m.eyebrow + '</p><h2 class="h-title">' + m.title + '</h2><p>' + m.body + '</p>' + extra +
       '<a class="h-pill h-pill-dark" href="#">' + m.cta + '</a></div></div></section>';
 const ph = label => '<div class="ph"><span>' + esc(label) + '</span></div>';
-const tile = (name, note = "") => '<a class="h-tile" href="#">' + ph("Image") + '<p class="h-tile-name">' + esc(name) + '</p>' + (note ? '<p class="h-tile-note">' + esc(note) + '</p>' : "") + '</a>';
+const TILE_IMG = { "Personalized": "assets/products/class-banner.jpg" };   // real photos where we have them; the rest stay placeholders
+const tile = (name, note = "") => '<a class="h-tile" href="#">' + (TILE_IMG[name] ? '<div class="h-tile-img"><img src="' + TILE_IMG[name] + '" alt="" loading="lazy"></div>' : ph("Image")) + '<p class="h-tile-name">' + esc(name) + '</p>' + (note ? '<p class="h-tile-note">' + esc(note) + '</p>' : "") + '</a>';
 const carBtns = () => '<div class="car-btns"><button class="car-btn" data-car="-1" aria-label="Previous">' + chevron("left") + '</button><button class="car-btn" data-car="1" aria-label="Next">' + chevron("right") + '</button></div>';
 const head = (title, link, carousel, sub = "") => '<div class="h-head"><div><h2 class="h-title">' + esc(title) + '</h2>' + (sub ? '<p class="h-sub">' + esc(sub) + '</p>' : "") + '</div><div class="h-head-end">' + (link ? '<a class="h-link" href="#">' + esc(link) + '</a>' : "") + (carousel ? carBtns() : "") + '</div></div>';
 
