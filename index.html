@@ -325,7 +325,12 @@
   .h-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .6)); }
   .h-hero-copy { position: absolute; z-index: 1; left: var(--margin); bottom: 40px; width: min(440px, calc(100% - 2 * var(--margin))); display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
   .h-hero-copy .eyebrow { margin: 0; opacity: 1; }
-  .h-hero h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; }   /* Display */
+  .h-hero h1 { margin: 0; font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; }   /* Display */
+  /* Hero variants (Figma "Hero"): Default = copy in a white card, Variant2 = copy over the gradient.
+     Switch with "Hero" in the prototype bar. */
+  .h-hero.is-card .h-hero-copy { padding: 20px; border-radius: 15px; background: #fff; color: var(--ink); }
+  .h-hero.is-card .h-pill { background: var(--ink); color: #fff; }
+  .h-hero.is-card .h-pill:hover { opacity: .85; }
   .h-hero-copy > p:not(.eyebrow) { margin: 0; max-width: 325px; }
   .h-pill { margin-top: 15px; height: 40px; padding: 0 20px; border-radius: 100px; display: inline-flex; align-items: center; background: #fff; color: #000202; font-size: 16px; line-height: 1; transition: background .2s ease; }   /* Body */
   .h-pill:hover { background: var(--paper); }
@@ -504,7 +509,7 @@
   /* ---------- Account menu ---------- */
   .account-menu {
     position: fixed; z-index: 72; top: 0; right: var(--margin); width: 340px; padding: 25px;
-    background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 16px 40px rgba(0, 2, 2, .12);
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 15px; box-shadow: 0 16px 40px rgba(0, 2, 2, .12);
     opacity: 0; transform: translateY(-6px); visibility: hidden;
     transition: opacity .2s ease, transform .25s var(--ease), visibility 0s linear .25s;
   }
@@ -513,7 +518,7 @@
   .acct-hello { margin: 0 0 5px; font-size: 20px; line-height: 1.25; }
   .acct-sub { margin: 0 0 20px; font-size: 14px; line-height: 1.35; opacity: .6; }
   .acct-btns { display: flex; flex-direction: column; gap: 10px; }
-  .member-card { margin: 20px 0; padding: 15px; background: rgba(231, 114, 35, .12); }
+  .member-card { margin: 20px 0; padding: 15px; border-radius: 15px; background: rgba(231, 114, 35, .12); }
   .member-card .big { margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
   .member-card .fine { margin-top: 20px; }
   .member-card .text-link + .text-link { display: block; margin-top: 10px; }
@@ -663,6 +668,11 @@
     .h-hero h1 { font-size: 32px; letter-spacing: 0; }   /* Display Mobile */
     .h-hero-copy { bottom: 20px; }
     .h-hero-copy > p:not(.eyebrow) { max-width: none; }
+    /* Card variant on mobile: taller (560), no gradient, a tighter crop on the centre of the photo */
+    .h-hero.is-card { height: 560px; }
+    .h-hero.is-card::after { display: none; }
+    .h-hero.is-card .h-hero-img { height: 121.2%; left: -113%; }
+    .h-hero.is-card .h-hero-copy { padding: 15px; }
     .h-every { padding: 40px 0; }
     .h-every .h-title { margin-bottom: 20px; padding: 0 var(--margin); }
     .h-cat-img img { inset: 15px; width: calc(100% - 30px); height: calc(100% - 30px); }
@@ -724,7 +734,7 @@
     .account-menu {
       top: auto !important; left: 0; right: 0; bottom: 0; width: auto; max-height: 85vh; overflow-y: auto;
       padding: 10px 20px calc(30px + env(safe-area-inset-bottom));
-      border: 0; border-radius: 14px 14px 0 0; transform: translateY(100%);
+      border: 0; border-radius: 15px 15px 0 0; transform: translateY(100%);
     }
     .account-menu.is-open { transform: none; }
     .sheet-handle { display: block; width: 36px; height: 4px; margin: 0 auto 20px; border-radius: 2px; background: rgba(0, 2, 2, .2); }
@@ -847,6 +857,10 @@
     <button data-user="signed-in" aria-pressed="false">Signed in</button>
     <button data-user="member" aria-pressed="false">Member</button>
     <button data-user="lifetime" aria-pressed="false">Lifetime</button>
+  </div>
+  <div class="proto-seg" role="group" aria-label="Hero">
+    <button data-hero="card" aria-pressed="true">Hero: Card</button>
+    <button data-hero="overlay" aria-pressed="false">Overlay</button>
   </div>
   <button class="proto-add" id="protoAdd">Add to bag</button>
   <button class="proto-toggle" id="protoPopToggle" aria-expanded="false" aria-controls="protoPop">Pop-up rules</button>
@@ -1437,6 +1451,12 @@ document.querySelectorAll("[data-user]").forEach(b => b.addEventListener("click"
   setUser(b.dataset.user);
   if (layer === "account") renderAccount();
 }));
+document.querySelectorAll("[data-hero]").forEach(b => b.addEventListener("click", () => {
+  heroVariant = b.dataset.hero;
+  document.querySelectorAll("[data-hero]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const hero = document.getElementById("hero");
+  hero.classList.toggle("is-card", heroVariant === "card"); hero.classList.toggle("is-overlay", heroVariant === "overlay");
+}));
 document.getElementById("protoAdd").addEventListener("click", e => {
   const p = byId("crew");
   const existing = state.bag.find(l => l.id === p.id);
@@ -1451,7 +1471,7 @@ document.getElementById("protoAdd").addEventListener("click", e => {
    Homepage (wireframe). Grey boxes stand in for photography.
    ===================================================================== */
 const HOME = {
-  hero: { eyebrow: "New!", title: "Made to remember", body: "The latest heavyweight sweatshirts, tees and caps you’ll wear forever.", cta: "Shop New Arrivals", img: "assets/home/hero.jpg" },
+  hero: { eyebrow: "New!", title: "Made for keeps", body: "The latest heavyweight sweatshirts, tees and caps you’ll wear forever.", cta: "Shop New Arrivals", img: "assets/home/hero.jpg" },
   cats: [["Sweatshirts", "cat-sweatshirts.png"], ["T-Shirts", "cat-tees.jpg"], ["Hats", "cat-hats.jpg"], ["Drinkware", "cat-drinkware.jpg"], ["Kids", "cat-kids.jpg"], ["Gifts", "cat-gifts.jpg"]],
   best: ["crew", "hood", "class-sweater", "cap", "tumbler", "womens-qz", "scarf", "shield-mug"],
   look: { eyebrow: "Featured", title: "The Heritage Crewneck", body: "Our heaviest fleece, garment dyed in Princeton orange and made to be worn for years.", cta: "Shop the collection",
@@ -1530,12 +1550,13 @@ function initFooter(root) {
     col.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
   }));
 }
+let heroVariant = "card";   // "card" (Figma Default) or "overlay" (Variant2)
 function renderHome() {
   const H = HOME, el = document.getElementById("home");
   const bundleFull = H.bundle.items.reduce((t, i) => t + i[1], 0);
   el.innerHTML =
     // 1 Hero
-    '<section class="h-hero" aria-label="Hero"><img class="h-hero-img" src="' + H.hero.img + '" alt="">' +
+    '<section class="h-hero is-' + heroVariant + '" id="hero" aria-label="Hero"><img class="h-hero-img" src="' + H.hero.img + '" alt="">' +
       '<div class="h-hero-copy"><p class="eyebrow">' + H.hero.eyebrow + '</p><h1>' + H.hero.title + '</h1><p>' + H.hero.body + '</p><a class="h-pill" href="#">' + H.hero.cta + '</a></div></section>' +
     // 2 Shop by category
     '<section class="h-every" aria-labelledby="everyTitle"><h2 class="h-title" id="everyTitle">Something for every tiger</h2><div class="h-cats">' +
