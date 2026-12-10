@@ -422,7 +422,7 @@
   .vp-item .note { margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }   /* Caption */
   .vp-card .btn { width: 100%; margin-top: 15px; }
   .vp-card { max-height: calc(100% - 90px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-  .vp-card #addBundle, .vp-sheet #addBundle { position: sticky; bottom: 15px; box-shadow: 0 0 0 15px #fff; }   /* white band hides rows scrolling underneath */
+  .vp-card #addBundle, .vp-sheet #addBundle { position: sticky; bottom: 0; box-shadow: 0 0 0 15px #fff; }   /* sticks at the scroller's padding edge (15 from the bottom); the white band hides rows scrolling underneath */
   /* bundle CTA (Figma): label | price, with the full price struck through */
   #addBundle { gap: 20px; }
   #addBundle .ab-sep { width: 1px; height: 20px; background: currentColor; }
@@ -471,7 +471,20 @@
   .h-tabs { display: flex; gap: 30px; margin-bottom: 30px; border-bottom: 1px solid var(--rule); }
   .h-tab { position: relative; padding: 0 0 15px; font-size: 16px; line-height: 1.3; opacity: .6; }  /* Body */
   .h-tab[aria-selected="true"] { opacity: 1; }
-  .h-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); }
+  .h-tabs { position: relative; }
+  .h-tab { transition: opacity .2s ease; }
+  .h-tab:hover { opacity: 1; }
+  /* one underline that slides between tabs (same motion as the nav indicator) */
+  .h-tab-ind { position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--ink); pointer-events: none;
+               transition: transform .35s var(--ease), width .35s var(--ease); }
+  .h-tab-ind.no-anim { transition: none; }
+  /* the new set of cards eases in */
+  .car-track.is-entering > * { animation: tabIn .45s var(--ease) both; }
+  .car-track.is-entering > *:nth-child(2) { animation-delay: .04s; }
+  .car-track.is-entering > *:nth-child(3) { animation-delay: .08s; }
+  .car-track.is-entering > *:nth-child(n+4) { animation-delay: .12s; }
+  @keyframes tabIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .h-tab-ind { transition: none; } .car-track.is-entering > * { animation: none; } }
 
   /* 8 Featured collection (Figma "9 Featured collection"): wide photo, title + copy left, CTA right */
   .h-story-img { position: relative; aspect-ratio: 1360 / 560; margin-bottom: 30px; border-radius: 15px; }
@@ -534,8 +547,9 @@
   .f-done p + p { margin-top: 5px; opacity: .6; }
   .f-social { display: flex; gap: 10px; margin-top: 40px; }
   .f-social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; }
-  .f-col { grid-column: span 2; }
-  .f-col:first-of-type { grid-column: 7 / 9; }
+  /* the three link columns hug the right margin, leaving a wide gap after the email sign-up */
+  .f-cols { grid-column: 6 / -1; display: flex; justify-content: flex-end; gap: 100px; }
+  .f-col { flex: none; }
   .f-col-title { margin: 0 0 35px; font-size: 16px; line-height: 1; font-weight: 600; opacity: .6; }   /* Column Title */
   .f-col-title button { width: 100%; text-align: left; font-weight: inherit; cursor: default; display: flex; justify-content: space-between; }
   .f-col-title svg { display: none; }
@@ -857,6 +871,7 @@
     .h-yours-head { margin-bottom: 30px; }
     .h-yours-bar { display: contents; }
     .h-yours-bar .h-tabs { margin-bottom: 20px; gap: 20px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+    .h-yours-bar .h-tab-ind { bottom: 0; }   /* the tabs scroll here, so keep the underline inside (it sits on the rule) */
     .h-yours-bar .car-btns { order: 1; margin-top: 20px; padding: 0; }
     .h-yours .car-track { grid-auto-columns: 69%; }   /* Figma: 232px cards */
 
@@ -902,7 +917,8 @@
     .h-tab { white-space: nowrap; }
     .f-main { padding: 40px 0 40px; row-gap: 0; }
     .f-list { margin-bottom: 40px; }
-    .f-col, .f-col:first-of-type { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
+    .f-cols { display: contents; }
+    .f-col { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
     .f-col:last-of-type { border-bottom: 1px solid var(--rule); }
     .f-col-title { margin: 0; font-size: 14px; opacity: 1; }                     /* Column Title Mobile: accordion headers stay full white */
     .f-col-title button { padding: 20px 0; cursor: pointer; align-items: center; }
@@ -995,7 +1011,21 @@
     transition: background-size .3s var(--ease);
     text-decoration: none;
   }
-  .member-card .text-link { width: fit-content; }
+  /* Membership card CTA: always underlined; on hover the line slides out to the right and back in from the left */
+  .member-card .text-link { width: fit-content; position: relative; background: none !important; }
+  .member-card .text-link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
+    transform-origin: right;
+  }
+  @media (hover: hover) { .member-card .text-link:hover::after { animation: linkSwap .6s var(--ease); } }
+  .member-card .text-link:focus-visible::after { animation: linkSwap .6s var(--ease); }
+  @keyframes linkSwap {
+    0%      { transform: scaleX(1); transform-origin: right; }
+    50%     { transform: scaleX(0); transform-origin: right; }
+    50.01%  { transform: scaleX(0); transform-origin: left; }
+    100%    { transform: scaleX(1); transform-origin: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { .member-card .text-link::after { animation: none !important; } }
   @media (hover: hover) {
     .u-anim:hover, .h-link:hover, .h-text-link:hover, .text-link:hover, .f-col a:hover, .f-legal a:hover, .f-legal button:hover,
     .s-list a:hover, .acct-links a:hover, .acct-foot button:hover,
@@ -1786,8 +1816,8 @@ const HOME = {
             items: [["Tiger Throw Blanket", 60, "assets/products/shield-blanket.jpg"], ["The Standards Hooded Sweatshirt", 45, "assets/products/standards-hood.jpg", "Orange"],
                     ["Tiger Face Pillow", 38, "assets/products/tiger-face-pillow.jpg"], ["Classic Tumbler, 26 Oz", 45, "assets/products/classic-tumbler.jpg"],
                     ["Princeton Pennant", 22, "assets/products/princeton-pennant.jpg"], ["University Mug, 19 Oz", 20, "assets/products/university-mug.jpg"]] },
-  yours: { Class: ["Personalized", "Class of 2027", "Class of 2028", "Class of 2029", "Class of 2030"],
-           Sports: ["Rowing", "Football", "Basketball", "Lacrosse", "Ice Hockey", "Soccer", "Princeton Tiger Shop"],
+  yours: { Class: ["Personalized", "Class of 2027", "Class of 2028", "Class of 2029"],   // the four Figma cards
+           Sports: ["Rowing", "Track & Field", "Rugby", "Golf", "Princeton Tiger Shop"],
            Schools: ["Engineering", "Humanities", "Social Sciences", "Natural Sciences"] },
   story: { title: "Personalized Gear", body: "Varsity-inspired knits and jackets, finished with chenille letters and built to be passed down.", cta: "Shop the Collection",
            img: "assets/home/personalized-gear.jpg",
@@ -1814,7 +1844,13 @@ const twoUp = (m, { flip = false, extra = "", id, cls = "" }) =>
       '<a class="h-pill h-pill-dark" href="#">' + m.cta + '</a></div></div></section>';
 const ph = label => '<div class="ph"><span>' + esc(label) + '</span></div>';
 const TILE_IMG = { "Personalized": "assets/products/class-banner.jpg", "Class of 2027": "assets/products/class-2027.jpg",
-                   "Class of 2028": "assets/products/class-2028.jpg", "Class of 2029": "assets/products/class-2029.jpg" };
+                   "Class of 2028": "assets/products/class-2028.jpg", "Class of 2029": "assets/products/class-2029.jpg",
+                   // Sports / Schools: no art in Figma yet, so the closest real pustore.com products stand in
+                   "Rowing": "assets/products/nike-rowing-qz.jpg", "Track & Field": "assets/products/nike-track-qz.jpg",
+                   "Rugby": "assets/products/rugby-sweater.jpg", "Golf": "assets/products/tournament-hat.jpg",
+                   "Princeton Tiger Shop": "assets/products/chainstitch-hat.jpg",
+                   "Engineering": "assets/products/emc2-hat.jpg", "Humanities": "assets/products/letter-roomie.jpg",
+                   "Social Sciences": "assets/products/arch-crew.jpg", "Natural Sciences": "assets/products/university-mug.jpg" };
 // Your Princeton card (Figma "8 Your Princeton"): white rounded card, square image, Body Bold name
 const yTile = name => '<a class="h-ytile" href="#">' + (TILE_IMG[name] ? '<span class="h-ytile-img"><img src="' + TILE_IMG[name] + '" alt="" loading="lazy"></span>' : '<span class="h-ytile-img ph"><span>Image</span></span>') + '<span class="h-ytile-name">' + esc(name) + '</span></a>';   // real photos where we have them; the rest stay placeholders
 const tile = (name, note = "") => '<a class="h-tile" href="#">' + (TILE_IMG[name] ? '<div class="h-tile-img"><img src="' + TILE_IMG[name] + '" alt="" loading="lazy"></div>' : ph("Image")) + '<p class="h-tile-name">' + esc(name) + '</p>' + (note ? '<p class="h-tile-note">' + esc(note) + '</p>' : "") + '</a>';
@@ -1843,9 +1879,9 @@ function renderFooter() {
         '<div class="f-done" id="footDone" hidden><p>You\'re on the Tiger List.</p><p>Look out for new arrivals and exclusive offers in your inbox.</p></div>' +
         '<p class="f-consent">By signing up, you agree to receive marketing emails from the Princeton University Store. Unsubscribe anytime. See our <a href="#">Privacy Policy</a>.</p>' +
         '<div class="f-social">' + Object.entries(SOCIAL).map(([n, p]) => '<a href="#" aria-label="' + n + '"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">' + p + '</svg></a>').join("") + '</div></div>' +
-      FOOT_COLS.map(([t, l], i) => '<div class="f-col"><h3 class="f-col-title"><button type="button" aria-expanded="false" aria-controls="fcol' + i + '">' + t + CHEV + '</button></h3>' +
+      '<div class="f-cols">' + FOOT_COLS.map(([t, l], i) => '<div class="f-col"><h3 class="f-col-title"><button type="button" aria-expanded="false" aria-controls="fcol' + i + '">' + t + CHEV + '</button></h3>' +
         '<ul id="fcol' + i + '">' + l.map(x => '<li><a href="#">' + esc(x) + '</a></li>').join("") + '</ul>' +
-        (t === "About" ? '<p class="f-visit">36 University Place, Princeton, NJ<br><span>Open today, 10am–6pm</span></p>' : "") + '</div>').join("") +
+        (t === "About" ? '<p class="f-visit">36 University Place, Princeton, NJ<br><span>Open today, 10am–6pm</span></p>' : "") + '</div>').join("") + '</div>' +
     '</div>' +
     '<div class="f-legal"><span>© 2026 Princeton University Store. Member-owned since 1905.</span>' +
       '<a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Accessibility</a><button type="button">Cookie Settings</button>' +
@@ -1896,7 +1932,7 @@ function renderHome() {
         '<p class="h-tile-name">' + esc(n) + '</p><p class="h-tile-note">' + esc(note) + '</p></a>').join("") + '</div></section>' +
     // 7 Your Princeton (cream band, centred title, tabs + arrows, white cards)
     '<section class="h-sec h-yours" data-carousel><div class="h-yours-head"><h2 class="h-title">Your Princeton</h2><p>Gear for your class, your team and your school.</p></div>' +
-      '<div class="h-yours-bar"><div class="h-tabs" role="tablist">' + Object.keys(H.yours).map((k, i) => '<button class="h-tab" role="tab" aria-selected="' + (i === 0) + '" data-tab="' + k + '">' + (k === "Class" ? "Class Year" : k) + '</button>').join("") + '</div>' + carBtns() + '</div>' +
+      '<div class="h-yours-bar"><div class="h-tabs" role="tablist">' + Object.keys(H.yours).map((k, i) => '<button class="h-tab" role="tab" aria-selected="' + (i === 0) + '" data-tab="' + k + '">' + (k === "Class" ? "Class Year" : k) + '</button>').join("") + '<span class="h-tab-ind" aria-hidden="true"></span></div>' + carBtns() + '</div>' +
       Object.entries(H.yours).map(([k, list], i) => '<div class="car-track" role="tabpanel" data-panel="' + k + '"' + (i ? " hidden" : "") + '>' + list.map(yTile).join("") + '</div>').join("") + '</section>' +
     // 8 Featured collection (Personalized Gear): wide photo with "View Products", title + copy left, CTA right
     '<section class="h-sec wrap h-story" data-two="story"><div class="h-story-img"><img src="' + H.story.img + '" alt="" loading="lazy">' +
@@ -1934,10 +1970,27 @@ function initHome(el) {
   });
   window.addEventListener("resize", () => el.querySelectorAll("[data-carousel]").forEach(syncBtns));
   // Your Princeton tabs
+  const placeTabInd = (tabs, animate) => {
+    const ind = tabs.querySelector(".h-tab-ind"), cur = tabs.querySelector('[aria-selected="true"]');
+    if (!ind || !cur) return;
+    ind.classList.toggle("no-anim", !animate);
+    ind.style.width = cur.offsetWidth + "px";
+    ind.style.transform = "translateX(" + cur.offsetLeft + "px)";
+  };
+  const placeAllTabInds = () => el.querySelectorAll(".h-tabs").forEach(t => placeTabInd(t, false));
+  placeAllTabInds();
+  document.fonts?.ready.then(placeAllTabInds);
+  window.addEventListener("resize", placeAllTabInds);
   el.querySelectorAll(".h-tab").forEach(tab => tab.addEventListener("click", () => {
+    if (tab.getAttribute("aria-selected") === "true") return;
     const sec = tab.closest("section");
     sec.querySelectorAll(".h-tab").forEach(x => x.setAttribute("aria-selected", x === tab));
-    sec.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== tab.dataset.tab; p.scrollLeft = 0; });
+    placeTabInd(tab.parentElement, true);
+    sec.querySelectorAll("[data-panel]").forEach(p => {
+      p.hidden = p.dataset.panel !== tab.dataset.tab; p.scrollLeft = 0;
+      p.classList.remove("is-entering");
+      if (!p.hidden) { void p.offsetWidth; p.classList.add("is-entering"); setTimeout(() => p.classList.remove("is-entering"), 700); }
+    });
     syncBtns(sec);
   }));
   // Two-up "View products": opens a card above the button listing what's in the photo
